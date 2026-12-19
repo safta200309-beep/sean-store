@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b07">
+<meta name="description" content="SEAN JASA LIKE - Pilihan paket jasa like Free Fire. Pesan langsung melalui WhatsApp.">
+<title>SEAN JASA LIKE | Premium Store</title>
+
+<style>
+:root {
+  --bg:#050b07;
+  --panel:#0c1710;
+  --panel2:#102318;
+  --green:#39f477;
+  --green2:#16c85b;
+  --muted:#91a397;
+  --line:#203c2a;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:#f5fff7;
+  font-family:Arial,Helvetica,sans-serif;
+}
+button {font:inherit}
+.wrap {width:min(1080px,92%);margin:auto}
+
+nav {
+  position:sticky;top:0;z-index:10;
+  background:#07110bdc;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav {
+  min-height:70px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:12px;
+}
+.brand {display:flex;align-items:center;gap:10px}
+.logo {
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;
+  color:#06120a;background:var(--green);
+  font-size:21px;font-weight:900;
+  box-shadow:0 0 20px #39f47744;
+}
+.brand strong {font-size:16px;letter-spacing:1px}
+.brand small {
+  display:block;color:var(--green);
+  font-size:10px;letter-spacing:2px;margin-top:4px;
+}
+.status {
+  color:var(--green);font-size:11px;
+  border:1px solid #286b40;border-radius:30px;
+  padding:8px 12px;background:#102519;
+}
+
+.hero {
+  padding:70px 0 55px;
+  background:
+  radial-gradient(ellipse at 80% 30%,#123d23 0%,transparent 48%),
+  radial-gradient(ellipse at 15% 90%,#10291a 0%,transparent 45%);
+}
+.hero-grid {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  align-items:center;gap:30px;
+}
+.tag {
+  display:inline-block;color:var(--green);
+  background:#10291a;border:1px solid #28623b;
+  padding:8px 12px;border-radius:30px;
+  font-size:10px;letter-spacing:2px;font-weight:bold;
+}
+.hero h1 {
+  font-size:clamp(38px,7vw,68px);
+  line-height:1.03;letter-spacing:-2px;
+  margin:20px 0;
+}
+.hero h1 span {
+  color:var(--green);
+  text-shadow:0 0 30px #39f47744;
+}
+.hero p {color:#aab9ae;line-height:1.8;max-width:470px}
+.actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.btn {
+  display:inline-flex;align-items:center;
+  justify-content:center;text-decoration:none;
+  border:0;border-radius:11px;padding:15px 20px;
+  font-weight:bold;cursor:pointer;
+}
+.primary {
+  color:#041108;background:var(--green);
+  box-shadow:0 7px 25px #39f47722;
+}
+.secondary {
+  color:white;background:#14231a;
+  border:1px solid #31523a;
+}
+.hero-card {
+  background:linear-gradient(145deg,#142b1b,#09130c);
+  border:1px solid #31583a;border-radius:23px;
+  padding:25px;box-shadow:0 20px 65px #0008;
+  transform:rotate(1deg);
+}
+.hero-card .crown {font-size:38px}
+.hero-card .mini {
+  color:var(--green);font-size:11px;
+  letter-spacing:2px;margin:12px 0;
+}
+.hero-card h2 {font-size:35px}
+.hero-card .price {
+  font-size:30px;color:var(--green);
+  font-weight:900;margin:10px 0;
+}
+.hero-card p {font-size:13px}
+.hero-card hr {border:0;border-top:1px solid #31503a;margin:18px 0}
+.perks {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.perks div {
+  background:#0d1c12;border:1px solid var(--line);
+  padding:14px 7px;border-radius:12px;text-align:center;
+  font-size:12px;color:#c4d2c8;
+}
+.perks b {display:block;color:var(--green);font-size:21px;margin-bottom:7px}
+
+.section {padding:55px 0}
+.heading {text-align:center;margin-bottom:30px}
+.heading small {color:var(--green);letter-spacing:3px;font-size:10px}
+.heading h2 {font-size:30px;margin:10px 0}
+.heading p {color:var(--muted);font-size:13px}
+.packages {
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+.package {
+  position:relative;text-align:left;
+  color:white;background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:15px;padding:19px;
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+  cursor:pointer;transition:.2s;
+}
+.package:hover {border-color:#3a9d59;transform:translateY(-2px)}
+.package.active {
+  border:2px solid var(--green);
+  background:#10271a;
+  box-shadow:0 0 22px #39f4771c;
+}
+.package h3 {font-size:16px}
+.package small {display:block;color:var(--muted);margin-top:7px}
+.package .money {
+  color:var(--green);font-weight:900;
+  font-size:16px;white-space:nowrap;
+}
+.package .best {
+  position:absolute;top:-9px;right:12px;
+  color:#06120a;background:var(--green);
+  font-size:9px;font-weight:900;
+  padding:5px 9px;border-radius:20px;
+}
+.order {
+  margin-top:25px;padding:23px;
+  border:1px solid #285239;
+  background:linear-gradient(140deg,#10271a,#0a130d);
+  border-radius:18px;
+}
+.order h3 {margin-bottom:7px}
+.order p {color:var(--muted);font-size:13px;line-height:1.6}
+.selected {
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin:18px 0;
+  padding:14px;background:#07120b;border-radius:10px;
+}
+.selected span {color:var(--muted);font-size:13px}
+.selected strong {color:var(--green)}
+.order .btn {width:100%;font-size:15px}
+.hint {text-align:center;margin-top:10px;font-size:11px!important}
+
+.info-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.info {
+  background:var(--panel);border:1px solid var(--line);
+  padding:20px;border-radius:15px;
+}
+.info .symbol {font-size:24px;color:var(--green)}
+.info h3 {font-size:15px;margin:12px 0 7px}
+.info p {font-size:12px;color:var(--muted);line-height:1.7}
+
+footer {
+  border-top:1px solid var(--line);
+  background:#08110b;padding:30px 0;text-align:center;
+}
+footer strong {color:var(--green);letter-spacing:1px}
+footer p {color:var(--muted);font-size:12px;margin-top:9px}
+
+@media(max-width:650px) {
+  .hero {padding:48px 0 35px}
+  .hero-grid {grid-template-columns:1fr;gap:30px}
+  .hero-card {transform:none}
+  .packages {grid-template-columns:1fr}
+  .info-grid {grid-template-columns:1fr}
+  .hero h1 {font-size:44px}
+  .heading h2 {font-size:25px}
+}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="logo">♛</div>
+      <div>
+        <strong>SEAN STORE</strong>
+        <small>JASA LIKE FREE FIRE</small>
+      </div>
+    </div>
+    <div class="status">● ADMIN SUPPORT</div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag">PREMIUM LIKE SERVICE</span>
+      <h1>MAKE YOUR<br>PROFILE <span>POPULAR.</span></h1>
+      <p>
+        Tingkatkan popularitas profil Free Fire.
+        Pilih paket like favoritmu dan pesan langsung
+        melalui WhatsApp admin.
+      </p>
+      <div class="actions">
+        <a href="#paket" class="btn primary">PILIH PAKET →</a>
+        <a href="#keunggulan" class="btn secondary">INFO LAYANAN</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="crown">♛</div>
+      <div class="mini">RECOMMENDED PACKAGE</div>
+      <h2>1.000 LIKE</h2>
+      <div class="price">Rp16.000</div>
+      <p>Durasi layanan 5 hari</p>
+      <hr>
+      <p>✓ Pemesanan melalui WhatsApp</p>
+      <p>✓ Pilihan paket sesuai kebutuhan</p>
+      <p>✓ Detail harga otomatis</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap perks">
+  <div><b>⚡</b>Proses cepat</div>
+  <div><b>✓</b>Order praktis</div>
+  <div><b>∞</b>Pilihan paket</div>
+</div>
+
+<section class="section" id="paket">
+  <div class="wrap">
+    <div class="heading">
+      <small>OUR PRICE LIST</small>
+      <h2>PILIH PAKET LIKE</h2>
+      <p>Pilih salah satu paket untuk melihat detail pesanan.</p>
+    </div>
+
+    <div class="packages" id="packages"></div>
+
+    <div class="order">
+      <h3>Ringkasan Pesanan</h3>
+      <p>Paket yang kamu pilih akan otomatis dimasukkan ke pesan WhatsApp.</p>
+      <div class="selected">
+        <span id="selectedName">Belum memilih paket</span>
+        <strong id="selectedPrice">-</strong>
+      </div>
+      <button class="btn primary" onclick="buyNow()">
+        PESAN SEKARANG VIA WHATSAPP
+      </button>
+      <p class="hint">WhatsApp akan terbuka dengan pesan siap dikirim.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="keunggulan">
+  <div class="wrap">
+    <div class="heading">
+      <small>WHY CHOOSE US</small>
+      <h2>LAYANAN PEMESANAN</h2>
+      <p>Informasi jelas, pemesanan praktis.</p>
+    </div>
+    <div class="info-grid">
+      <div class="info">
+        <div class="symbol">⚡</div>
+        <h3>Pemesanan Praktis</h3>
+        <p>Pilih paket dan lanjutkan transaksi langsung dengan admin.</p>
+      </div>
+      <div class="info">
+        <div class="symbol">♧</div>
+        <h3>Harga Transparan</h3>
+        <p>Jumlah like, durasi, dan harga ditampilkan sebelum pemesanan.</p>
+      </div>
+      <div class="info">
+        <div class="symbol">☏</div>
+        <h3>Chat WhatsApp</h3>
+        <p>Detail pesanan otomatis disiapkan untuk dikirim ke admin.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>♛ SEAN JASA LIKE</strong>
+    <p>Jasa Like Free Fire</p>
+    <p>WhatsApp Admin: 085262314105</p>
+    <p>© 2026 SEAN JASA LIKE</p>
+  </div>
+</footer>
+
+<script>
+const admin = "6285262314105";
+
+const data = [
+ {like:"220 Like",durasi:"1 Hari",harga:5000},
+ {like:"1.000 Like",durasi:"5 Hari",harga:16000},
+ {like:"2.000 Like",durasi:"10 Hari",harga:32000},
+ {like:"3.300 Like",durasi:"15 Hari",harga:53000},
+ {like:"5.000 Like",durasi:"23 Hari",harga:80000},
+ {like:"6.600 Like",durasi:"30 Hari",harga:105000},
+ {like:"10.000 Like",durasi:"46 Hari",harga:150000},
+ {like:"13.200 Like",durasi:"60 Hari",harga:198000},
+ {like:"15.000 Like",durasi:"69 Hari",harga:225000},
+ {like:"18.000 Like",durasi:"82 Hari",harga:270000},
+ {like:"20.000 Like",durasi:"91 Hari",harga:300000},
+ {like:"27.000 Like",durasi:"123 Hari",harga:405000},
+ {like:"50.000 Like",durasi:"228 Hari",harga:750000}
+];
+
+let selected = -1;
+const container = document.getElementById("packages");
+
+function formatRupiah(number) {
+ return "Rp " + number.toLocaleString("id-ID");
+}
+
+data.forEach((item,index) => {
+ const div = document.createElement("button");
+ div.type = "button";
+ div.className = "package";
+ div.setAttribute("aria-pressed","false");
+
+ div.innerHTML = `
+   ${index === 3 ? '<span class="best">POPULAR</span>' : ''}
+   <div>
+     <h3>${item.like}</h3>
+     <small>Durasi ${item.durasi}</small>
+   </div>
+   <div class="money">${formatRupiah(item.harga)}</div>
+ `;
+
+ div.onclick = () => {
+   selected = index;
+   document.querySelectorAll(".package").forEach(el => {
+     el.classList.remove("active");
+     el.setAttribute("aria-pressed","false");
+   });
+   div.classList.add("active");
+   div.setAttribute("aria-pressed","true");
+
+   document.getElementById("selectedName").textContent =
+     item.like + " • " + item.durasi;
+   document.getElementById("selectedPrice").textContent =
+     formatRupiah(item.harga);
+ };
+
+ container.appendChild(div);
+});
+
+function buyNow() {
+ if (selected < 0) {
+   alert("Silakan pilih paket like terlebih dahulu!");
+   document.getElementById("paket").scrollIntoView();
+   return;
+ }
+
+ const item = data[selected];
+
+ const pesan =
+`Permisi min, mau beli like FF.
+
+Jumlah Like: ${item.like}
+Durasi: ${item.durasi}
+Harga: ${formatRupiah(item.harga)}
+
+Terima kasih min.`;
+
+ const url = "https://wa.me/" + admin +
+   "?text=" + encodeURIComponent(pesan);
+
+ window.location.href = url;
+}
+</script>
+</body>
+</html>
+
