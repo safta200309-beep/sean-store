@@ -334,6 +334,10 @@ footer{
 <h2 id="catalogTitle">👍 PAKET SUNTIK LIKE</h2>
 <small id="catalogSubtitle">13 pilihan paket</small>
 </div>
+<div id="diamondOptions" style="display:none;gap:10px;margin:15px 0">
+<button type="button" class="btn" id="diamondTab" onclick="selectDiamondType('diamond')">💎 DIAMOND</button>
+<button type="button" class="btn" id="membershipTab" onclick="selectDiamondType('membership')">👑 MEMBERSHIP</button>
+</div>
 <div class="package-grid" id="packageGrid"></div>
 </div>
 <aside class="order-panel">
@@ -388,32 +392,57 @@ const diamondPackages=[
 [1450,193631],[2180,290433],[2200,288183],[3640,484033]
 ].map(x=>[x[0].toLocaleString("id-ID")+" Diamonds",x[1]]);
 
+
+const membershipPackages=[
+ ["Mingguan Membership",30303],
+ ["BP Card",45455],
+ ["Bulanan Membership",90909]
+];
+
 let currentCategory="like";
+let diamondType="diamond";
 let selectedPackage=null;
 const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
 const grid=document.getElementById("packageGrid");
 
+function selectDiamondType(type){
+ diamondType=type;
+ selectedPackage=null;
+ document.getElementById("diamondTab").classList.toggle("active",type==="diamond");
+ document.getElementById("membershipTab").classList.toggle("active",type==="membership");
+ document.getElementById("selectedName").textContent="Belum memilih paket";
+ document.getElementById("selectedPrice").textContent="-";
+ document.getElementById("catalogTitle").textContent=type==="diamond"?"💎 PAKET DIAMOND FF":"👑 MEMBERSHIP FREE FIRE";
+ document.getElementById("catalogSubtitle").textContent=type==="diamond"?"34 pilihan paket":"3 pilihan membership";
+ renderPackages();
+}
+
 function selectCategory(category){
  currentCategory=category;
  selectedPackage=null;
+ if(category==="diamond") diamondType="diamond";
  document.getElementById("likeCategory").classList.toggle("active",category==="like");
  document.getElementById("diamondCategory").classList.toggle("active",category==="diamond");
+ document.getElementById("diamondOptions").style.display=category==="diamond"?"flex":"none";
  document.getElementById("playerBox").classList.toggle("show",category==="diamond");
  document.getElementById("selectedName").textContent="Belum memilih paket";
  document.getElementById("selectedPrice").textContent="-";
  document.getElementById("catalogTitle").textContent=category==="like"?"👍 PAKET SUNTIK LIKE":"💎 PAKET DIAMOND FF";
  document.getElementById("catalogSubtitle").textContent=category==="like"?"13 pilihan paket":"34 pilihan paket";
- renderPackages();
+ if(category==="diamond") selectDiamondType("diamond");
+ else renderPackages();
 }
 
 function renderPackages(){
- const items=currentCategory==="like"?likePackages:diamondPackages;
+ const items=currentCategory==="like"?likePackages:
+  (diamondType==="membership"?membershipPackages:diamondPackages);
  grid.innerHTML="";
  items.forEach((p,i)=>{
   const el=document.createElement("button");
   el.type="button";
   el.className="package"+(currentCategory==="diamond"?" diamond-package":"");
-  const icon=currentCategory==="like"?"👍":"💎";
+  const icon=currentCategory==="like"?"👍":
+   (diamondType==="membership"?"👑":"💎");
   const price=currentCategory==="like"?p[2]:p[1];
   const duration=currentCategory==="like"?`<div class="pack-duration">Durasi ${p[1]}</div>`:"";
   el.innerHTML=`<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
@@ -423,7 +452,8 @@ function renderPackages(){
 }
 
 function selectPackage(i){
- const items=currentCategory==="like"?likePackages:diamondPackages;
+ const items=currentCategory==="like"?likePackages:
+  (diamondType==="membership"?membershipPackages:diamondPackages);
  selectedPackage=items[i];
  document.querySelectorAll(".package").forEach((el,n)=>el.classList.toggle("selected",n===i));
  const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
@@ -438,22 +468,30 @@ function buyNow(){
   return;
  }
  const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
+ const categoryName=currentCategory==="like"?"Suntik Like FF":
+  (diamondType==="membership"?"Membership Free Fire":"Diamond FF");
  const lines=[
  "Halo Admin SEAN STORE, saya ingin memesan:",
  "",
- "Kategori: "+(currentCategory==="like"?"Suntik Like FF":"Diamond FF"),
+ "Kategori: "+categoryName,
  "Paket: "+selectedPackage[0]
  ];
- if(currentCategory==="like")lines.push("Durasi: "+selectedPackage[1]);
+ if(currentCategory==="like") lines.push("Durasi: "+selectedPackage[1]);
  if(currentCategory==="diamond"){
   const id=document.getElementById("playerId").value.trim();
-  if(!id){alert("Silakan masukkan Player ID Free Fire.");document.getElementById("playerId").focus();return;}
+  if(!id){
+   alert("Silakan masukkan Player ID Free Fire.");
+   document.getElementById("playerId").focus();
+   return;
+  }
   lines.push("Player ID: "+id);
  }
  lines.push("Harga: "+rupiah(price),"","Mohon info proses selanjutnya. Terima kasih.");
  window.open("https://wa.me/6285262314105?text="+encodeURIComponent(lines.join("\n")),"_blank");
 }
+
 renderPackages();
+
 </script>
 </body>
 </html>
