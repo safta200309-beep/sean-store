@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b09">
-<title>SEAN STORE — IMPERIAL GAMING</title>
+<title>SEAN STORE — OFFICIAL GAMING STORE</title>
 <style>
 :root{
 --bg:#080b09;--panel:#101512;--panel2:#151c17;
@@ -140,7 +140,7 @@ header{height:auto}.nav{padding:9px 0;flex-wrap:wrap}
 .footer-center{font-size:11px}
 }
 
-/* ===== IMPERIAL GAMING PREMIUM REDESIGN ===== */
+/* ===== OFFICIAL GAMING STORE PREMIUM REDESIGN ===== */
 :root{
  --bg:#070907;
  --panel:#101510;
@@ -590,14 +590,270 @@ footer{background:#080610;border-top:1px solid #793d79}
  body{padding-bottom:85px}
 }
 
+
+/* ===== SEAN STORE: PINK NEON MARKETPLACE (reference-matched redesign) ===== */
+:root{--bg:#09020f;--panel:#160b20;--panel2:#21102d;--green:#ff35c9;--green2:#b20b91;--gold:#ff75e5;--blue:#4c9cff;--line:#713078;--white:#fff5ff;--muted:#c7a9cf}
+body{background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100718 48%,#07020b 100%);font-family:Arial,Helvetica,sans-serif}
+header{height:76px;background:rgba(9,2,15,.96);border-bottom:1px solid #8b278b;box-shadow:0 5px 25px #0008}
+.brand-logo{border:0;border-radius:12px;color:#ffd66b;background:linear-gradient(145deg,#ffcf54,#8b3b11);box-shadow:0 0 20px #ff35c955}
+.brand strong{font-size:22px;font-style:italic;font-weight:1000;background:linear-gradient(90deg,#fff,#ff35c9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small,.support span{color:#ff43d2}
+.links{gap:30px}.links a{font-size:15px}.links a:hover,.links a:focus{color:#ff43d2}
+.support{border:1px solid #ff35c9;background:#210b2c;color:#ff8be4;border-radius:30px;box-shadow:0 0 15px #ff35c944}
+.hero{min-height:420px;border-bottom:1px solid #922c9b;background:linear-gradient(90deg,#08020fee 0%,#10051acc 38%,#16051d55 76%,#09020b22 100%),url('maskot-sean.png') 68% 35%/auto 125% no-repeat}
+.hero-inner{min-height:420px}.hero-copy{max-width:540px}.eyebrow{background:#f018b6;color:#21051f;border:0;transform:skew(-8deg);font-style:italic;font-weight:1000}
+.hero h1{font-size:clamp(48px,7vw,82px);font-weight:1000;font-style:italic;letter-spacing:-3px;text-shadow:0 5px 25px #000}
+.hero h1 span{color:#ff27c6}.hero p{color:#f0d9f3}.trust{color:#f9e8fb}.trust span:first-letter{color:#ff42d1}
+.btn{background:linear-gradient(110deg,#ff26c5,#b80b91);border:1px solid #ff8de7;color:white;border-radius:28px;box-shadow:0 5px 22px #f018b655}
+.section{padding:20px 0}.section-heading{display:none}
+.search-wrap{border:1px solid #8b3996;background:#1a0c24;border-radius:28px;padding:10px 18px;box-shadow:0 5px 20px #0005}
+.search-wrap input{background:transparent;color:#fff}
+.category-grid{gap:16px}.category-card,.category-card.diamond{min-height:116px;padding:14px 18px;border:1px solid #a33ba8;border-radius:17px;background:linear-gradient(120deg,#32103c,#15091f 75%);box-shadow:inset 0 0 25px #e52ac51c,0 8px 22px #0006;text-align:left;display:flex;align-items:center}
+.category-card:after{background:#ff35c922}.category-card.active,.category-card.diamond.active{border-color:#ff45d1;box-shadow:0 0 0 1px #ff35c955,0 0 25px #ff35c933}
+.category-art,.diamond .category-art{width:78px;height:78px;flex:0 0 78px;border:0;border-radius:15px;background:transparent;font-size:53px;text-shadow:0 0 20px #ff35c9}
+.category-info h3{font-size:21px;font-style:normal;margin:0 0 5px}.category-info p{font-size:14px;color:#d8b8df}.choose,.diamond .choose{color:#ff58d6}
+.quick-like{text-align:right;margin-top:9px}.quick-like button{background:transparent;border:1px solid #87338e;border-radius:20px;color:#f3a8e7;padding:7px 13px;font-weight:bold;font-size:11px}
+.shop-layout{grid-template-columns:minmax(0,1fr) 285px}.catalog{border:1px solid #a12c9c;border-radius:20px;padding:16px;background:linear-gradient(145deg,#210c2b,#100617);box-shadow:inset 0 0 25px #ec2bd31a,0 10px 28px #0006}
+.catalog-head{border:0;padding-bottom:8px}.catalog-head h2{font-style:normal;color:#fff;font-size:23px}.catalog-head small{color:#ff70df}
+.package-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.package{background:linear-gradient(145deg,#2b1038,#15091f);border:1px solid #a72ca9;border-radius:13px;padding:13px 9px;text-align:center;min-height:110px;box-shadow:inset 0 0 15px #ff35c911}
+.pack-row{display:flex;flex-direction:column;gap:7px;justify-content:center;font-size:13px}.pack-icon{font-size:25px;color:#ff65dc}.pack-duration{margin:5px 0;color:#cda8d7}.pack-price{margin:5px 0 0;color:#ff42ce;font-size:17px;font-weight:1000}
+.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff4bd3;background:#391044;box-shadow:0 0 17px #ff35c955}
+.order-panel{background:linear-gradient(145deg,#25102f,#100617);border:1px solid #a43ba5;border-radius:17px}.player-box label,.summary span{color:#ff65dc}.player-box input{border-color:#8e398f;background:#100617}.summary{border-color:#74317d;background:#16091e}
+.benefits{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #8b3295;border-radius:16px;background:linear-gradient(100deg,#2b1038,#100617);overflow:hidden}.benefit{border:0;border-right:1px solid #6c3975;border-radius:0;background:transparent}.benefit-icon{color:#ff45d0}
+footer{border-color:#7b2c83;background:#08020d}.footer-brand span{color:#ff4bd2}.mobile-dock{background:#170922ed!important;border:1px solid #e52bc4!important;box-shadow:0 0 25px #ff35c955!important}.mobile-dock a{color:#e9c9ef!important}.mobile-dock a:hover{color:#ff4bd2!important}
+@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}}
+@media(max-width:600px){header{height:auto}.hero,.hero-inner{min-height:330px}.hero{background-position:70% center;background-size:auto 112%}.hero-copy{max-width:76%}.hero h1{font-size:43px}.category-card,.category-card.diamond{min-height:105px;padding:10px 8px;gap:7px}.category-art,.diamond .category-art{width:55px;height:55px;flex-basis:55px;font-size:38px;margin:0}.category-info h3{font-size:13px}.category-info p{font-size:10px;margin-bottom:5px}.choose{font-size:9px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.package{min-height:102px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{border-bottom:1px solid #6c3975;padding:10px}.links{border-color:#5b2864}.quick-like{text-align:center}}
+
 </style>
+<style>
+
+/* ===== SEAN STORE PINK NEON REFERENCE MATCH ===== */
+:root{--bg:#09030f;--panel:#170a20;--panel2:#210b2b;--green:#ff27c8;--green2:#b90091;--gold:#ffc64b;--blue:#48caff;--white:#fff5ff;--muted:#c5a9ce;--line:#81218d}
+body{background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100719 48%,#07030c 100%);color:var(--white)}
+.wrap{width:min(1160px,94%)}
+header{height:82px;background:rgba(9,3,15,.96);border-bottom:1px solid #792080;box-shadow:0 5px 25px #0008}
+.brand-logo{border:0;border-radius:12px;color:var(--gold);font-size:32px;text-shadow:0 0 15px #ffb72b;box-shadow:none}
+.brand strong{font-size:23px;font-style:italic;letter-spacing:-1px;text-shadow:0 0 12px #ff20c8}
+.brand small{color:#ff35ce}
+.links{gap:30px}.links a{font-size:15px;color:#f3dff7;padding:28px 4px 22px;border-bottom:3px solid transparent}.links a:hover,.links a:focus{color:#ff42d1;border-color:#ff29c9}
+.support{border:1px solid #ff35ce;background:#210b2b;color:#ff83df;box-shadow:0 0 16px #ff21c755;border-radius:28px;padding:12px 18px}.support span{color:#ffd45d}
+.hero{min-height:420px;border-bottom:1px solid #8d1591;background:linear-gradient(90deg,#100417 0%,#16051bd9 34%,#16051b55 68%,#16051b22 100%),url('maskot-sean.png') 68% 35%/auto 125% no-repeat}
+.hero-inner{min-height:420px}.hero-copy{max-width:550px}.eyebrow{background:#ff25c8;color:#17051b;border:0;transform:skew(-8deg);font-size:13px;font-style:italic;padding:9px 16px;box-shadow:0 0 18px #ff27c866}
+.hero h1{font-size:clamp(48px,7vw,82px);font-style:italic;letter-spacing:-3px;text-shadow:0 5px 25px #000}.hero h1 span{color:#ff28c8}.hero p{color:#f2dff5;font-weight:600}.trust{color:#ffe9fb}.trust span:first-letter{color:#ff32cc}
+.btn{background:linear-gradient(110deg,#ff39d0,#b60091);border:1px solid #ff8ce7;border-radius:30px;box-shadow:0 5px 22px #ff19bf66;color:white;padding:14px 24px}
+.section{padding:23px 0}.section-heading{text-align:left;margin:0 0 14px}.kicker{color:#ff55d7}.section-heading h2{font-size:27px;font-style:normal}.section-heading p{color:#c9afd1}
+.search-wrap{display:flex;align-items:center;gap:10px;background:#1b0b25;border:1px solid #743080;border-radius:28px;padding:0 17px;margin:0 0 15px;color:#dcb8e7}.search-wrap input{background:transparent;border:0;color:white;outline:0;width:100%;padding:13px 0;font-size:15px}.search-wrap input::placeholder{color:#c6a8d0}
+.category-grid{gap:16px}.category-card{min-height:116px;padding:13px 18px;border-radius:16px;background:linear-gradient(120deg,#32103e,#16091f 75%);border:1px solid #a02a9f;box-shadow:inset 0 0 22px #ed20b51a,0 7px 18px #0005}.category-card:after{background:#ff32d522}.category-card.diamond{background:linear-gradient(120deg,#291039,#15091f);border-color:#a02a9f}.category-card.active,.category-card.diamond.active{border-color:#ff39d0;box-shadow:0 0 0 1px #ff39d055,0 0 22px #ff28c833}.category-art,.diamond .category-art{width:82px;height:82px;flex-basis:82px;border:0;background:transparent;font-size:58px;text-shadow:0 0 18px #ff31ce}.category-info h3{font-style:normal;font-size:22px}.category-info p{color:#d6bddd;font-size:14px}.choose,.diamond .choose{color:#ff54d5}.quick-like{text-align:center;margin-top:12px}.quick-like button{border:1px solid #9c289e;background:#1b0a25;color:#ff83df;border-radius:22px;padding:10px 18px;font-weight:800}
+.shop-layout{grid-template-columns:minmax(0,1fr) 285px;gap:15px}.catalog{border:1px solid #a52b9f;border-radius:19px;padding:15px;background:linear-gradient(145deg,#210b2b,#100617);box-shadow:inset 0 0 24px #ff25c817}.catalog-head h2{font-size:23px;font-style:normal}.catalog-head small{color:#ff6bd9}.package-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.package{background:linear-gradient(145deg,#2a1038,#14081d);border:1px solid #a92bb1;border-radius:13px;padding:13px 9px;text-align:center;min-height:104px;box-shadow:inset 0 0 15px #ff24c817}.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff42d4;background:linear-gradient(145deg,#45104a,#200925);box-shadow:0 0 15px #ff28cb55}.pack-row{justify-content:center;flex-wrap:wrap;font-size:13px}.pack-icon,.diamond-package .pack-icon{color:#ff4bd2;font-size:22px}.pack-duration{margin:5px 0;color:#d1b4d8}.pack-price,.diamond-package .pack-price{margin:6px 0 0;color:#ff42d1;font-size:17px;font-weight:1000}.order-panel{border:1px solid #a12b9b;border-radius:16px;background:linear-gradient(145deg,#25102f,#110719);top:95px}.player-box label{color:#ff70d9}.player-box input{background:#100617;border-color:#80308a}.summary{border-color:#71317b}.summary span{color:#ff52d5}.benefits{grid-template-columns:repeat(4,1fr);gap:8px}.benefit{border:1px solid #6e2678;border-radius:12px;background:linear-gradient(100deg,#291033,#12071a);padding:13px}.benefit-icon{color:#ff42d2}
+footer{background:#08030d;border-color:#69216e}.footer-brand span{color:#ff52d5}.mobile-dock{display:none}
+@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}.order-panel{position:static}.benefits{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){header{height:auto}.nav{padding:8px 0;flex-wrap:nowrap}.brand strong{font-size:18px}.brand-logo{font-size:27px}.links{display:none}.support{font-size:11px;padding:9px 12px}.hero,.hero-inner{min-height:330px}.hero{background-position:58% center}.hero-inner{padding:22px 8px}.hero-copy{max-width:72%}.hero h1{font-size:43px;letter-spacing:-2px}.hero p{font-size:12px}.trust{font-size:10px;gap:9px}.section{padding:16px 0}.section-heading{margin-bottom:10px}.section-heading h2{font-size:22px}.category-grid{gap:9px}.category-card{min-height:108px;display:flex;align-items:center;text-align:left;padding:10px 8px;gap:7px}.category-art,.diamond .category-art{width:48px;height:54px;flex:0 0 48px;font-size:36px;margin:0}.category-info h3{font-size:13px;margin:0 0 4px}.category-info p{font-size:9px;margin:0 0 5px}.choose{font-size:9px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package{min-height:94px;padding:10px 6px}.pack-row{font-size:11px}.pack-price,.diamond-package .pack-price{font-size:15px}.catalog{padding:11px}.catalog-head h2{font-size:18px}.benefits{grid-template-columns:repeat(2,1fr);gap:7px}.benefit{padding:9px;gap:7px}.benefit-icon{font-size:21px}.benefit strong{font-size:11px}.benefit small{font-size:9px}.mobile-dock{display:flex;position:fixed;z-index:50;left:3%;right:3%;bottom:8px;min-height:66px;align-items:center;justify-content:space-around;background:rgba(15,5,22,.96);border:1px solid #ed2ac8;border-radius:25px;box-shadow:0 0 22px #ff20c866,0 8px 30px #000b;padding:6px 4px;backdrop-filter:blur(14px)}.mobile-dock a{display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;color:#d7c2df;font-size:10px;font-weight:800}.mobile-dock a span{font-size:22px;color:#bba2d4}.mobile-dock a:first-child{color:#ff4bd2}.mobile-dock a:first-child span{color:#ff4bd2}.mobile-dock a:active{color:#ff4bd2}body{padding-bottom:85px}.footer-row{gap:8px}}
+
+</style>
+
+<style>
+/* FINAL SEAN MASCOT BANNER */
+.hero {
+  min-height: 440px !important;
+  background-color: #100417 !important;
+  background-image:
+    linear-gradient(90deg,
+      #100417 0%,
+      #16051b 30%,
+      rgba(22,5,27,.72) 48%,
+      rgba(22,5,27,.08) 100%),
+    url('maskot-sean.png') !important;
+  background-position: center, right 8% center !important;
+  background-size: cover, auto 118% !important;
+  background-repeat: no-repeat !important;
+  border-bottom: 1px solid #ff27c8 !important;
+}
+
+.hero-inner {
+  min-height: 440px !important;
+}
+
+@media(max-width:600px) {
+  .hero,
+  .hero-inner {
+    min-height: 340px !important;
+  }
+
+  .hero {
+    background-position: center, right center !important;
+    background-size: cover, auto 100% !important;
+  }
+
+  .hero-copy {
+    max-width: 65% !important;
+  }
+}
+</style>
+\n
+<style id="sean-reference-final">
+:root{--pink:#ff35c9;--violet:#9b45df;--gold:#ffd36b;--ink:#09030f;--panel:#1b0d26}
+html{scroll-padding-top:92px}
+body{background:radial-gradient(ellipse at 50% -12%,#4a1556 0%,#16091f 43%,#08030d 100%);color:#fff5ff}
+header{height:78px;background:rgba(8,3,14,.97);border-bottom:1px solid #8d2997;box-shadow:0 6px 26px #0009}
+.brand{gap:12px}.brand-logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#ffda75,#a45a18);color:#24102a;border:1px solid #ffe29a;font-size:27px;box-shadow:0 0 20px #ff35c955}
+.brand strong{font-size:23px;letter-spacing:.3px;font-style:italic;color:#fff;text-shadow:0 0 12px #ff35c9}
+.brand small{color:#ff65d7;letter-spacing:1.4px}
+.links{gap:28px}.links a{color:#f3dff7}.support{background:linear-gradient(120deg,#32103d,#17091f);border:1px solid #ff43d2;color:#ffd5f4;box-shadow:0 0 16px #ff35c933}
+.hero{min-height:430px;border-bottom:1px solid #a12ba5;background-color:#100719;background-image:linear-gradient(90deg,#0b0413 0%,#100719ed 32%,#16091b99 52%,#16091b15 100%),url('maskot-sean.png');background-position:center,right 7% center;background-size:cover,auto 118%;background-repeat:no-repeat}
+.hero-inner{min-height:430px}.hero-copy{max-width:510px}.eyebrow{background:#ff2bc6;color:#21051f;border:0;border-radius:4px;box-shadow:0 0 18px #ff27c866}.hero h1{font-size:clamp(52px,7vw,82px);letter-spacing:-3px}.hero h1 span{color:#ff35c9;text-shadow:0 0 22px #ff35c9}.hero p{color:#f4e3f6}.trust{gap:14px}.btn{background:linear-gradient(110deg,#ff35c9,#922ee0);border:1px solid #ff9ce9;border-radius:28px;box-shadow:0 6px 24px #ff20c955;color:white}
+.section{padding:22px 0}.section-heading{display:block;text-align:left;margin:0 0 14px}.kicker{color:#ff69d8}.section-heading h2{font-size:27px;margin:5px 0}.section-heading p{color:#c9afd1}
+.search-wrap{max-width:none;border:1px solid #81358f;background:#1b0d26;border-radius:13px;padding:11px 17px;margin:0 0 16px;box-shadow:0 7px 22px #0006}.search-wrap span{color:#ff65d7}.search-wrap input{color:white}
+.category-grid{gap:15px}.category-card,.category-card.diamond{min-height:132px;padding:15px 18px;border-radius:17px;border:1px solid #9d3ba6;background:linear-gradient(120deg,#35123f,#160a20 78%);box-shadow:inset 0 0 22px #f22ac51c,0 9px 23px #0007}.category-card:after{background:#ff35c922}.category-art,.diamond .category-art{width:86px;height:86px;flex-basis:86px;border:1px solid #a94ca7;border-radius:16px;background:linear-gradient(145deg,#56205d,#1c0c29);font-size:55px}.category-info h3{font-size:22px}.category-info p{color:#d9c2e1}.choose,.diamond .choose{color:#ff65d8}.category-card.active,.category-card.diamond.active{border-color:#ff5bd4;box-shadow:0 0 0 1px #ff35c955,0 0 24px #ff35c933}
+.quick-like{text-align:left;margin-top:12px}.quick-like button{background:#1d0c27;border:1px solid #85368e;color:#ff9be5;border-radius:22px;padding:9px 15px}
+.shop-layout{grid-template-columns:minmax(0,1fr) 285px;gap:16px}.catalog{border:1px solid #92349c;border-radius:18px;padding:17px;background:linear-gradient(145deg,#24102e,#100617);box-shadow:0 12px 30px #0008}.catalog-head{border-bottom:1px solid #5c2b68;padding-bottom:12px}.catalog-head h2{font-size:22px;color:#fff}.catalog-head small{color:#ff75dc}.package-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.package{min-height:106px;padding:13px 9px;border-radius:13px;text-align:center;background:linear-gradient(145deg,#30143a,#160b20);border:1px solid #66336f}.pack-row{flex-direction:column;gap:5px}.pack-icon{font-size:23px;color:#ff65d8}.pack-price{margin:7px 0 0;color:#ff58d2;font-size:16px}.pack-duration{margin:4px 0;color:#d0b4d9}.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff55d5;background:#42164a;box-shadow:0 0 17px #ff35c955}
+.order-panel{border:1px solid #a23e9c;border-radius:17px;background:linear-gradient(145deg,#281331,#110819);box-shadow:0 12px 28px #0008}.order-panel h3{color:#ffe4f7}.player-box label,.summary span{color:#ff70d8}.player-box input{border-color:#803b83;background:#100719}.summary{border-color:#71377b;background:#160b20}.benefits{grid-template-columns:repeat(3,1fr);border:1px solid #74327e;border-radius:15px;background:#1b0d25;overflow:hidden;gap:0}.benefit{background:transparent;border:0;border-right:1px solid #60306a;border-radius:0}.benefit-icon{color:#ff55d1}footer{background:#08030d;border-color:#7a2b83}.footer-brand span{color:#ff62d5}
+.mobile-dock{background:#170922ed!important;border:1px solid #e52bc4!important;box-shadow:0 0 25px #ff35c955!important}.mobile-dock a{color:#e9c9ef!important}.mobile-dock a:hover{color:#ff4bd2!important}
+@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}.order-panel{position:static}}
+@media(max-width:600px){header{height:auto}.nav{padding:9px 0;flex-wrap:nowrap}.links{display:none}.support{font-size:10px;padding:9px 11px}.hero,.hero-inner{min-height:350px}.hero{background-position:center,right -15px center;background-size:cover,auto 105%}.hero-inner{padding:22px 8px}.hero-copy{max-width:68%}.hero h1{font-size:40px;letter-spacing:-2px}.hero p{font-size:12px}.trust{font-size:10px;gap:8px}.section{padding:17px 0}.section-heading h2{font-size:23px}.category-grid{gap:9px}.category-card,.category-card.diamond{min-height:112px;padding:9px 7px;gap:6px}.category-art,.diamond .category-art{width:49px;height:55px;flex:0 0 49px;font-size:34px;margin:0}.category-info h3{font-size:12px;margin-bottom:4px}.category-info p{font-size:9px;margin-bottom:5px}.choose{font-size:9px}.quick-like{text-align:center}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package{min-height:98px;padding:10px 6px}.pack-row{font-size:11px}.pack-price{font-size:15px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{border-bottom:1px solid #60306a;padding:10px}.mobile-dock{display:flex!important}}
+</style>
+
+
+<style id="sean-premium-package">
+.catalog {
+  border: 1px solid #8e299d;
+  border-radius: 20px;
+  background: linear-gradient(145deg,#1c0928,#0b0612);
+  box-shadow: 0 10px 30px #0008, inset 0 0 25px #e52bc411;
+}
+
+.catalog-head {
+  border-bottom: 1px solid #692477;
+  padding-bottom: 13px;
+  margin-bottom: 16px;
+}
+
+.package-grid {
+  gap: 12px;
+}
+
+.package {
+  position: relative;
+  overflow: hidden;
+  min-height: 125px;
+  padding: 15px 10px;
+  border: 1px solid #78318a;
+  border-radius: 16px;
+  background: linear-gradient(145deg,#291039,#100817);
+  text-align: center;
+  box-shadow: inset 0 0 18px #ff24c80d;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+
+.package:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg,transparent,#ff55dc,transparent);
+}
+
+.package:hover,
+.package.selected,
+.package.diamond-package:hover,
+.package.diamond-package.selected {
+  transform: translateY(-3px);
+  border-color: #ff4bd5;
+  background: linear-gradient(145deg,#48124e,#1d0929);
+  box-shadow: 0 0 18px #ff28cb55, inset 0 0 20px #ff28cb18;
+}
+
+.pack-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.pack-icon {
+  font-size: 30px;
+  color: #65caff;
+  filter: drop-shadow(0 0 8px #36aaff99);
+}
+
+.pack-duration {
+  color: #c9acd5;
+  font-size: 11px;
+}
+
+.pack-price {
+  margin: 9px 0 0;
+  color: #ff53d5;
+  font-size: 18px;
+  font-weight: 1000;
+  text-shadow: 0 0 10px #ff27c855;
+}
+
+@media(max-width:600px) {
+  .package-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 10px;
+  }
+  .package {
+    min-height: 112px;
+    padding: 13px 7px;
+  }
+  .pack-icon {
+    font-size: 28px;
+  }
+  .pack-row {
+    font-size: 12px;
+  }
+  .pack-price {
+    font-size: 17px;
+  }
+}
+</style>
+
+
+<style id="sean-strong-glow">
+.package {
+  border: 1px solid #c13acb !important;
+  box-shadow:
+    0 0 8px #d82bc944,
+    0 0 18px #d82bc922,
+    inset 0 0 15px #ed2bc91c !important;
+}
+
+.package:hover,
+.package.selected {
+  border: 1px solid #ff55df !important;
+  box-shadow:
+    0 0 10px #ff35d5,
+    0 0 25px #ff35d577,
+    0 0 42px #a52bff44,
+    inset 0 0 20px #ff35d533 !important;
+}
+
+.pack-icon {
+  filter: drop-shadow(0 0 7px #ff42d9)
+          drop-shadow(0 0 13px #bd35ff) !important;
+}
+
+.pack-price {
+  text-shadow:
+    0 0 7px #ff39d9,
+    0 0 15px #ff39d977 !important;
+}
+</style>
+
 </head>
 <body>
 <header>
 <div class="wrap nav">
 <a class="brand" href="#home">
-<div class="brand-logo">S</div>
-<div><strong>SEAN STORE</strong><small>IMPERIAL GAMING</small></div>
+<div class="brand-logo crown-logo">♛</div>
+<div><strong>SEAN STORE</strong><small>OFFICIAL GAMING STORE</small></div>
 </a>
 <nav class="links">
 <a href="#home">⌂ Home</a><a href="#produk">▣ Produk</a><a href="#layanan">✦ Layanan</a>
@@ -610,11 +866,11 @@ footer{background:#080610;border-top:1px solid #793d79}
 <section class="hero">
 <div class="wrap hero-inner">
 <div class="hero-copy">
-<div class="eyebrow">JASA PREMIUM FREE FIRE</div>
+<div class="eyebrow">TOP UP GAME TERPERCAYA!</div>
 <h1>SEAN <span>STORE</span></h1>
-<p>Top Up & Jasa Like Free Fire terpercaya. Pilih layanan favoritmu dengan harga yang jelas dan pemesanan praktis.</p>
+<p>CEPAT • AMAN • HARGA MURAH<br>⚡ Top Up Diamond & Membership FF</p>
 <div class="trust"><span>✦ 100% Aman</span><span>ϟ Proses Cepat</span><span>♛ Harga Terbaik</span></div>
-<a class="btn" href="#produk">🛒 PILIH LAYANAN →</a>
+<a class="btn" href="#produk">🛒 Order Sekarang →</a>
 </div>
 </div>
 </section>
@@ -630,23 +886,14 @@ footer{background:#080610;border-top:1px solid #793d79}
       <input id="productSearch" placeholder="Cari Diamond, Membership, Like...">
     </div>
     <div class="category-grid">
-<button class="category-card active" id="likeCategory" onclick="selectCategory('like')">
-<div class="category-art">👍</div>
-<div class="category-info">
-<h3>SUNTIK LIKE FF</h3>
-<p>Tingkatkan jumlah Like profil Free Fire kamu!</p>
-<span class="choose">PILIH LAYANAN →</span>
-</div>
+<button class="category-card diamond active" id="diamondCategory" onclick="selectCategory('diamond');selectDiamondType('diamond')">
+ <div class="category-art">💎</div><div class="category-info"><h3>DIAMOND FF</h3><p>Top Up Diamond Free Fire</p><span class="choose">PILIH PRODUK →</span></div>
 </button>
-<button class="category-card diamond" id="diamondCategory" onclick="selectCategory('diamond')">
-<div class="category-art">💎</div>
-<div class="category-info">
-<h3>DIAMOND FF</h3>
-<p>Top Up Diamond Free Fire dengan harga pilihan.</p>
-<span class="choose">PILIH LAYANAN →</span>
-</div>
+<button class="category-card" id="membershipCategory" onclick="selectCategory('diamond');selectDiamondType('membership')">
+ <div class="category-art">👑</div><div class="category-info"><h3>MEMBERSHIP</h3><p>Aktifkan Membership FF Sekarang!</p><span class="choose">PILIH MEMBERSHIP →</span></div>
 </button>
 </div>
+<div class="quick-like"><button type="button" onclick="selectCategory('like')">👍 Buka Paket Suntik Like FF</button></div>
 </section>
 
 <section class="wrap section" style="padding-top:0">
@@ -687,7 +934,7 @@ footer{background:#080610;border-top:1px solid #793d79}
 
 <footer>
 <div class="wrap footer-row">
-<div class="footer-brand">♛ SEAN STORE<span>IMPERIAL GAMING</span></div>
+<div class="footer-brand">♛ SEAN STORE<span>OFFICIAL GAMING STORE</span></div>
 <div class="footer-center">☏ WhatsApp Admin: 085262314105</div>
 <div class="footer-center">More Likes, More Fame</div>
 </div>
@@ -731,6 +978,8 @@ function selectDiamondType(type){
  diamondType=type;
  selectedPackage=null;
  document.getElementById("diamondTab").classList.toggle("active",type==="diamond");
+  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",type==="membership");
+  const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",type==="diamond");
  document.getElementById("membershipTab").classList.toggle("active",type==="membership");
  document.getElementById("selectedName").textContent="Belum memilih paket";
  document.getElementById("selectedPrice").textContent="-";
@@ -743,8 +992,9 @@ function selectCategory(category){
  currentCategory=category;
  selectedPackage=null;
  if(category==="diamond") diamondType="diamond";
- document.getElementById("likeCategory").classList.toggle("active",category==="like");
- document.getElementById("diamondCategory").classList.toggle("active",category==="diamond");
+ const lc=document.getElementById("likeCategory"); if(lc) lc.classList.toggle("active",category==="like");
+ const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",category==="diamond" && diamondType==="diamond");
+  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",category==="diamond" && diamondType==="membership");
  document.getElementById("diamondOptions").style.display=category==="diamond"?"flex":"none";
  document.getElementById("playerBox").classList.toggle("show",category==="diamond");
  document.getElementById("selectedName").textContent="Belum memilih paket";
@@ -764,7 +1014,6 @@ function renderPackages(){
  grid.innerHTML="";
  items.forEach((p,i)=>{
    if(keyword && !p[0].toLowerCase().includes(keyword)) return;
-
   const el=document.createElement("button");
   el.type="button";
   el.className="package"+(currentCategory==="diamond"?" diamond-package":"");
@@ -772,7 +1021,8 @@ function renderPackages(){
    (diamondType==="membership"?"👑":"💎");
   const price=currentCategory==="like"?p[2]:p[1];
   const duration=currentCategory==="like"?`<div class="pack-duration">Durasi ${p[1]}</div>`:"";
-  el.innerHTML=`<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
+  const isBestSeller=(currentCategory==="like" && p[0]==="1.000 Like") || (currentCategory==="diamond" && diamondType==="membership" && p[0]==="Bulanan Membership");
+  el.innerHTML=`${isBestSeller?'<span class="best-seller">BEST SELLER</span>':""}<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
   el.addEventListener("click",()=>selectPackage(items.indexOf(p)));
   grid.appendChild(el);
  });
@@ -834,3 +1084,8 @@ renderPackages();
 
     </body>
 </html>
+
+<style id="sean-best-seller">
+.package{position:relative;overflow:hidden}
+.best-seller{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:20px;background:linear-gradient(90deg,#ff279d,#9c35ff);color:white;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 0 12px #ff27c977}
+</style>
