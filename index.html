@@ -272,6 +272,129 @@ footer{
  .category-card{min-height:150px}
 }
 
+
+/* SEAN STORE PINK NEON REDESIGN */
+:root{
+ --bg:#090711;--panel:#151020;--panel2:#20142c;
+ --green:#ff4fa3;--green2:#c51c78;--gold:#ffd45c;
+ --blue:#b46aff;--line:#392344;--muted:#c0adc9;
+}
+body{
+ background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100b19 43%,#080710 100%);
+ color:#fff;
+}
+header{
+ background:rgba(10,7,17,.94);
+ border-bottom:1px solid #71305f;
+}
+.brand-logo{
+ border-color:#ff4fa3;color:#ff79ba;
+ box-shadow:0 0 18px #ff4fa355;
+ background:linear-gradient(145deg,#32112f,#130d20);
+}
+.brand small,.support span,.kicker,.choose{color:#ff72b7}
+.support{border-color:#a83b83;background:#1b1024}
+.links a:hover{color:#ff72b7}
+.hero{
+ min-height:390px;
+ border-bottom:1px solid #71305f;
+ background:
+ linear-gradient(90deg,#0b0713 0%,#160b20eF 38%,#170b2070 75%,#170b2033 100%),
+ url('aizen-banner.png') center right/cover no-repeat;
+}
+.hero-inner{min-height:390px}
+.eyebrow{
+ background:#35132f;color:#ff83c2;border-left-color:#ff4fa3;
+ border-radius:5px;
+}
+.hero h1 span{color:#ff62ad;text-shadow:0 0 22px #ff299b66}
+.hero p{color:#e0cde7}
+.trust span:first-letter{color:#ff62ad}
+.btn{
+ background:linear-gradient(120deg,#ff4fa3,#9b32c8);
+ border:1px solid #ff9bce;color:white;
+ box-shadow:0 6px 22px #e52b9b35;
+ border-radius:14px;
+}
+.section-heading h2{letter-spacing:1px}
+.category-card,.category-card.diamond{
+ background:linear-gradient(135deg,#29152f,#100d1b 78%);
+ border:1px solid #713d79;border-radius:19px;
+ box-shadow:0 12px 30px #0007;
+}
+.category-card:after{background:#ff4fa322}
+.category-card.active,.category-card.diamond.active{
+ border-color:#ff59ad;box-shadow:0 0 20px #ff4fa344;
+}
+.category-art,.diamond .category-art{
+ background:linear-gradient(145deg,#4a1e53,#171027);
+ border:1px solid #a64c9c;
+ text-shadow:0 0 22px #ff4fa3;
+ border-radius:20px;
+}
+.diamond .choose{color:#c58aff}
+.catalog{
+ background:linear-gradient(145deg,#1b1225,#0d0a15);
+ border:1px solid #67376d;border-radius:19px;
+ box-shadow:0 14px 35px #0008;
+}
+.catalog-head{border-bottom:1px solid #42264d;padding-bottom:12px}
+.catalog-head h2{color:#ffe3f3}
+.package{
+ background:linear-gradient(145deg,#24152e,#100d19);
+ border:1px solid #493052;border-radius:14px;
+}
+.package:hover,.package.selected,
+.package.diamond-package:hover,.package.diamond-package.selected{
+ border-color:#ff61b0;background:#35172f;
+ box-shadow:0 0 16px #ff4fa344;
+}
+.pack-icon,.diamond-package .pack-icon,
+.pack-price,.diamond-package .pack-price{color:#ff75b9}
+.order-panel{
+ background:linear-gradient(145deg,#21142b,#0e0a17);
+ border:1px solid #a04483;border-radius:18px;
+ box-shadow:0 12px 30px #0008;
+}
+.player-box label,.summary span{color:#ff75b9}
+.player-box input{border-color:#743c70;background:#100b18}
+.summary{border-color:#663768;background:#120d1b}
+.benefit{background:linear-gradient(145deg,#20142b,#100c18);border-color:#56315f}
+.benefit-icon{color:#ff75b9}
+footer{border-top:1px solid #71305f;background:#090711}
+.footer-brand span{color:#ff72b7}
+.mobile-dock{display:none}
+.mascot-chip{
+ display:inline-flex;align-items:center;gap:7px;
+ padding:7px 12px;border:1px solid #a74491;
+ border-radius:30px;background:#21112b;color:#ffd8ee;
+ font-size:12px;font-weight:800;
+ box-shadow:0 0 18px #ff4fa322;
+}
+@media(max-width:600px){
+ header{height:auto}
+ .nav{padding:9px 0;flex-wrap:wrap}
+ .links{order:3;width:100%;justify-content:space-around}
+ .hero,.hero-inner{min-height:350px}
+ .hero{background-position:62% center}
+ .hero-copy{max-width:88%}
+ .hero h1{font-size:38px}
+ .category-card{min-height:150px}
+ .mobile-dock{
+  display:flex;position:fixed;z-index:99;bottom:10px;left:4%;
+  width:92%;justify-content:space-around;align-items:center;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  background:#171020ed;border:1px solid #79406f;border-radius:22px;
+  box-shadow:0 8px 30px #000b;backdrop-filter:blur(14px);
+ }
+ .mobile-dock a{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:#e6cde9;font-size:10px;font-weight:bold;
+ }
+ .mobile-dock a span{font-size:19px}
+ body{padding-bottom:90px}
+}
+
 </style>
 </head>
 <body>
@@ -493,5 +616,13 @@ function buyNow(){
 renderPackages();
 
 </script>
+
+<nav class="mobile-dock" aria-label="Navigasi cepat">
+ <a href="#home"><span>⌂</span>Beranda</a>
+ <a href="#produk"><span>▣</span>Produk</a>
+ <a href="#layanan"><span>✦</span>Layanan</a>
+ <a href="https://wa.me/6285262314105"><span>☏</span>Admin</a>
+</nav>
+
 </body>
 </html>
