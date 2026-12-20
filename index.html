@@ -2,71 +2,458 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050906">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b09">
 <title>SEAN STORE — AIZEN IMPERIAL</title>
 <style>
-:root{--bg:#050806;--panel:#0b100d;--panel2:#101812;--green:#39ff78;--green2:#0ca94a;--gold:#d9b65b;--line:#28583a;--text:#f4fff6;--muted:#aab8ad;--glow:0 0 22px #24ff6b35}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 80% 15%,#12351d55,transparent 35%),radial-gradient(ellipse at 8% 75%,#15351d44,transparent 35%),var(--bg);font-family:Arial,Helvetica,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:linear-gradient(135deg,transparent 48%,#d9b65b22 49%,transparent 50%);background-size:70px 70px;z-index:-1}
-a{color:inherit;text-decoration:none}.wrap{width:min(1200px,96%);margin:auto}
-header{height:68px;border-bottom:1px solid var(--gold);background:#050806ed;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;min-width:210px}.logo{width:52px;height:48px;border:2px solid var(--green);border-radius:14px;display:grid;place-items:center;color:var(--green);font-weight:1000;font-size:30px;text-shadow:0 0 14px var(--green);box-shadow:var(--glow)}.brand strong{display:block;font-size:20px;font-style:italic;letter-spacing:.5px}.brand small{display:block;color:var(--green);font-weight:bold;font-size:12px;margin-top:2px}.links{display:flex;align-items:center;gap:30px;font-weight:700}.links a{display:flex;align-items:center;gap:8px;color:#e9f2eb}.links a:hover{color:var(--green)}.support{border:1px solid var(--gold);border-radius:30px;padding:10px 17px;font-size:13px;font-weight:800;white-space:nowrap}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:7px}
-.hero{min-height:420px;position:relative;overflow:hidden;border-bottom:1px solid var(--gold);background:linear-gradient(90deg,#030705 0%,#030705eF 34%,#06110bd0 55%,#03070538 100%),url('aizen-banner.png') center right/cover no-repeat}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#050806)}
-.hero-inner{position:relative;z-index:1;min-height:420px;display:flex;align-items:center;padding:48px 18px}.hero-copy{max-width:570px}.eyebrow{display:inline-block;background:linear-gradient(90deg,var(--green2),#174b2b);padding:7px 15px;border-left:4px solid var(--gold);font-size:14px;font-weight:900;font-style:italic;letter-spacing:1px}.hero h1{font-size:clamp(38px,6vw,62px);line-height:.98;margin:16px 0 12px;font-weight:1000;font-style:italic;text-transform:uppercase;text-shadow:0 4px 20px #000}.hero h1 span{color:var(--green);text-shadow:0 0 20px #39ff7866}.hero p{max-width:470px;color:#e0e9e2;line-height:1.5;font-size:16px}.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--green);border-radius:13px;padding:13px 22px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;background:linear-gradient(120deg,#168c3e,#063318);box-shadow:var(--glow);color:white}.btn.secondary{background:#070b08d9;border-color:#a6b2a8;box-shadow:none}.btn:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:2;margin-top:-45px}.stat{background:#080d0af2;border:1px solid var(--line);border-radius:14px;padding:13px 10px;text-align:center;font-weight:800;box-shadow:var(--glow)}.stat b{color:var(--gold);font-size:24px;margin-right:8px}
-section{padding:28px 0}.section-kicker{color:var(--green);font-size:14px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.section-title{font-size:clamp(28px,4vw,38px);font-style:italic;font-weight:1000;margin:0 0 2px}.section-sub{color:var(--muted);margin:0 0 16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 8px 14px}.watermark{color:#997c39;font-size:17px;letter-spacing:3px;text-align:right;opacity:.8}
-.package-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 8px}.package{color:var(--text);text-align:left;width:100%;font-family:inherit;background:linear-gradient(145deg,#111a13,#080c09);border:1px solid #315c3b;border-radius:12px;padding:13px 10px;min-height:84px;cursor:pointer;transition:.18s;box-shadow:inset 0 0 16px #39ff7808}.package:hover,.package.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 18px #d9b65b35;transform:translateY(-2px)}.pack-top{display:flex;align-items:center;gap:9px;color:var(--text);font-weight:900;font-size:16px}.gem{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;color:var(--gold);background:#d9b65b18;font-size:20px}.duration{font-size:13px;color:#d0d9d2;margin:3px 0 6px 38px}.price{color:var(--green);font-weight:1000;margin-left:38px;font-size:16px}
-.order{margin:0 3px;border:1px solid var(--green2);border-radius:15px;padding:16px;background:linear-gradient(110deg,#07130b,#080b09 70%);box-shadow:var(--glow);display:grid;grid-template-columns:1.2fr .9fr;gap:18px;align-items:center}.order h3{font-size:21px;margin:0 0 3px}.order p{color:var(--muted);font-size:13px;margin:0 0 10px}.summary{border:1px solid #314b37;border-radius:12px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}.summary strong{font-size:15px}.summary span{color:var(--green);font-weight:900}.order-action{text-align:center}.order-action .btn{width:100%;font-size:16px;padding:16px}.hint{font-size:12px;color:var(--muted);margin-top:9px}
-.review-grid,.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 8px}.info-card{background:linear-gradient(120deg,#111713,#090d0a);border:1px solid #34463a;border-radius:12px;padding:15px;display:flex;align-items:flex-start;gap:13px}.info-icon{font-size:25px;color:var(--green);background:#39ff7812;border-radius:10px;padding:9px}.info-card h4{margin:0 0 4px;font-size:15px}.info-card p{margin:0;color:#bdc9bf;font-size:13px;line-height:1.4}
-.service-grid{grid-template-columns:repeat(3,1fr)}.notice{margin:10px 8px 0;border:1px solid var(--gold);border-radius:10px;padding:12px 15px;color:#dbe4dc;font-size:13px;background:#15130b55}
-footer{border-top:1px solid var(--gold);text-align:center;padding:25px 12px 30px;background:#030604}.footer-brand{color:var(--green);font-size:23px;font-weight:1000;font-style:italic}.footer-sub{margin:4px 0 10px;color:#d4ddd5}.footer-contact{font-weight:800}.copyright{margin-top:12px;color:#aab4ac;font-size:13px}
-@media(max-width:850px){.links{gap:14px}.links a{font-size:13px}.package-grid{grid-template-columns:repeat(3,1fr)}.hero{background-position:58% center}.hero-copy{max-width:52%}.service-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){header{height:auto;min-height:64px}.nav{padding:8px 0;flex-wrap:wrap}.brand{min-width:0}.logo{width:42px;height:40px;font-size:24px}.brand strong{font-size:16px}.brand small{font-size:10px}.links{order:3;width:100%;justify-content:space-around;gap:8px;padding:7px 0 2px;border-top:1px solid #26392c}.links a{font-size:12px}.support{font-size:11px;padding:8px 10px}.hero,.hero-inner{min-height:400px}.hero{background-position:62% center;background-image:linear-gradient(90deg,#030705 0%,#030705ed 38%,#03070599 72%,#03070544 100%),url('aizen-banner.png')}.hero-inner{padding:34px 12px}.hero-copy{max-width:78%}.hero h1{font-size:39px}.hero p{font-size:14px}.stats{margin-top:-30px;gap:6px}.stat{font-size:11px;padding:11px 5px}.stat b{display:block;font-size:21px;margin:0 0 3px}.section-head{align-items:start}.watermark{display:none}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 3px}.package{padding:11px 8px}.pack-top{font-size:14px}.duration{font-size:12px}.price{font-size:14px}.order{grid-template-columns:1fr;padding:13px;margin:0}.review-grid,.service-grid{grid-template-columns:1fr;padding:0 3px}.section-title{font-size:29px}section{padding:23px 0}}
+:root{
+--bg:#080b09;--panel:#101512;--panel2:#151c17;
+--green:#39ef69;--green2:#159b43;--gold:#d9bd68;
+--blue:#42bfff;--white:#f4f7f5;--muted:#a4aea7;
+--line:#29372e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.wrap{width:min(1160px,94%);margin:auto}
+header{height:76px;background:#080b09ed;border-bottom:1px solid #28352c;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-logo{width:48px;height:48px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:27px;font-weight:1000}
+.brand strong{font-size:20px;font-style:italic;display:block}
+.brand small{font-size:11px;color:var(--green);font-weight:bold;letter-spacing:1px}
+.links{display:flex;gap:27px;font-weight:bold;font-size:14px}
+.links a{color:#c8d0ca}
+.links a:hover{color:var(--green)}
+.support{border:1px solid var(--green);border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;white-space:nowrap}
+.support span{color:var(--green);margin-right:6px}
+.hero{min-height:365px;background:linear-gradient(90deg,#070b09 0%,#080d0aee 36%,#080d0a66 75%,#080d0a33 100%),url('aizen-banner.png') center right/cover no-repeat;border-bottom:1px solid #29382e}
+.hero-inner{min-height:365px;display:flex;align-items:center;padding:35px 20px}
+.hero-copy{max-width:520px}
+.eyebrow{display:inline-block;background:#143b21;color:var(--green);padding:7px 13px;border-left:3px solid var(--green);font-weight:bold;font-size:12px;letter-spacing:1px}
+.hero h1{font-size:clamp(42px,6vw,68px);font-weight:1000;font-style:italic;line-height:.98;margin:17px 0 12px}
+.hero h1 span{color:var(--green)}
+.hero p{color:#c2cbc4;line-height:1.55;max-width:440px;font-size:15px}
+.trust{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0;color:#d7ded8;font-size:13px;font-weight:bold}
+.trust span:first-letter{color:var(--green)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:linear-gradient(110deg,#159a42,#0b5828);border:1px solid #48ed72;color:white;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer}
+.btn:hover{filter:brightness(1.15)}
+.section{padding:27px 0}
+.section-heading{text-align:center;margin-bottom:19px}
+.kicker{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px}
+.section-heading h2{font-size:29px;font-style:italic;margin:6px 0}
+.section-heading p{font-size:13px;color:var(--muted);margin:0}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.category-card{position:relative;display:flex;align-items:center;gap:22px;text-align:left;min-height:160px;padding:20px;border-radius:17px;background:linear-gradient(120deg,#14251a,#0d130f);border:1px solid #426b48;color:white;cursor:pointer;overflow:hidden;transition:.2s}
+.category-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#39ef6910;right:-60px;top:-70px;filter:blur(15px)}
+.category-card.diamond{background:linear-gradient(120deg,#101e29,#0b1118);border-color:#315b76}
+.category-card.active{border-color:var(--green);box-shadow:0 0 0 1px #39ef6940,0 0 24px #39ef6920}
+.category-card.diamond.active{border-color:var(--blue);box-shadow:0 0 0 1px #42bfff44,0 0 24px #42bfff20}
+.category-art{width:112px;height:112px;flex:0 0 112px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#1c3d25,#0b160e);border:1px solid #42784b;font-size:65px;text-shadow:0 0 22px #39ef69;z-index:1}
+.diamond .category-art{background:linear-gradient(145deg,#143a53,#0b1723);border-color:#3488bb;text-shadow:0 0 22px #42bfff}
+.category-info{z-index:1}
+.category-info h3{font-size:clamp(18px,2.3vw,27px);font-style:italic;margin:0 0 9px}
+.category-info p{font-size:13px;color:#b6c2b9;line-height:1.45;margin:0 0 13px}
+.choose{font-size:12px;font-weight:bold;color:var(--green)}
+.diamond .choose{color:var(--blue)}
+.shop-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:17px;align-items:start}
+.catalog{border:1px solid var(--line);border-radius:16px;padding:15px;background:linear-gradient(145deg,#0d120f,#090d0a)}
+.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.catalog-head h2{font-size:21px;font-style:italic;margin:0}
+.catalog-head small{color:var(--muted);font-size:11px}
+.package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.package{min-width:0;background:linear-gradient(145deg,#151d18,#0c110e);border:1px solid #34443a;border-radius:11px;padding:12px 8px;color:white;text-align:left;cursor:pointer;transition:.15s}
+.package:hover,.package.selected{border-color:var(--green);background:#14251a;box-shadow:0 0 13px #39ef6920}
+.package.diamond-package:hover,.package.diamond-package.selected{border-color:var(--blue);background:#10202b;box-shadow:0 0 13px #42bfff20}
+.pack-row{display:flex;align-items:center;gap:7px;font-weight:bold;font-size:13px}
+.pack-icon{font-size:21px;flex-shrink:0;color:var(--green)}
+.diamond-package .pack-icon{color:var(--blue)}
+.pack-duration{font-size:11px;color:#aebbb2;margin:4px 0 8px 28px}
+.pack-price{font-size:14px;color:var(--green);font-weight:900;margin-left:28px}
+.diamond-package .pack-price{color:var(--blue)}
+.order-panel{border:1px solid #3b7046;border-radius:15px;padding:16px;background:linear-gradient(145deg,#121b15,#090d0a);position:sticky;top:90px}
+.order-panel h3{font-size:18px;margin:0 0 5px}
+.order-panel>p{font-size:12px;color:var(--muted);margin:0 0 14px}
+.player-box{display:none;margin:12px 0}
+.player-box.show{display:block}
+.player-box label{display:block;color:var(--green);font-size:12px;font-weight:bold;margin-bottom:7px}
+.player-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #344d3a;background:#080d09;color:white;font-size:15px}
+.summary{border:1px solid #2d3e32;border-radius:10px;padding:13px;margin:12px 0;min-height:70px}
+.summary strong{display:block;font-size:13px;margin-bottom:7px}
+.summary span{color:var(--green);font-weight:900}
+.order-panel .btn{width:100%;font-size:13px}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin-top:10px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.benefit{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:12px;background:#0e1410}
+.benefit-icon{font-size:25px;color:var(--green)}
+.benefit strong{font-size:13px;display:block}
+.benefit small{font-size:11px;color:var(--muted)}
+footer{margin-top:25px;border-top:1px solid #344137;background:#070a08;padding:20px 0}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.footer-brand{font-size:21px;font-weight:1000;font-style:italic}
+.footer-brand span{display:block;font-size:11px;color:var(--green)}
+.footer-center{color:#bbc5bd;font-size:13px}
+.copyright{text-align:center;color:#78847b;font-size:11px;margin-top:17px}
+@media(max-width:850px){
+.links{gap:13px}.links a{font-size:12px}
+.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shop-layout{grid-template-columns:minmax(0,1fr) 250px}
+.category-card{gap:13px;padding:15px}.category-art{width:85px;height:85px;flex-basis:85px;font-size:50px}
+}
+@media(max-width:600px){
+header{height:auto}.nav{padding:9px 0;flex-wrap:wrap}
+.brand-logo{width:39px;height:39px;font-size:22px}
+.brand strong{font-size:16px}.brand small{font-size:9px}
+.support{font-size:10px;padding:9px}
+.links{order:3;width:100%;justify-content:space-around;border-top:1px solid #253329;padding:10px 0 3px}
+.hero,.hero-inner{min-height:330px}
+.hero{background-position:62% center}
+.hero-inner{padding:25px 10px}
+.hero-copy{max-width:78%}
+.hero h1{font-size:40px}
+.hero p{font-size:13px}
+.trust{font-size:10px;gap:10px}
+.section{padding:21px 0}
+.section-heading h2{font-size:25px}
+.category-grid{gap:9px}
+.category-card{min-height:150px;display:block;padding:12px 9px;text-align:center}
+.category-art{width:66px;height:66px;margin:0 auto 8px;font-size:40px}
+.category-info h3{font-size:14px;margin-bottom:5px}
+.category-info p{font-size:10px;margin-bottom:8px}
+.choose{font-size:10px}
+.shop-layout{grid-template-columns:1fr}
+.catalog{padding:10px}
+.catalog-head h2{font-size:18px}
+.catalog-head small{font-size:10px}
+.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.package{padding:10px 7px}
+.pack-row{font-size:12px}
+.pack-icon{font-size:19px}
+.pack-duration{font-size:10px}
+.pack-price{font-size:13px}
+.order-panel{position:static}
+.benefits{grid-template-columns:1fr}
+.benefit{padding:11px}
+.footer-row{flex-wrap:wrap}
+.footer-center{font-size:11px}
+}
+
+/* ===== AIZEN IMPERIAL PREMIUM REDESIGN ===== */
+:root{
+ --bg:#070907;
+ --panel:#101510;
+ --panel2:#151c15;
+ --green:#35d875;
+ --green2:#126b38;
+ --gold:#d8bd78;
+ --blue:#d8bd78;
+ --line:#393a2b;
+}
+body{
+ background:
+ radial-gradient(ellipse at 50% 0%,#172319 0%,#080b08 48%,#050605 100%);
+}
+header{
+ background:rgba(5,8,6,.94);
+ border-bottom:1px solid #79643a;
+}
+.brand-logo{
+ border-color:var(--gold);
+ color:var(--gold);
+ box-shadow:0 0 16px #d8bd7822;
+}
+.brand small,.support span{color:var(--gold)}
+.support{
+ border-color:#8b7548;
+ background:linear-gradient(135deg,#17170f,#0c100c);
+}
+.hero{
+ min-height:440px;
+ border-bottom:1px solid #8b7548;
+ background:
+ linear-gradient(90deg,#050806 0%,#080b08ed 34%,#080b0870 72%,#080b0833 100%),
+ url('aizen-banner.png') center right/cover no-repeat;
+}
+.hero-inner{min-height:440px}
+.eyebrow{
+ background:#211d12;
+ color:var(--gold);
+ border-left-color:var(--gold);
+}
+.hero h1{
+ text-shadow:0 5px 25px #000;
+ letter-spacing:-2px;
+}
+.hero h1 span{color:var(--gold)}
+.trust span:first-letter{color:var(--gold)}
+.btn{
+ background:linear-gradient(120deg,#b99a54,#80652f);
+ border:1px solid #ead49a;
+ color:#100f09;
+ box-shadow:0 5px 20px #b99a5425;
+}
+.btn:hover{filter:brightness(1.16)}
+.kicker,.choose{color:var(--gold)}
+.section-heading h2{letter-spacing:1px}
+.category-card{
+ background:linear-gradient(135deg,#19251b,#0b100c 75%);
+ border:1px solid #665b38;
+ border-radius:15px;
+ box-shadow:0 12px 30px #0005;
+}
+.category-card:after{background:#d8bd7810}
+.category-card.diamond{
+ background:linear-gradient(135deg,#242116,#0b0e0a 75%);
+ border-color:#806c42;
+}
+.category-card.active,.category-card.diamond.active{
+ border-color:var(--gold);
+ box-shadow:0 0 0 1px #d8bd7833,0 10px 28px #0008;
+}
+.category-art,.diamond .category-art{
+ background:linear-gradient(145deg,#293321,#10140d);
+ border:1px solid #9a8049;
+ text-shadow:0 0 20px #d8bd7855;
+}
+.diamond .choose{color:var(--gold)}
+.catalog{
+ background:linear-gradient(145deg,#111710,#080b08);
+ border:1px solid #625538;
+ box-shadow:0 14px 35px #0006;
+}
+.catalog-head{
+ padding-bottom:12px;
+ border-bottom:1px solid #393525;
+}
+.catalog-head h2{color:#f0e6c9}
+.package{
+ background:linear-gradient(145deg,#192019,#0b0f0b);
+ border:1px solid #394334;
+ border-radius:12px;
+}
+.package:hover,.package.selected,
+.package.diamond-package:hover,.package.diamond-package.selected{
+ border-color:var(--gold);
+ background:linear-gradient(145deg,#252719,#11150e);
+ box-shadow:0 0 16px #d8bd7820;
+}
+.pack-icon,.diamond-package .pack-icon,
+.pack-price,.diamond-package .pack-price{
+ color:var(--gold);
+}
+.order-panel{
+ background:linear-gradient(145deg,#191c13,#090c09);
+ border:1px solid #927747;
+ box-shadow:0 12px 30px #0007;
+}
+.player-box label,.summary span{color:var(--gold)}
+.player-box input{
+ border-color:#655638;
+ background:#090c09;
+}
+.summary{border-color:#665637;background:#0b0e0a}
+.benefit{
+ background:linear-gradient(145deg,#151b14,#0a0e0a);
+ border-color:#49432e;
+}
+.benefit-icon{color:var(--gold)}
+footer{
+ border-top:1px solid #79643a;
+ background:#050705;
+}
+.footer-brand span{color:var(--gold)}
+@media(max-width:600px){
+ .hero,.hero-inner{min-height:350px}
+ .hero{background-position:60% center}
+ .hero-copy{max-width:88%}
+ .hero h1{font-size:38px}
+ .category-card{min-height:150px}
+}
+
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#home"><div class="logo">S</div><div><strong>SEAN STORE</strong><small>JASA LIKE FREE FIRE</small></div></a>
-<nav class="links"><a href="#home">⌂ &nbsp;Home</a><a href="#paket">▦ &nbsp;Paket</a><a href="#ulasan">★ &nbsp;Ulasan</a><a href="#layanan">⚙ &nbsp;Layanan</a></nav>
-<a class="support" href="https://wa.me/6285262314105"><span class="dot"></span>ADMIN SUPPORT</a>
-</div></header>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#home">
+<div class="brand-logo">S</div>
+<div><strong>SEAN STORE</strong><small>AIZEN IMPERIAL</small></div>
+</a>
+<nav class="links">
+<a href="#home">⌂ Home</a><a href="#produk">▣ Produk</a><a href="#layanan">✦ Layanan</a>
+</nav>
+<a class="support" href="https://wa.me/6285262314105"><span>●</span> ADMIN SUPPORT</a>
+</div>
+</header>
+
 <main id="home">
-<div class="hero"><div class="wrap hero-inner"><div class="hero-copy">
-<div class="eyebrow">JASA LIKE FREE FIRE</div>
-<h1>BUAT PROFILMU<br><span>LEBIH POPULER.</span></h1>
-<p>Pilih paket like sesuai kebutuhanmu. Detail pesanan akan disiapkan otomatis dan kamu bisa melanjutkan transaksi melalui WhatsApp admin.</p>
-<div class="actions"><a class="btn" href="#paket">🛒 PILIH PAKET</a><a class="btn secondary" href="#layanan">ⓘ INFO LAYANAN</a></div>
-</div></div></div>
-<div class="wrap"><div class="stats"><div class="stat"><b>✓</b>Detail harga jelas</div><div class="stat"><b>⚡</b>Order via WhatsApp</div><div class="stat"><b>13</b>Pilihan paket</div></div></div>
-<section id="paket" class="wrap">
-<div class="section-head"><div><div class="section-kicker">DAFTAR HARGA</div><h2 class="section-title">Pilih Paket Like</h2><p class="section-sub">Pilih paket untuk melihat ringkasan pesanan.</p></div><div class="watermark">SEAN STORE ✦<br><small>MORE LIKES, MORE FAME</small></div></div>
-<div class="package-grid" id="packageGrid"></div>
+<section class="hero">
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<div class="eyebrow">JASA PREMIUM FREE FIRE</div>
+<h1>SEAN <span>STORE</span></h1>
+<p>Top Up & Jasa Like Free Fire terpercaya. Pilih layanan favoritmu dengan harga yang jelas dan pemesanan praktis.</p>
+<div class="trust"><span>✦ 100% Aman</span><span>ϟ Proses Cepat</span><span>♛ Harga Terbaik</span></div>
+<a class="btn" href="#produk">🛒 PILIH LAYANAN →</a>
+</div>
+</div>
 </section>
-<section class="wrap" style="padding-top:0"><div class="order"><div><h3>▤ &nbsp;Ringkasan Pesanan</h3><p>Paket pilihanmu akan dimasukkan ke pesan WhatsApp.</p><div class="summary"><strong id="selectedName">▣ &nbsp;Belum memilih paket</strong><span id="selectedPrice">-</span></div></div><div class="order-action"><button class="btn" onclick="buyNow()">☏ &nbsp; PESAN SEKARANG VIA WHATSAPP</button><div class="hint">ⓘ &nbsp;WhatsApp akan terbuka dengan pesan siap dikirim.</div></div></div></section>
-<section id="ulasan" class="wrap"><div class="section-head"><div><div class="section-kicker">ULASAN</div><h2 class="section-title">Ulasan Pelanggan</h2><p class="section-sub">Ulasan asli pelanggan akan ditampilkan di bagian ini.</p></div></div><div class="review-grid">
-<div class="info-card"><div class="info-icon">♟</div><div><h4>Belum ada ulasan pelanggan</h4><p>Setelah pelanggan memberikan testimoni, ulasannya bisa ditambahkan di sini.</p></div></div>
-<div class="info-card"><div class="info-icon" style="color:var(--gold)">★</div><div><h4>Ingin memberi ulasan?</h4><p>Hubungi admin melalui WhatsApp setelah pesanan selesai untuk mengirimkan pengalamanmu.</p></div></div>
-</div></section>
-<section id="layanan" class="wrap"><div class="section-head"><div><div class="section-kicker">INFORMASI</div><h2 class="section-title">Layanan Pemesanan</h2><p class="section-sub">Informasi jelas dan pemesanan praktis.</p></div></div><div class="service-grid">
-<div class="info-card"><div class="info-icon">✓</div><div><h4>Pemesanan Praktis</h4><p>Pilih paket dan lanjutkan transaksi langsung dengan admin.</p></div></div>
-<div class="info-card"><div class="info-icon">♢</div><div><h4>Harga Transparan</h4><p>Jumlah like, durasi, dan harga ditampilkan sebelum pemesanan.</p></div></div>
-<div class="info-card"><div class="info-icon">☏</div><div><h4>Chat WhatsApp</h4><p>Detail pesanan otomatis disiapkan untuk dikirim ke admin.</p></div></div>
-</div><div class="notice">ⓘ &nbsp;Info pesanan terbaru<br>Notifikasi pembelian akan ditampilkan setelah tersedia integrasi transaksi yang mencatat pesanan sungguhan.</div></section>
+
+<section class="wrap section" id="produk">
+<div class="section-heading">
+<div class="kicker">SEAN STORE MARKETPLACE</div>
+<h2>PILIH PRODUK</h2>
+<p>Pilih layanan yang kamu butuhkan</p>
+</div>
+<div class="category-grid">
+<button class="category-card active" id="likeCategory" onclick="selectCategory('like')">
+<div class="category-art">👍</div>
+<div class="category-info">
+<h3>SUNTIK LIKE FF</h3>
+<p>Tingkatkan jumlah Like profil Free Fire kamu!</p>
+<span class="choose">PILIH LAYANAN →</span>
+</div>
+</button>
+<button class="category-card diamond" id="diamondCategory" onclick="selectCategory('diamond')">
+<div class="category-art">💎</div>
+<div class="category-info">
+<h3>DIAMOND FF</h3>
+<p>Top Up Diamond Free Fire dengan harga pilihan.</p>
+<span class="choose">PILIH LAYANAN →</span>
+</div>
+</button>
+</div>
+</section>
+
+<section class="wrap section" style="padding-top:0">
+<div class="shop-layout">
+<div class="catalog">
+<div class="catalog-head">
+<h2 id="catalogTitle">👍 PAKET SUNTIK LIKE</h2>
+<small id="catalogSubtitle">13 pilihan paket</small>
+</div>
+<div class="package-grid" id="packageGrid"></div>
+</div>
+<aside class="order-panel">
+<h3>▣ Ringkasan Pesanan</h3>
+<p>Paket pilihanmu akan muncul di sini.</p>
+<div class="player-box" id="playerBox">
+<label for="playerId">PLAYER ID FREE FIRE</label>
+<input id="playerId" type="text" inputmode="numeric" placeholder="Masukkan Player ID">
+</div>
+<div class="summary">
+<strong id="selectedName">Belum memilih paket</strong>
+<span id="selectedPrice">-</span>
+</div>
+<button class="btn" onclick="buyNow()">☏ PESAN VIA WHATSAPP →</button>
+<div class="hint">WhatsApp akan terbuka dengan detail pesanan siap dikirim.</div>
+</aside>
+</div>
+<div class="benefits" id="layanan">
+<div class="benefit"><div class="benefit-icon">ϟ</div><div><strong>Proses Praktis</strong><small>Pemesanan langsung melalui admin</small></div></div>
+<div class="benefit"><div class="benefit-icon">♢</div><div><strong>Harga Transparan</strong><small>Harga terlihat sebelum memesan</small></div></div>
+<div class="benefit"><div class="benefit-icon">☏</div><div><strong>Chat WhatsApp</strong><small>Detail pesanan disiapkan otomatis</small></div></div>
+</div>
+</section>
 </main>
-<footer><div class="footer-brand">♛ SEAN STORE</div><div class="footer-sub">Jasa Like Free Fire</div><div class="footer-contact">☏ &nbsp;WhatsApp Admin: 085262314105</div><div class="copyright">© 2026 SEAN STORE</div></footer>
+
+<footer>
+<div class="wrap footer-row">
+<div class="footer-brand">♛ SEAN STORE<span>AIZEN IMPERIAL</span></div>
+<div class="footer-center">☏ WhatsApp Admin: 085262314105</div>
+<div class="footer-center">More Likes, More Fame</div>
+</div>
+<div class="copyright">© 2026 SEAN STORE. All Rights Reserved.</div>
+</footer>
+
 <script>
-const packages=[
-["220 Like","1 Hari",5000],["1.000 Like","5 Hari",16000],["2.000 Like","10 Hari",32000],["3.300 Like","15 Hari",53000],["5.000 Like","23 Hari",80000],
-["6.600 Like","30 Hari",105000],["10.000 Like","46 Hari",150000],["13.200 Like","60 Hari",198000],["15.000 Like","69 Hari",225000],["18.000 Like","82 Hari",270000],
-["20.000 Like","91 Hari",300000],["27.000 Like","123 Hari",405000],["50.000 Like","228 Hari",750000]
+const likePackages=[
+["220 Like","1 Hari",5000],["1.000 Like","5 Hari",16000],
+["2.000 Like","10 Hari",32000],["3.300 Like","15 Hari",53000],
+["5.000 Like","23 Hari",80000],["6.600 Like","30 Hari",105000],
+["10.000 Like","46 Hari",150000],["13.200 Like","60 Hari",198000],
+["15.000 Like","69 Hari",225000],["18.000 Like","82 Hari",270000],
+["20.000 Like","91 Hari",300000],["27.000 Like","123 Hari",405000],
+["50.000 Like","228 Hari",750000]
 ];
+const diamondPackages=[
+[5,904],[10,1809],[12,1953],[55,7915],[70,9375],[80,11184],
+[100,14021],[120,16385],[130,18194],[140,18747],[145,19652],
+[150,20556],[190,25758],[200,27566],[210,28122],[280,37495],
+[355,46866],[420,56242],[500,66517],[510,68326],[565,74988],
+[635,84360],[720,93721],[800,104904],[860,112468],[930,121843],
+[1000,131215],[1050,138226],[1075,140587],[1080,141491],
+[1450,193631],[2180,290433],[2200,288183],[3640,484033]
+].map(x=>[x[0].toLocaleString("id-ID")+" Diamonds",x[1]]);
+
+let currentCategory="like";
 let selectedPackage=null;
-const rupiah=n=>"Rp "+n.toLocaleString("id-ID");
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
 const grid=document.getElementById("packageGrid");
-packages.forEach((p,i)=>{const el=document.createElement("button");el.type="button";el.className="package";el.innerHTML=`<div class="pack-top"><span class="gem">♢</span><span>${p[0]}</span></div><div class="duration">Durasi ${p[1]}</div><div class="price">${rupiah(p[2])}</div>`;el.addEventListener("click",()=>selectPackage(i));grid.appendChild(el)});
-function selectPackage(i){selectedPackage=packages[i];document.querySelectorAll(".package").forEach((el,n)=>el.classList.toggle("selected",n===i));document.getElementById("selectedName").textContent=selectedPackage[0]+" • Durasi "+selectedPackage[1];document.getElementById("selectedPrice").textContent=rupiah(selectedPackage[2]);}
-function buyNow(){if(!selectedPackage){alert("Silakan pilih paket terlebih dahulu.");document.getElementById("paket").scrollIntoView({behavior:"smooth"});return;}const msg=`Halo Admin SEAN STORE, saya ingin memesan:%0A%0APaket: ${encodeURIComponent(selectedPackage[0])}%0ADurasi: ${encodeURIComponent(selectedPackage[1])}%0AHarga: ${encodeURIComponent(rupiah(selectedPackage[2]))}%0A%0AMohon info proses selanjutnya. Terima kasih.`;window.open("https://wa.me/6285262314105?text="+msg,"_blank");}
+
+function selectCategory(category){
+ currentCategory=category;
+ selectedPackage=null;
+ document.getElementById("likeCategory").classList.toggle("active",category==="like");
+ document.getElementById("diamondCategory").classList.toggle("active",category==="diamond");
+ document.getElementById("playerBox").classList.toggle("show",category==="diamond");
+ document.getElementById("selectedName").textContent="Belum memilih paket";
+ document.getElementById("selectedPrice").textContent="-";
+ document.getElementById("catalogTitle").textContent=category==="like"?"👍 PAKET SUNTIK LIKE":"💎 PAKET DIAMOND FF";
+ document.getElementById("catalogSubtitle").textContent=category==="like"?"13 pilihan paket":"34 pilihan paket";
+ renderPackages();
+}
+
+function renderPackages(){
+ const items=currentCategory==="like"?likePackages:diamondPackages;
+ grid.innerHTML="";
+ items.forEach((p,i)=>{
+  const el=document.createElement("button");
+  el.type="button";
+  el.className="package"+(currentCategory==="diamond"?" diamond-package":"");
+  const icon=currentCategory==="like"?"👍":"💎";
+  const price=currentCategory==="like"?p[2]:p[1];
+  const duration=currentCategory==="like"?`<div class="pack-duration">Durasi ${p[1]}</div>`:"";
+  el.innerHTML=`<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
+  el.addEventListener("click",()=>selectPackage(i));
+  grid.appendChild(el);
+ });
+}
+
+function selectPackage(i){
+ const items=currentCategory==="like"?likePackages:diamondPackages;
+ selectedPackage=items[i];
+ document.querySelectorAll(".package").forEach((el,n)=>el.classList.toggle("selected",n===i));
+ const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
+ const duration=currentCategory==="like"?" • "+selectedPackage[1]:"";
+ document.getElementById("selectedName").textContent=selectedPackage[0]+duration;
+ document.getElementById("selectedPrice").textContent=rupiah(price);
+}
+
+function buyNow(){
+ if(!selectedPackage){
+  alert("Silakan pilih paket terlebih dahulu.");
+  return;
+ }
+ const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
+ const lines=[
+ "Halo Admin SEAN STORE, saya ingin memesan:",
+ "",
+ "Kategori: "+(currentCategory==="like"?"Suntik Like FF":"Diamond FF"),
+ "Paket: "+selectedPackage[0]
+ ];
+ if(currentCategory==="like")lines.push("Durasi: "+selectedPackage[1]);
+ if(currentCategory==="diamond"){
+  const id=document.getElementById("playerId").value.trim();
+  if(!id){alert("Silakan masukkan Player ID Free Fire.");document.getElementById("playerId").focus();return;}
+  lines.push("Player ID: "+id);
+ }
+ lines.push("Harga: "+rupiah(price),"","Mohon info proses selanjutnya. Terima kasih.");
+ window.open("https://wa.me/6285262314105?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+renderPackages();
 </script>
-</body></html>
+</body>
+</html>
