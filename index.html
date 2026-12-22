@@ -1,171 +1,637 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101713">
-<meta name="description" content="SEAN STORE - Jasa Like Free Fire. Pilih paket dan pesan melalui WhatsApp.">
-<title>SEAN STORE | Jasa Like Free Fire</title>
-<style>
-:root{--bg:#101713;--surface:#18221c;--surface2:#202d24;--green:#70c995;--green2:#3b9b65;--text:#f2f6f2;--muted:#a5b2a8;--line:#304238}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.wrap{width:min(1050px,92%);margin:auto}
-nav{position:sticky;top:0;z-index:10;background:#101713f2;border-bottom:1px solid var(--line)}
-.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--green);color:#102017;display:grid;place-items:center;font-weight:900;font-size:21px}
-.brand strong{font-size:15px;letter-spacing:1.2px}
-.brand small{display:block;color:var(--green);font-size:10px;letter-spacing:1.5px}
-.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}
-.navlinks a:hover{color:var(--green)}
-.status{font-size:11px;color:var(--green);border:1px solid #42634e;border-radius:30px;padding:7px 11px}
-.hero{padding:38px 0 30px}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
-.kicker{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:bold}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.5px;margin:13px 0}
-h1 span{color:var(--green)}
-.hero p{color:var(--muted);max-width:490px;font-size:15px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
-.primary{background:var(--green);color:#102017}
-.secondary{border:1px solid var(--line);color:var(--text);background:var(--surface)}
-.hero-image{width:100%;height:300px;object-fit:cover;object-position:center 30%;border-radius:15px;border:1px solid var(--line);display:block;background:#1b2920}
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px auto 0}
-.trust div{padding:13px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-align:center;color:#dce6de;font-size:12px}
-.trust b{display:block;color:var(--green);font-size:18px;margin-bottom:2px}
-.section{padding:45px 0}
-.heading{text-align:left;margin-bottom:20px}
-.heading small{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:bold}
-.heading h2{font-size:27px;margin:5px 0}
-.heading p{font-size:13px;color:var(--muted)}
-.packages{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.package{width:100%;text-align:left;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.package.active{border:2px solid var(--green);background:#1c3023;padding:15px}
-.package h3{font-size:15px}
-.package small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
-.money{color:var(--green);font-weight:bold;white-space:nowrap;font-size:15px}
-.order{margin-top:18px;padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.order h3{font-size:17px}
-.order p{color:var(--muted);font-size:13px;margin-top:4px}
-.selected{display:flex;justify-content:space-between;gap:12px;margin:15px 0;padding:13px;background:#101713;border-radius:8px;font-size:13px}
-.selected span{color:var(--muted)}.selected strong{color:var(--green)}
-.order .btn{width:100%}.hint{text-align:center;font-size:11px!important}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-.info,.review,.notice{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:17px}
-.symbol{color:var(--green);font-size:22px}
-.info h3{font-size:14px;margin:8px 0 4px}
-.info p,.review p,.notice p{font-size:12px;color:var(--muted);line-height:1.65}
-.reviews{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.review strong{font-size:13px}.stars{color:#e3c879;letter-spacing:2px;font-size:13px;margin:5px 0}
-.review .empty{color:var(--muted);font-style:italic}
-.notice{display:flex;align-items:flex-start;gap:12px}
-.notice .symbol{font-size:20px}
-footer{border-top:1px solid var(--line);padding:25px 0;text-align:center;color:var(--muted);font-size:12px}
-footer strong{color:var(--green);letter-spacing:1px}
-@media(max-width:680px){
- .nav{min-height:62px}.navlinks{display:none}.hero{padding:25px 0}
- .hero-grid{grid-template-columns:1fr;gap:20px}.hero-image{height:230px;object-position:center 25%}
- h1{font-size:39px}.packages{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr}
- .reviews{grid-template-columns:1fr}.section{padding:34px 0}
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeanStore — Like FF & Top Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07040a;--panel:#120817;--panel2:#1b0b22;--bd:#ff2e93;--bd2:rgba(255,46,147,.38);--pk:#ff2e93;--pk2:#ff79c6;--tx:#fff;--mut:#c7b8d4;--ok:#38f29d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Space Grotesk',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(255,46,147,.26),transparent 45%),var(--bg);color:var(--tx);overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+    header{position:sticky;top:0;z-index:40;background:rgba(10,4,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd2)}
+    .nav{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem}
+    .pills{display:flex;gap:6px;flex-wrap:wrap}
+    .pill-btn{cursor:pointer;font-family:inherit;font-weight:700;font-size:.8rem;color:var(--tx);background:var(--panel);border:1px solid var(--bd2);padding:7px 13px;border-radius:999px;text-decoration:none}
+    .pill-btn.active,.pill-btn:hover{background:linear-gradient(135deg,var(--pk),#c8136d);border-color:var(--pk)}
+    .hero-banner{margin-top:12px;border-radius:18px;overflow:hidden;border:2px solid var(--bd);box-shadow:0 0 28px rgba(255,46,147,.25);background:#14061b}
+    .hero-banner img{width:100%;aspect-ratio:21/9;max-height:390px;object-fit:contain;display:block;padding:5px}
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+    @media(max-width:820px){.trust{grid-template-columns:repeat(2,1fr)}}
+    .tcard{background:var(--panel);border:1px solid var(--bd2);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px}
+    .tico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,46,147,.16);color:var(--pk2);font-weight:800}
+    .tcard strong{display:block;font-size:.86rem}.tcard span{font-size:.74rem;color:var(--mut)}
+    .main-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+    .sidebar{display:none !important}
+    .catalog-box,#cards,#subTabs{display:block !important}
+    #cards{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .sidebar{background:var(--panel);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden}
+    .sb-head{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--bd2);background:rgba(255,46,147,.12)}
+    .sb-group{border-bottom:1px solid rgba(255,46,147,.18)}
+    .sb-group:last-child{border-bottom:none}
+    .sb-main{width:100%;text-align:left;cursor:pointer;font-family:inherit;font-weight:800;font-size:.92rem;color:var(--tx);background:none;border:none;padding:13px 14px;display:flex;justify-content:space-between;align-items:center}
+    .sb-main.active{background:rgba(255,46,147,.22);color:var(--pk2)}
+    .sb-subs{display:none;flex-direction:column;gap:4px;padding:0 10px 10px;background:rgba(7,4,10,.35)}
+    .sb-group.open .sb-subs{display:flex}
+    .sb-sub{width:100%;text-align:left;cursor:pointer;font-family:inherit;font-weight:700;font-size:.83rem;color:var(--mut);background:var(--panel2);border:1px solid var(--bd2);border-radius:10px;padding:9px 12px}
+    .sb-sub.active,.sb-sub:hover{color:#fff;background:var(--pk);border-color:var(--pk)}
+    .catalog-box{background:var(--panel);border:1.5px solid var(--bd);border-radius:16px;padding:14px}
+    .cat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .sub-tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .stab{cursor:pointer;font-family:inherit;font-weight:700;font-size:.8rem;padding:7px 13px;border-radius:10px;border:1px solid var(--bd2);background:var(--panel2);color:var(--mut)}
+    .stab.active{background:var(--pk);color:#fff;border-color:var(--pk)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
+    .card{background:var(--panel2);border:1px solid var(--bd2);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative}
+    .badge{position:absolute;top:-8px;right:8px;background:linear-gradient(135deg,#ffd166,var(--pk));color:#09050c;font-size:.64rem;font-weight:800;padding:2px 8px;border-radius:999px}
+    .art{height:108px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,46,147,.28),rgba(10,4,15,.9));font-size:1.5rem}.art img{width:100%;height:100%;object-fit:contain;display:block;padding:5px}
+    .cname{font-weight:700;font-size:.9rem;margin-top:8px}
+    .cprice{color:var(--pk2);font-weight:800;font-size:1rem;margin-top:2px}
+    .cold{color:var(--mut);font-size:.73rem;text-decoration:line-through;margin-right:5px}
+    .cdisc{color:var(--ok);font-size:.7rem;font-weight:700}
+    .buy{width:100%;cursor:pointer;font-family:inherit;font-weight:800;font-size:.8rem;color:#fff;background:linear-gradient(135deg,var(--pk),#b80d62);border:none;padding:8px;border-radius:9px}
+    footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--mut)}
+  
+    .cat-banner{width:100%;cursor:pointer;border:2px solid var(--bd);border-radius:16px;overflow:hidden;background:#14061b;box-shadow:0 0 22px rgba(255,46,147,.25);padding:0;margin-bottom:0;position:relative;display:block;text-align:left;transition:transform .15s ease,box-shadow .15s ease}
+    .cat-banner:active{transform:scale(.99)}
+    .cat-banner img{width:100%;aspect-ratio:2117/743;object-fit:contain;display:block;padding:5px}
+    .cat-banner-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(18,8,23,.95);border-top:1px solid var(--bd2);font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.84rem;color:#fff}
+    .cat-banner-bar span:last-child{color:var(--pk2)}
+    
+    .sidebar:not(.collapsed) .cat-banner{margin-bottom:10px}
+  
+.sidebar .cat-banner{cursor:default;pointer-events:none;margin-bottom:10px}
+  
+  .auth-bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .auth-btn{background:linear-gradient(135deg,var(--pk),#b80d62);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap}
+  .auth-btn.ghost{background:rgba(35,20,32,.9);border:1px solid rgba(255,46,147,.38);color:#ffd8ea}
+  .auth-user{font-size:12px;color:#ffd8ea;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  @media(max-width:460px){
+    .logo{font-size:1.05rem}
+    .auth-user{max-width:86px;font-size:11px}
+    .auth-btn{padding:6px 9px;font-size:11.5px}
+  }
+
+  .bottom-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));z-index:950;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:22px;background:rgba(16,7,22,.88);backdrop-filter:blur(16px);border:1.5px solid rgba(255,46,147,.45);box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 24px rgba(255,46,147,.22)}
+  .bnav-item{appearance:none;border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:.7rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:16px;cursor:pointer;text-decoration:none;transition:all .18s ease;position:relative}
+  .bnav-item svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bnav-item:hover{color:#fff;background:rgba(255,46,147,.12)}
+  .bnav-item.active{color:#fff;background:linear-gradient(180deg,rgba(255,46,147,.28),rgba(184,13,98,.2));box-shadow:inset 0 0 0 1px rgba(255,121,198,.45),0 0 14px rgba(255,46,147,.28)}
+  .bnav-item.active svg{filter:drop-shadow(0 0 6px rgba(255,46,147,.8))}
+  .history-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+  .history-modal.open{display:flex}
+  .history-box{width:100%;max-width:520px;max-height:80vh;overflow:auto;background:#160c14;border:1.5px solid #6b2b4d;border-radius:16px;padding:16px;color:#fff}
+  .history-item{border:1px solid #3c1b2e;border-radius:12px;padding:10px 12px;margin-top:10px;background:#1f111c;font-size:13px}
+  .badge-pending{color:#ffc857;font-weight:700}
+  .badge-done{color:#5ef2a6;font-weight:700}
+
 </style>
 </head>
 <body>
-<nav><div class="wrap nav">
- <a class="brand" href="#">
-  <span class="logo">S</span><span><strong>SEAN STORE</strong><small>JASA LIKE FREE FIRE</small></span>
- </a>
- <div class="navlinks"><a href="#paket">Paket</a><a href="#ulasan">Ulasan</a><a href="#layanan">Layanan</a></div>
- <span class="status">● ADMIN SUPPORT</span>
-</div></nav>
+  <header>
+    <div class="wrap nav">
+      <div class="logo">👑 Sean<span style="color:var(--pk2)">Store</span></div>
+      <div class="auth-bar" id="authBar">
+        <span class="auth-user" id="authUserLabel">Belum login</span>
+        <button class="auth-btn ghost" id="openHistoryBtn" type="button">Riwayat</button>
+        <button class="auth-btn" id="googleLoginBtn" type="button">Login Google</button>
+        <button class="auth-btn ghost" id="googleLogoutBtn" type="button" style="display:none">Keluar</button>
+      </div>
+    </div>
+  </header>
 
-<header class="hero"><div class="wrap hero-grid">
- <div>
-  <div class="kicker">JASA LIKE FREE FIRE</div>
-  <h1>BUAT PROFILMU<br><span>LEBIH POPULER.</span></h1>
-  <p>Pilih paket like sesuai kebutuhanmu. Detail pesanan akan disiapkan otomatis dan kamu bisa melanjutkan transaksi melalui WhatsApp admin.</p>
-  <div class="actions"><a class="btn primary" href="#paket">PILIH PAKET</a><a class="btn secondary" href="#layanan">INFO LAYANAN</a></div>
- </div>
- <img class="hero-image" src="ulquiorra.png" alt="Ilustrasi Ulquiorra untuk SEAN STORE">
-</div></header>
+  <main class="wrap">
+    <div class="hero-banner">
+      <img src="banner-sean.png?v=20261221" alt="Banner SeanStore" />
+    </div>
 
-<div class="wrap trust">
- <div><b>✓</b>Detail harga jelas</div><div><b>↗</b>Order via WhatsApp</div><div><b>13</b>Pilihan paket</div>
-</div>
+    <section class="trust">
+      <div class="tcard"><div class="tico">⚡</div><div><strong>Proses Super Cepat</strong><span>Hitungan Detik</span></div></div>
+      <div class="tcard"><div class="tico">🛡️</div><div><strong>100% Aman</strong><span>ID FF Saja</span></div></div>
+      <div class="tcard"><div class="tico">🏷️</div><div><strong>Harga Terbaik</strong><span>Bikin Hemat</span></div></div>
+      <div class="tcard"><div class="tico">🎧</div><div><strong>CS Responsif</strong><span>Siap Bantu</span></div></div>
+    </section>
 
-<section class="section" id="paket"><div class="wrap">
- <div class="heading"><small>DAFTAR HARGA</small><h2>Pilih Paket Like</h2><p>Pilih paket untuk melihat ringkasan pesanan.</p></div>
- <div class="packages" id="packages"></div>
- <div class="order">
-  <h3>Ringkasan Pesanan</h3><p>Paket pilihanmu akan dimasukkan ke pesan WhatsApp.</p>
-  <div class="selected"><span id="selectedName">Belum memilih paket</span><strong id="selectedPrice">-</strong></div>
-  <button class="btn primary" onclick="buyNow()">PESAN SEKARANG VIA WHATSAPP</button>
-  <p class="hint">WhatsApp akan terbuka dengan pesan siap dikirim.</p>
- </div>
-</div></section>
+    <section class="main-grid" id="catalog">
+      <div class="sidebar">
+                <div class="cat-banner" id="catBannerBtn" type="button" aria-expanded="false" aria-disabled="true">
+          <img src="kategori%20banner.png" alt="Kategori Free Fire" />
+          <div class="cat-banner-bar"><span>Pilih Kategori Layanan</span><span id="catStateLabel">Klik untuk buka ▸</span></div>
+        </div>
+        <div class="sb-head">👑 Kategori</div>
+        <div class="sb-group open" data-group="like">
+          <button class="sb-main active" data-main="like" type="button"><span>Suntik Like FF</span><span>▾</span></button>
+          <div class="sb-subs">
+            <button class="sb-sub active" data-main="like" data-sub="100like" type="button">100 Like / hari</button>
+            <button class="sb-sub" data-main="like" data-sub="200like" type="button">200 Like / hari</button>
+          </div>
+        </div>
+        <div class="sb-group" data-group="topup">
+          <button class="sb-main" data-main="topup" type="button"><span>💎 Top Up Diamond FF</span><span>▸</span></button>
+          <div class="sb-subs">
+            <button class="sb-sub" data-main="topup" data-sub="diamond" type="button">Diamond FF</button>
+            <button class="sb-sub" data-main="topup" data-sub="membership" type="button">Membership</button>
+          </div>
+        </div>
+      </div>
 
-<section class="section" id="ulasan"><div class="wrap">
- <div class="heading"><small>ULASAN</small><h2>Ulasan Pelanggan</h2><p>Ulasan asli pelanggan akan ditampilkan di bagian ini.</p></div>
- <div class="reviews">
-  <div class="review"><strong>Belum ada ulasan pelanggan</strong><p class="empty">Setelah pelanggan memberikan testimoni, ulasannya bisa ditambahkan di sini.</p></div>
-  <div class="review"><strong>Ingin memberi ulasan?</strong><p>Hubungi admin melalui WhatsApp setelah pesanan selesai untuk mengirimkan pengalamanmu.</p></div>
- </div>
-</div></section>
+      <div class="catalog-box">
+        <div class="cat-top">
+          <h2 id="catTitle">Suntik Like FF</h2>
+          <div class="sub-tabs" id="subTabs"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
 
-<section class="section" id="layanan"><div class="wrap">
- <div class="heading"><small>INFORMASI</small><h2>Layanan Pemesanan</h2><p>Informasi jelas dan pemesanan praktis.</p></div>
- <div class="info-grid">
-  <div class="info"><div class="symbol">✓</div><h3>Pemesanan Praktis</h3><p>Pilih paket dan lanjutkan transaksi langsung dengan admin.</p></div>
-  <div class="info"><div class="symbol">◇</div><h3>Harga Transparan</h3><p>Jumlah like, durasi, dan harga ditampilkan sebelum pemesanan.</p></div>
-  <div class="info"><div class="symbol">☏</div><h3>Chat WhatsApp</h3><p>Detail pesanan otomatis disiapkan untuk dikirim ke admin.</p></div>
- </div>
- <div class="notice" style="margin-top:12px"><div class="symbol">i</div><p><strong style="color:var(--text)">Info pesanan terbaru</strong><br>Notifikasi pembelian akan ditampilkan setelah tersedia integrasi transaksi yang mencatat pesanan sungguhan.</p></div>
-</div></section>
+    <footer>© 2026 SeanStore. All Rights Reserved.</footer>
+  </main>
 
-<footer><div class="wrap"><strong>SEAN STORE</strong><p>Jasa Like Free Fire</p><p>WhatsApp Admin: 085262314105</p><p>© 2026 SEAN STORE</p></div></footer>
+  <script>
+    const ADMIN_WA = "6285262314105";
+    const wa = t => `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(t)}`;
+
+    const DATA = {
+      like: {
+        "100like": [
+          { name: "100 Like (1 Hari)", price: "Rp2.500" },
+          { name: "200 Like (2 Hari)", price: "Rp5.000" },
+          { name: "1.000 Like (10 Hari)", price: "Rp16.000" },
+          { name: "1.500 Like (15 Hari)", price: "Rp24.000" },
+          { name: "3.000 Like (30 Hari)", price: "Rp48.000" },
+          { name: "4.000 Like (40 Hari)", price: "Rp64.000" },
+          { name: "5.000 Like (50 Hari)", price: "Rp80.000" },
+          { name: "6.000 Like (60 Hari)", price: "Rp95.000" },
+          { name: "10.000 Like (100 Hari)", price: "Rp150.000" }
+        ],
+        "200like": [
+          { name: "200 Like (1 Hari)", price: "Rp5.000" },
+          { name: "1.000 Like (5 Hari)", price: "Rp16.000" },
+          { name: "3.000 Like (15 Hari)", price: "Rp48.000" },
+          { name: "4.000 Like (20 Hari)", price: "Rp64.000" },
+          { name: "5.000 Like (25 Hari)", price: "Rp80.000" },
+          { name: "6.000 Like (30 Hari)", price: "Rp95.000" },
+          { name: "10.000 Like (50 Hari)", price: "Rp150.000" },
+          { name: "15.000 Like (75 Hari)", price: "Rp225.000" },
+          { name: "20.000 Like (100 Hari)", price: "Rp300.000" }
+        ]
+      },
+      topup: {
+        diamond: [
+          { name: "5 Diamonds", price: "Rp904" },
+          { name: "10 Diamonds", old: "Rp2.060", price: "Rp1.809", disc: "12%" },
+          { name: "12 Diamonds", old: "Rp2.210", price: "Rp1.953", disc: "12%" },
+          { name: "55 Diamonds", old: "Rp9.500", price: "Rp7.915", disc: "17%" },
+          { name: "70 Diamonds", old: "Rp10.600", price: "Rp9.375", disc: "12%" },
+          { name: "80 Diamonds", old: "Rp12.700", price: "Rp11.184", disc: "12%" },
+          { name: "100 Diamonds", old: "Rp17.000", price: "Rp14.021", disc: "18%" },
+          { name: "120 Diamonds", old: "Rp20.400", price: "Rp16.385", disc: "20%" },
+          { name: "130 Diamonds", old: "Rp22.100", price: "Rp18.194", disc: "18%" },
+          { name: "140 Diamonds", old: "Rp21.100", price: "Rp18.747", disc: "11%" },
+          { name: "145 Diamonds", old: "Rp21.854", price: "Rp19.652", disc: "10%" },
+          { name: "150 Diamonds", old: "Rp22.607", price: "Rp20.556", disc: "9%" },
+          { name: "190 Diamonds", old: "Rp28.636", price: "Rp25.758", disc: "10%" },
+          { name: "200 Diamonds", old: "Rp30.143", price: "Rp27.566", disc: "9%" },
+          { name: "210 Diamonds", old: "Rp31.650", price: "Rp28.122", disc: "11%" },
+          { name: "280 Diamonds", old: "Rp42.200", price: "Rp37.495", disc: "11%" },
+          { name: "355 Diamonds", old: "Rp50.000", price: "Rp46.866", disc: "6%", badge: "BEST SELLER" },
+          { name: "420 Diamonds", old: "Rp65.000", price: "Rp56.242", disc: "13%" },
+          { name: "500 Diamonds", old: "Rp77.381", price: "Rp66.517", disc: "14%" },
+          { name: "510 Diamonds", old: "Rp78.929", price: "Rp68.326", disc: "13%" },
+          { name: "565 Diamonds", old: "Rp87.440", price: "Rp74.988", disc: "14%" },
+          { name: "635 Diamonds", old: "Rp98.274", price: "Rp84.360", disc: "14%" },
+          { name: "720 Diamonds", old: "Rp100.000", price: "Rp93.721", disc: "6%" },
+          { name: "800 Diamonds", old: "Rp111.111", price: "Rp104.904", disc: "6%" },
+          { name: "860 Diamonds", old: "Rp119.444", price: "Rp112.468", disc: "6%" },
+          { name: "930 Diamonds", old: "Rp129.167", price: "Rp121.843", disc: "6%" },
+          { name: "1000 Diamonds", old: "Rp138.889", price: "Rp131.215", disc: "6%" },
+          { name: "1050 Diamonds", old: "Rp145.833", price: "Rp138.226", disc: "5%" },
+          { name: "1075 Diamonds", old: "Rp149.306", price: "Rp140.587", disc: "6%" },
+          { name: "1080 Diamonds", old: "Rp150.000", price: "Rp141.491", disc: "6%" },
+          { name: "1450 Diamonds", old: "Rp200.000", price: "Rp193.631", disc: "3%" },
+          { name: "2180 Diamonds", old: "Rp300.000", price: "Rp290.433", disc: "3%" },
+          { name: "2200 Diamonds", old: "Rp302.752", price: "Rp288.183", disc: "5%" }
+        ],
+        membership: [
+          { name: "Mingguan Membership", price: "Rp30.303" },
+          { name: "BP Card", price: "Rp45.455", badge: "BEST SELLER" },
+          { name: "Bulanan Membership", price: "Rp90.909" }
+        ]
+      }
+    };
+
+    let main = "like", sub = "100like";
+    const subTabs = document.getElementById("subTabs");
+    const cardsEl = document.getElementById("cards");
+    const catTitle = document.getElementById("catTitle");
+
+    function render() {
+      try {
+      const tabs = main === "like"
+        ? [["100like", "100 Like / hari"], ["200like", "200 Like / hari"]]
+        : [["diamond", "Diamond FF"], ["membership", "Membership"]];
+      if (!tabs.some(t => t[0] === sub)) sub = tabs[0][0];
+
+      catTitle.textContent = main === "like" ? "Suntik Like FF" : "💎 Top Up Diamond FF";
+      subTabs.innerHTML = tabs.map(([k, l]) => `<button class="stab ${k === sub ? "active" : ""}" data-sub="${k}" type="button">${l}</button>`).join("");
+
+      cardsEl.innerHTML = (DATA[main][sub] || []).map(item => `
+        <article class="card">
+          ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
+          <div>
+            <div class="art">${main === "like" ? `<img src="logo%20suntik.png" alt="Suntik Like FF" />` : (sub === "membership" ? `<img src="logo%20memberahip.png" alt="Top Up Membership FF" />` : `<img src="logo%20diamond%20ff.png" alt="Top Up Diamond FF" />`)}</div>
+            <div class="cname">${item.name}</div>
+            <div class="cprice">
+              ${item.old ? `<span class="cold">${item.old}</span>` : ""}
+              ${item.price}
+              ${item.disc ? `<span class="cdisc">${item.disc}</span>` : ""}
+            </div>
+          </div>
+          <button class="buy" type="button" data-item="${item.name} (${item.price})">Beli Sekarang</button>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".sb-group").forEach(g => {
+        const isMain = g.dataset.group === main;
+        g.classList.toggle("open", isMain);
+        const btn = g.querySelector(".sb-main");
+        if (btn) {
+          btn.classList.toggle("active", isMain);
+          if (btn.lastElementChild) btn.lastElementChild.textContent = isMain ? "▾" : "▸";
+        }
+      });
+      document.querySelectorAll(".sb-sub").forEach(b => {
+        b.classList.toggle("active", b.dataset.main === main && b.dataset.sub === sub);
+      });
+      document.querySelectorAll("[data-jump]").forEach(b => {
+        b.classList.toggle("active", b.dataset.jump === main);
+      });
+      if (typeof setBottomNavActive === "function") setBottomNavActive(main);
+      } catch (err) {
+        console.error("render error:", err);
+        if (cardsEl) cardsEl.innerHTML = `<div style="padding:12px;color:#ffb4c4">Gagal render katalog: ${err.message}</div>`;
+      }
+    }
+
+    subTabs.addEventListener("click", e => {
+      const b = e.target.closest(".stab");
+      if (!b) return;
+      sub = b.dataset.sub;
+      render();
+    });
+    
+
+    
+    const catBannerBtn = document.getElementById("catBannerBtn");
+    const catStateLabel = document.getElementById("catStateLabel");
+    if (catBannerBtn) {
+      let isOpen = true; // tampilkan katalog sejak awal
+      const box = catBannerBtn.parentElement;
+
+      const applyCatVisibility = () => {
+        catBannerBtn.setAttribute("aria-expanded", String(isOpen));
+        if (catStateLabel) {
+          catStateLabel.textContent = isOpen ? "Tutup menu ▾" : "Klik untuk buka ▸";
+        }
+        if (!box) return;
+        Array.from(box.children).forEach((el) => {
+          if (el === catBannerBtn) return;
+          el.style.setProperty("display", isOpen ? "" : "none", "important");
+        });
+      };
+
+      applyCatVisibility();
+
+      catBannerBtn.addEventListener("click", () => {
+        isOpen = !isOpen;
+        applyCatVisibility();
+        if (isOpen && box) {
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    render();
+    document.querySelectorAll(".sb-main").forEach(b => b.onclick = () => { main = b.dataset.main; sub = main === "like" ? "100like" : "diamond"; render(); });
+    document.querySelectorAll(".sb-sub").forEach(b => b.onclick = () => { main = b.dataset.main; sub = b.dataset.sub; render(); });
+    const bnavItems = document.querySelectorAll("[data-bnav]");
+    function setBottomNavActive(key) {
+      bnavItems.forEach(el => el.classList.toggle("active", el.dataset.bnav === key));
+    }
+    document.querySelectorAll("[data-jump]").forEach(b => {
+      b.onclick = () => {
+        main = b.dataset.jump; sub = main === "like" ? "100like" : "diamond"; render();
+        setBottomNavActive(main);
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+    bnavItems.forEach(b => {
+      b.onclick = () => {
+        const key = b.dataset.bnav;
+        setBottomNavActive(key);
+        if (key === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        main = key;
+        sub = key === "like" ? "100like" : "diamond";
+        render();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+cardsEl.addEventListener("click", async e => {
+      const b = e.target.closest(".buy"); if (!b) return;
+      const baseMsg = `Halo Admin SeanStore, order ${main === "like" ? "Suntik Like FF" : "Top Up FF"} (${sub}): ${b.dataset.item}\nID FF: `;
+      if (typeof window.__seanSaveOrder === "function") {
+        try {
+          const orderId = await Promise.race([
+            window.__seanSaveOrder(b.dataset.item || "Paket FF"),
+            new Promise(resolve => setTimeout(() => resolve(""), 1800))
+          ]);
+          const msg = orderId ? `${baseMsg}\nOrder ID: ${orderId}` : baseMsg;
+          window.open(wa(msg), "_blank");
+          return;
+        } catch (_) {}
+      }
+      window.open(wa(baseMsg), "_blank");
+    });
+
+    render();
+</script>
 
 <script>
-const admin = "6285262314105";
-const data = [
- {like:"220 Like",durasi:"1 Hari",harga:5000},
- {like:"1.000 Like",durasi:"5 Hari",harga:16000},
- {like:"2.000 Like",durasi:"10 Hari",harga:32000},
- {like:"3.300 Like",durasi:"15 Hari",harga:53000},
- {like:"5.000 Like",durasi:"23 Hari",harga:80000},
- {like:"6.600 Like",durasi:"30 Hari",harga:105000},
- {like:"10.000 Like",durasi:"46 Hari",harga:150000},
- {like:"13.200 Like",durasi:"60 Hari",harga:198000},
- {like:"15.000 Like",durasi:"69 Hari",harga:225000},
- {like:"18.000 Like",durasi:"82 Hari",harga:270000},
- {like:"20.000 Like",durasi:"91 Hari",harga:300000},
- {like:"27.000 Like",durasi:"123 Hari",harga:405000},
- {like:"50.000 Like",durasi:"228 Hari",harga:750000}
-];
-let selected=-1;
-const container=document.getElementById("packages");
-function formatRupiah(number){return "Rp "+number.toLocaleString("id-ID")}
-data.forEach((item,index)=>{
- const div=document.createElement("button");
- div.type="button";div.className="package";div.setAttribute("aria-pressed","false");
- div.innerHTML=`<div><h3>${item.like}</h3><small>Durasi ${item.durasi}</small></div><div class="money">${formatRupiah(item.harga)}</div>`;
- div.onclick=()=>{
-  selected=index;
-  document.querySelectorAll(".package").forEach(el=>{el.classList.remove("active");el.setAttribute("aria-pressed","false")});
-  div.classList.add("active");div.setAttribute("aria-pressed","true");
-  document.getElementById("selectedName").textContent=item.like+" • "+item.durasi;
-  document.getElementById("selectedPrice").textContent=formatRupiah(item.harga);
- };
- container.appendChild(div);
-});
-function buyNow(){
- if(selected<0){alert("Silakan pilih paket like terlebih dahulu!");document.getElementById("paket").scrollIntoView();return}
- const item=data[selected];
- const pesan=`Permisi min, mau beli like FF.\n\nJumlah Like: ${item.like}\nDurasi: ${item.durasi}\nHarga: ${formatRupiah(item.harga)}\n\nTerima kasih min.`;
- window.location.href="https://wa.me/"+admin+"?text="+encodeURIComponent(pesan);
-}
+(function () {
+  function ensureCatalogRender() {
+    if (typeof render === "function") {
+      try { render(); } catch (e) { console.error("render err:", e); }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureCatalogRender);
+  } else {
+    ensureCatalogRender();
+  }
+})();
 </script>
+
+
+  <div class="history-modal" id="historyModal" aria-hidden="true">
+    <div class="history-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>Riwayat Transaksi Sean Store</strong>
+        <button class="auth-btn ghost" id="closeHistoryBtn" type="button">Tutup</button>
+      </div>
+      <div id="historyList" style="margin-top:10px;color:#d8bfd0;font-size:13px">Login Google dulu untuk melihat riwayat.</div>
+    </div>
+  </div>
+
+
+<script type="module" id="seanFirebaseAuth">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, query, where, orderBy, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyCvv44eP-m1fnw-JD2qdIu7Py1y58AgYVs",
+  authDomain: "sean-store.firebaseapp.com",
+  projectId: "sean-store",
+  storageBucket: "sean-store.firebasestorage.app",
+  messagingSenderId: "45947913597",
+  appId: "1:45947913597:web:35529546fa9eee4948f814",
+  measurementId: "G-25PFM33DH7"
+};
+
+  const configured = !firebaseConfig.apiKey.startsWith("ISI_");
+  const authUserLabel = document.getElementById("authUserLabel");
+  const loginBtn = document.getElementById("googleLoginBtn");
+  const logoutBtn = document.getElementById("googleLogoutBtn");
+  const openHistoryBtn = document.getElementById("openHistoryBtn");
+  const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+  const historyModal = document.getElementById("historyModal");
+  const historyList = document.getElementById("historyList");
+
+  let auth = null, db = null, currentUser = null;
+
+  function openModal() {
+    if (!historyModal) return;
+    historyModal.classList.add("open");
+    historyModal.setAttribute("aria-hidden", "false");
+    loadHistory();
+  }
+  function closeModal() {
+    if (!historyModal) return;
+    historyModal.classList.remove("open");
+    historyModal.setAttribute("aria-hidden", "true");
+  }
+
+  openHistoryBtn?.addEventListener("click", openModal);
+  closeHistoryBtn?.addEventListener("click", closeModal);
+  historyModal?.addEventListener("click", (e) => { if (e.target === historyModal) closeModal(); });
+
+  async function loadHistory() {
+    if (!historyList) return;
+    if (!configured) {
+      historyList.innerHTML = "Firebase belum dikonfigurasi. Isi <code>firebaseConfig</code> di <code>index.html</code> dulu.";
+      return;
+    }
+    if (!currentUser) {
+      historyList.innerHTML = "Login Google dulu untuk melihat riwayat transaksi.";
+      return;
+    }
+    historyList.innerHTML = "Memuat riwayat...";
+    try {
+      let docs = [];
+      try {
+        const q = query(
+          collection(db, "orders"),
+          where("uid", "==", currentUser.uid),
+          orderBy("createdAt", "desc")
+        );
+        const snap = await getDocs(q);
+        docs = snap.docs;
+      } catch (idxErr) {
+        console.warn("Fallback query tanpa orderBy:", idxErr);
+        const qFallback = query(
+          collection(db, "orders"),
+          where("uid", "==", currentUser.uid)
+        );
+        const snap = await getDocs(qFallback);
+        docs = snap.docs.slice().sort((a, b) => {
+          const ta = a.data()?.createdAt?.toMillis?.() ?? 0;
+          const tb = b.data()?.createdAt?.toMillis?.() ?? 0;
+          return tb - ta;
+        });
+      }
+      if (!docs.length) {
+        historyList.innerHTML = "Belum ada transaksi tersimpan.";
+        return;
+      }
+      historyList.innerHTML = docs.map(d => {
+        const o = d.data();
+        const badge = o.status === "done"
+          ? '<span class="badge-done">Selesai</span>'
+          : '<span class="badge-pending">Pending</span>';
+        return `<div class="history-item">
+          <div><strong>${o.item || "-"}</strong> — ${badge}</div>
+          <div style="color:#c9a8bc;font-size:12px;margin-top:4px">Order ID: ${d.id}</div>
+        </div>`;
+      }).join("");
+    } catch (err) {
+      const code = err?.code || err?.message || String(err);
+      historyList.innerHTML = `Gagal memuat riwayat. <div style="color:#c9a8bc;font-size:12px;margin-top:4px">Kode: ${code}</div>`;
+      console.error(err);
+    }
+  }
+
+  if (configured) {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    setPersistence(auth, browserLocalPersistence).catch((e) => console.error(e));
+
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          currentUser = res.user;
+          if (authUserLabel) authUserLabel.textContent = res.user.displayName || res.user.email || "Buyer";
+          if (loginBtn) loginBtn.style.display = "none";
+          if (logoutBtn) logoutBtn.style.display = "";
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+        alert("Login redirect gagal: " + (e?.code || e?.message || e));
+      });
+
+        loginBtn?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        console.error(e);
+        if (e?.code === "auth/popup-blocked" || e?.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (e2) {
+            alert("Gagal redirect login: " + (e2?.code || e2?.message || e2));
+            return;
+          }
+        }
+        if (e?.code === "auth/cancelled-popup-request" || e?.code === "auth/popup-closed-by-user") return;
+        alert("Gagal login: " + (e?.code || e?.message || e));
+      }
+    });
+    logoutBtn?.addEventListener("click", async () => {
+      try { await signOut(auth); } catch (e) { console.error(e); }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        if (authUserLabel) authUserLabel.textContent = user.displayName || user.email || "Buyer";
+        if (loginBtn) loginBtn.style.display = "none";
+        if (logoutBtn) logoutBtn.style.display = "";
+      } else {
+        if (authUserLabel) authUserLabel.textContent = "Belum login";
+        if (loginBtn) loginBtn.style.display = "";
+        if (logoutBtn) logoutBtn.style.display = "none";
+      }
+    });
+
+    window.__seanSaveOrder = async (itemName) => {
+      if (!currentUser) return "";
+      const item = itemName || "Paket FF";
+      const docRef = await addDoc(collection(db, "orders"), {
+        uid: currentUser.uid,
+        email: currentUser.email || "",
+        item,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      return docRef.id;
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".buy");
+      if (!btn) return;
+      if (!currentUser && authUserLabel) {
+        authUserLabel.textContent = "Login dulu agar riwayat tersimpan";
+      }
+    }, true);
+  } else {
+    loginBtn?.addEventListener("click", () => {
+      alert("Isi firebaseConfig di index.html dulu untuk mengaktifkan Login Google.");
+    });
+  }
+</script>
+
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+    <button class="bnav-item active" data-bnav="home" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-item" data-bnav="like" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      <span>Suntik Like FF</span>
+    </button>
+    <button class="bnav-item" data-bnav="topup" type="button">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21Z"/></svg>
+      <span>Diamond FF</span>
+    </button>
+    <a class="bnav-item" id="waNav" href="#">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.8-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 9.2c.2-.5.4-.5.8-.5h.6c.2 0 .5.1.6.4l.9 2.1c.1.2.1.5-.1.7l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.5-.2.7-.1l2.1.9c.3.1.4.4.4.6v.6c0 .4 0 .6-.5.8-.5.2-1.8.5-3.8-.4-2-.9-3.6-2.7-4.4-4.5-.8-1.8-.4-3.2-.2-3.7Z"/></svg>
+      <span>Admin WA</span>
+    </a>
+  </nav>
+<script>document.addEventListener("DOMContentLoaded",()=>{const el=document.getElementById("waNav");if(el)el.href="https://wa.me/6285262314105?text=Halo%20Admin%20SeanStore";});</script>
+
+<script>
+(function () {
+  function sambungkanNavigasi() {
+    const nav = document.getElementById("bottomNav");
+    if (!nav || nav.dataset.fixedClick === "yes") return;
+    nav.dataset.fixedClick = "yes";
+
+    nav.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-bnav]");
+      if (!btn) return;
+
+      const key = btn.dataset.bnav;
+      nav.querySelectorAll("[data-bnav]").forEach(el => {
+        el.classList.toggle("active", el.dataset.bnav === key);
+      });
+
+      if (key === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      main = key;
+      sub = key === "like" ? "100like" : "diamond";
+      render();
+
+      document.getElementById("catalog").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", sambungkanNavigasi);
+  } else {
+    sambungkanNavigasi();
+  }
+})();
+</script>
+
 </body>
 </html>
