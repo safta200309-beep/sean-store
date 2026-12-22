@@ -1,1091 +1,596 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b09">
-<title>SEAN STORE — OFFICIAL GAMING STORE</title>
-<style>
-:root{
---bg:#080b09;--panel:#101512;--panel2:#151c17;
---green:#39ef69;--green2:#159b43;--gold:#d9bd68;
---blue:#42bfff;--white:#f4f7f5;--muted:#a4aea7;
---line:#29372e;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-.wrap{width:min(1160px,94%);margin:auto}
-header{height:76px;background:#080b09ed;border-bottom:1px solid #28352c;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:11px}
-.brand-logo{width:48px;height:48px;border:2px solid var(--green);border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:27px;font-weight:1000}
-.brand strong{font-size:20px;font-style:italic;display:block}
-.brand small{font-size:11px;color:var(--green);font-weight:bold;letter-spacing:1px}
-.links{display:flex;gap:27px;font-weight:bold;font-size:14px}
-.links a{color:#c8d0ca}
-.links a:hover{color:var(--green)}
-.support{border:1px solid var(--green);border-radius:30px;padding:11px 16px;font-size:12px;font-weight:bold;white-space:nowrap}
-.support span{color:var(--green);margin-right:6px}
-.hero{min-height:365px;background:linear-gradient(90deg,#070b09 0%,#080d0aee 36%,#080d0a66 75%,#080d0a33 100%),url('maskot-sean.png') center right/cover no-repeat;border-bottom:1px solid #29382e}
-.hero-inner{min-height:365px;display:flex;align-items:center;padding:35px 20px}
-.hero-copy{max-width:520px}
-.eyebrow{display:inline-block;background:#143b21;color:var(--green);padding:7px 13px;border-left:3px solid var(--green);font-weight:bold;font-size:12px;letter-spacing:1px}
-.hero h1{font-size:clamp(42px,6vw,68px);font-weight:1000;font-style:italic;line-height:.98;margin:17px 0 12px}
-.hero h1 span{color:var(--green)}
-.hero p{color:#c2cbc4;line-height:1.55;max-width:440px;font-size:15px}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin:20px 0;color:#d7ded8;font-size:13px;font-weight:bold}
-.trust span:first-letter{color:var(--green)}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;background:linear-gradient(110deg,#159a42,#0b5828);border:1px solid #48ed72;color:white;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer}
-.btn:hover{filter:brightness(1.15)}
-.section{padding:27px 0}
-.section-heading{text-align:center;margin-bottom:19px}
-.kicker{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px}
-.section-heading h2{font-size:29px;font-style:italic;margin:6px 0}
-.section-heading p{font-size:13px;color:var(--muted);margin:0}
-.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.category-card{position:relative;display:flex;align-items:center;gap:22px;text-align:left;min-height:160px;padding:20px;border-radius:17px;background:linear-gradient(120deg,#14251a,#0d130f);border:1px solid #426b48;color:white;cursor:pointer;overflow:hidden;transition:.2s}
-.category-card:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#39ef6910;right:-60px;top:-70px;filter:blur(15px)}
-.category-card.diamond{background:linear-gradient(120deg,#101e29,#0b1118);border-color:#315b76}
-.category-card.active{border-color:var(--green);box-shadow:0 0 0 1px #39ef6940,0 0 24px #39ef6920}
-.category-card.diamond.active{border-color:var(--blue);box-shadow:0 0 0 1px #42bfff44,0 0 24px #42bfff20}
-.category-art{width:112px;height:112px;flex:0 0 112px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#1c3d25,#0b160e);border:1px solid #42784b;font-size:65px;text-shadow:0 0 22px #39ef69;z-index:1}
-.diamond .category-art{background:linear-gradient(145deg,#143a53,#0b1723);border-color:#3488bb;text-shadow:0 0 22px #42bfff}
-.category-info{z-index:1}
-.category-info h3{font-size:clamp(18px,2.3vw,27px);font-style:italic;margin:0 0 9px}
-.category-info p{font-size:13px;color:#b6c2b9;line-height:1.45;margin:0 0 13px}
-.choose{font-size:12px;font-weight:bold;color:var(--green)}
-.diamond .choose{color:var(--blue)}
-.shop-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:17px;align-items:start}
-.catalog{border:1px solid var(--line);border-radius:16px;padding:15px;background:linear-gradient(145deg,#0d120f,#090d0a)}
-.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.catalog-head h2{font-size:21px;font-style:italic;margin:0}
-.catalog-head small{color:var(--muted);font-size:11px}
-.package-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.package{min-width:0;background:linear-gradient(145deg,#151d18,#0c110e);border:1px solid #34443a;border-radius:11px;padding:12px 8px;color:white;text-align:left;cursor:pointer;transition:.15s}
-.package:hover,.package.selected{border-color:var(--green);background:#14251a;box-shadow:0 0 13px #39ef6920}
-.package.diamond-package:hover,.package.diamond-package.selected{border-color:var(--blue);background:#10202b;box-shadow:0 0 13px #42bfff20}
-.pack-row{display:flex;align-items:center;gap:7px;font-weight:bold;font-size:13px}
-.pack-icon{font-size:21px;flex-shrink:0;color:var(--green)}
-.diamond-package .pack-icon{color:var(--blue)}
-.pack-duration{font-size:11px;color:#aebbb2;margin:4px 0 8px 28px}
-.pack-price{font-size:14px;color:var(--green);font-weight:900;margin-left:28px}
-.diamond-package .pack-price{color:var(--blue)}
-.order-panel{border:1px solid #3b7046;border-radius:15px;padding:16px;background:linear-gradient(145deg,#121b15,#090d0a);position:sticky;top:90px}
-.order-panel h3{font-size:18px;margin:0 0 5px}
-.order-panel>p{font-size:12px;color:var(--muted);margin:0 0 14px}
-.player-box{display:none;margin:12px 0}
-.player-box.show{display:block}
-.player-box label{display:block;color:var(--green);font-size:12px;font-weight:bold;margin-bottom:7px}
-.player-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #344d3a;background:#080d09;color:white;font-size:15px}
-.summary{border:1px solid #2d3e32;border-radius:10px;padding:13px;margin:12px 0;min-height:70px}
-.summary strong{display:block;font-size:13px;margin-bottom:7px}
-.summary span{color:var(--green);font-weight:900}
-.order-panel .btn{width:100%;font-size:13px}
-.hint{font-size:11px;color:var(--muted);line-height:1.5;text-align:center;margin-top:10px}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.benefit{border:1px solid var(--line);border-radius:12px;padding:15px;display:flex;align-items:center;gap:12px;background:#0e1410}
-.benefit-icon{font-size:25px;color:var(--green)}
-.benefit strong{font-size:13px;display:block}
-.benefit small{font-size:11px;color:var(--muted)}
-footer{margin-top:25px;border-top:1px solid #344137;background:#070a08;padding:20px 0}
-.footer-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
-.footer-brand{font-size:21px;font-weight:1000;font-style:italic}
-.footer-brand span{display:block;font-size:11px;color:var(--green)}
-.footer-center{color:#bbc5bd;font-size:13px}
-.copyright{text-align:center;color:#78847b;font-size:11px;margin-top:17px}
-@media(max-width:850px){
-.links{gap:13px}.links a{font-size:12px}
-.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.shop-layout{grid-template-columns:minmax(0,1fr) 250px}
-.category-card{gap:13px;padding:15px}.category-art{width:85px;height:85px;flex-basis:85px;font-size:50px}
-}
-@media(max-width:600px){
-header{height:auto}.nav{padding:9px 0;flex-wrap:wrap}
-.brand-logo{width:39px;height:39px;font-size:22px}
-.brand strong{font-size:16px}.brand small{font-size:9px}
-.support{font-size:10px;padding:9px}
-.links{order:3;width:100%;justify-content:space-around;border-top:1px solid #253329;padding:10px 0 3px}
-.hero,.hero-inner{min-height:330px}
-.hero{background-position:62% center}
-.hero-inner{padding:25px 10px}
-.hero-copy{max-width:78%}
-.hero h1{font-size:40px}
-.hero p{font-size:13px}
-.trust{font-size:10px;gap:10px}
-.section{padding:21px 0}
-.section-heading h2{font-size:25px}
-.category-grid{gap:9px}
-.category-card{min-height:150px;display:block;padding:12px 9px;text-align:center}
-.category-art{width:66px;height:66px;margin:0 auto 8px;font-size:40px}
-.category-info h3{font-size:14px;margin-bottom:5px}
-.category-info p{font-size:10px;margin-bottom:8px}
-.choose{font-size:10px}
-.shop-layout{grid-template-columns:1fr}
-.catalog{padding:10px}
-.catalog-head h2{font-size:18px}
-.catalog-head small{font-size:10px}
-.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.package{padding:10px 7px}
-.pack-row{font-size:12px}
-.pack-icon{font-size:19px}
-.pack-duration{font-size:10px}
-.pack-price{font-size:13px}
-.order-panel{position:static}
-.benefits{grid-template-columns:1fr}
-.benefit{padding:11px}
-.footer-row{flex-wrap:wrap}
-.footer-center{font-size:11px}
-}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeanStore — Like FF & Top Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#07040a;--panel:#120817;--panel2:#1b0b22;--bd:#ff2e93;--bd2:rgba(255,46,147,.38);--pk:#ff2e93;--pk2:#ff79c6;--tx:#fff;--mut:#c7b8d4;--ok:#38f29d}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Space Grotesk',sans-serif;background:radial-gradient(circle at 50% 0%,rgba(255,46,147,.26),transparent 45%),var(--bg);color:var(--tx);overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+    header{position:sticky;top:0;z-index:40;background:rgba(10,4,15,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd2)}
+    .nav{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+    .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.25rem}
+    .pills{display:flex;gap:6px;flex-wrap:wrap}
+    .pill-btn{cursor:pointer;font-family:inherit;font-weight:700;font-size:.8rem;color:var(--tx);background:var(--panel);border:1px solid var(--bd2);padding:7px 13px;border-radius:999px;text-decoration:none}
+    .pill-btn.active,.pill-btn:hover{background:linear-gradient(135deg,var(--pk),#c8136d);border-color:var(--pk)}
+    .hero-banner{margin-top:12px;border-radius:18px;overflow:hidden;border:2px solid var(--bd);box-shadow:0 0 28px rgba(255,46,147,.25);background:#14061b}
+    .hero-banner img{width:100%;aspect-ratio:21/9;max-height:390px;object-fit:cover;display:block}
+    .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+    @media(max-width:820px){.trust{grid-template-columns:repeat(2,1fr)}}
+    .tcard{background:var(--panel);border:1px solid var(--bd2);border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px}
+    .tico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,46,147,.16);color:var(--pk2);font-weight:800}
+    .tcard strong{display:block;font-size:.86rem}.tcard span{font-size:.74rem;color:var(--mut)}
+    .main-grid{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+    .sidebar{display:none !important}
+    .catalog-box,#cards,#subTabs{display:block !important}
+    #cards{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .sidebar{background:var(--panel);border:1.5px solid var(--bd);border-radius:16px;overflow:hidden}
+    .sb-head{padding:12px 14px;font-weight:800;border-bottom:1px solid var(--bd2);background:rgba(255,46,147,.12)}
+    .sb-group{border-bottom:1px solid rgba(255,46,147,.18)}
+    .sb-group:last-child{border-bottom:none}
+    .sb-main{width:100%;text-align:left;cursor:pointer;font-family:inherit;font-weight:800;font-size:.92rem;color:var(--tx);background:none;border:none;padding:13px 14px;display:flex;justify-content:space-between;align-items:center}
+    .sb-main.active{background:rgba(255,46,147,.22);color:var(--pk2)}
+    .sb-subs{display:none;flex-direction:column;gap:4px;padding:0 10px 10px;background:rgba(7,4,10,.35)}
+    .sb-group.open .sb-subs{display:flex}
+    .sb-sub{width:100%;text-align:left;cursor:pointer;font-family:inherit;font-weight:700;font-size:.83rem;color:var(--mut);background:var(--panel2);border:1px solid var(--bd2);border-radius:10px;padding:9px 12px}
+    .sb-sub.active,.sb-sub:hover{color:#fff;background:var(--pk);border-color:var(--pk)}
+    .catalog-box{background:var(--panel);border:1.5px solid var(--bd);border-radius:16px;padding:14px}
+    .cat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .sub-tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .stab{cursor:pointer;font-family:inherit;font-weight:700;font-size:.8rem;padding:7px 13px;border-radius:10px;border:1px solid var(--bd2);background:var(--panel2);color:var(--mut)}
+    .stab.active{background:var(--pk);color:#fff;border-color:var(--pk)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:11px}
+    .card{background:var(--panel2);border:1px solid var(--bd2);border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;position:relative}
+    .badge{position:absolute;top:-8px;right:8px;background:linear-gradient(135deg,#ffd166,var(--pk));color:#09050c;font-size:.64rem;font-weight:800;padding:2px 8px;border-radius:999px}
+    .art{height:108px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,46,147,.28),rgba(10,4,15,.9));font-size:1.5rem}.art img{width:100%;height:100%;object-fit:cover;display:block}
+    .cname{font-weight:700;font-size:.9rem;margin-top:8px}
+    .cprice{color:var(--pk2);font-weight:800;font-size:1rem;margin-top:2px}
+    .cold{color:var(--mut);font-size:.73rem;text-decoration:line-through;margin-right:5px}
+    .cdisc{color:var(--ok);font-size:.7rem;font-weight:700}
+    .buy{width:100%;cursor:pointer;font-family:inherit;font-weight:800;font-size:.8rem;color:#fff;background:linear-gradient(135deg,var(--pk),#b80d62);border:none;padding:8px;border-radius:9px}
+    footer{margin-top:20px;text-align:center;font-size:.78rem;color:var(--mut)}
+  
+    .cat-banner{width:100%;cursor:pointer;border:2px solid var(--bd);border-radius:16px;overflow:hidden;background:#14061b;box-shadow:0 0 22px rgba(255,46,147,.25);padding:0;margin-bottom:0;position:relative;display:block;text-align:left;transition:transform .15s ease,box-shadow .15s ease}
+    .cat-banner:active{transform:scale(.99)}
+    .cat-banner img{width:100%;aspect-ratio:2117/743;object-fit:cover;display:block}
+    .cat-banner-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(18,8,23,.95);border-top:1px solid var(--bd2);font-family:'Space Grotesk',sans-serif;font-weight:800;font-size:.84rem;color:#fff}
+    .cat-banner-bar span:last-child{color:var(--pk2)}
+    
+    .sidebar:not(.collapsed) .cat-banner{margin-bottom:10px}
+  
+.sidebar .cat-banner{cursor:default;pointer-events:none;margin-bottom:10px}
+  
+  .auth-bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+  .auth-btn{background:linear-gradient(135deg,var(--pk),#b80d62);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap}
+  .auth-btn.ghost{background:rgba(35,20,32,.9);border:1px solid rgba(255,46,147,.38);color:#ffd8ea}
+  .auth-user{font-size:12px;color:#ffd8ea;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  @media(max-width:460px){
+    .logo{font-size:1.05rem}
+    .auth-user{max-width:86px;font-size:11px}
+    .auth-btn{padding:6px 9px;font-size:11.5px}
+  }
 
-/* ===== OFFICIAL GAMING STORE PREMIUM REDESIGN ===== */
-:root{
- --bg:#070907;
- --panel:#101510;
- --panel2:#151c15;
- --green:#35d875;
- --green2:#126b38;
- --gold:#d8bd78;
- --blue:#d8bd78;
- --line:#393a2b;
-}
-body{
- background:
- radial-gradient(ellipse at 50% 0%,#172319 0%,#080b08 48%,#050605 100%);
-}
-header{
- background:rgba(5,8,6,.94);
- border-bottom:1px solid #79643a;
-}
-.brand-logo{
- border-color:var(--gold);
- color:var(--gold);
- box-shadow:0 0 16px #d8bd7822;
-}
-.brand small,.support span{color:var(--gold)}
-.support{
- border-color:#8b7548;
- background:linear-gradient(135deg,#17170f,#0c100c);
-}
-.hero{
- min-height:440px;
- border-bottom:1px solid #8b7548;
- background:
- linear-gradient(90deg,#050806 0%,#080b08ed 34%,#080b0870 72%,#080b0833 100%),
- url('maskot-sean.png') center right/cover no-repeat;
-}
-.hero-inner{min-height:440px}
-.eyebrow{
- background:#211d12;
- color:var(--gold);
- border-left-color:var(--gold);
-}
-.hero h1{
- text-shadow:0 5px 25px #000;
- letter-spacing:-2px;
-}
-.hero h1 span{color:var(--gold)}
-.trust span:first-letter{color:var(--gold)}
-.btn{
- background:linear-gradient(120deg,#b99a54,#80652f);
- border:1px solid #ead49a;
- color:#100f09;
- box-shadow:0 5px 20px #b99a5425;
-}
-.btn:hover{filter:brightness(1.16)}
-.kicker,.choose{color:var(--gold)}
-.section-heading h2{letter-spacing:1px}
-.category-card{
- background:linear-gradient(135deg,#19251b,#0b100c 75%);
- border:1px solid #665b38;
- border-radius:15px;
- box-shadow:0 12px 30px #0005;
-}
-.category-card:after{background:#d8bd7810}
-.category-card.diamond{
- background:linear-gradient(135deg,#242116,#0b0e0a 75%);
- border-color:#806c42;
-}
-.category-card.active,.category-card.diamond.active{
- border-color:var(--gold);
- box-shadow:0 0 0 1px #d8bd7833,0 10px 28px #0008;
-}
-.category-art,.diamond .category-art{
- background:linear-gradient(145deg,#293321,#10140d);
- border:1px solid #9a8049;
- text-shadow:0 0 20px #d8bd7855;
-}
-.diamond .choose{color:var(--gold)}
-.catalog{
- background:linear-gradient(145deg,#111710,#080b08);
- border:1px solid #625538;
- box-shadow:0 14px 35px #0006;
-}
-.catalog-head{
- padding-bottom:12px;
- border-bottom:1px solid #393525;
-}
-.catalog-head h2{color:#f0e6c9}
-.package{
- background:linear-gradient(145deg,#192019,#0b0f0b);
- border:1px solid #394334;
- border-radius:12px;
-}
-.package:hover,.package.selected,
-.package.diamond-package:hover,.package.diamond-package.selected{
- border-color:var(--gold);
- background:linear-gradient(145deg,#252719,#11150e);
- box-shadow:0 0 16px #d8bd7820;
-}
-.pack-icon,.diamond-package .pack-icon,
-.pack-price,.diamond-package .pack-price{
- color:var(--gold);
-}
-.order-panel{
- background:linear-gradient(145deg,#191c13,#090c09);
- border:1px solid #927747;
- box-shadow:0 12px 30px #0007;
-}
-.player-box label,.summary span{color:var(--gold)}
-.player-box input{
- border-color:#655638;
- background:#090c09;
-}
-.summary{border-color:#665637;background:#0b0e0a}
-.benefit{
- background:linear-gradient(145deg,#151b14,#0a0e0a);
- border-color:#49432e;
-}
-.benefit-icon{color:var(--gold)}
-footer{
- border-top:1px solid #79643a;
- background:#050705;
-}
-.footer-brand span{color:var(--gold)}
-@media(max-width:600px){
- .hero,.hero-inner{min-height:350px}
- .hero{background-position:60% center}
- .hero-copy{max-width:88%}
- .hero h1{font-size:38px}
- .category-card{min-height:150px}
-}
-
-
-/* SEAN STORE PINK NEON REDESIGN */
-:root{
- --bg:#090711;--panel:#151020;--panel2:#20142c;
- --green:#ff4fa3;--green2:#c51c78;--gold:#ffd45c;
- --blue:#b46aff;--line:#392344;--muted:#c0adc9;
-}
-body{
- background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100b19 43%,#080710 100%);
- color:#fff;
-}
-header{
- background:rgba(10,7,17,.94);
- border-bottom:1px solid #71305f;
-}
-.brand-logo{
- border-color:#ff4fa3;color:#ff79ba;
- box-shadow:0 0 18px #ff4fa355;
- background:linear-gradient(145deg,#32112f,#130d20);
-}
-.brand small,.support span,.kicker,.choose{color:#ff72b7}
-.support{border-color:#a83b83;background:#1b1024}
-.links a:hover{color:#ff72b7}
-.hero{
- min-height:390px;
- border-bottom:1px solid #71305f;
- background:
- linear-gradient(90deg,#0b0713 0%,#160b20eF 38%,#170b2070 75%,#170b2033 100%),
- url('maskot-sean.png') center right/cover no-repeat;
-}
-.hero-inner{min-height:390px}
-.eyebrow{
- background:#35132f;color:#ff83c2;border-left-color:#ff4fa3;
- border-radius:5px;
-}
-.hero h1 span{color:#ff62ad;text-shadow:0 0 22px #ff299b66}
-.hero p{color:#e0cde7}
-.trust span:first-letter{color:#ff62ad}
-.btn{
- background:linear-gradient(120deg,#ff4fa3,#9b32c8);
- border:1px solid #ff9bce;color:white;
- box-shadow:0 6px 22px #e52b9b35;
- border-radius:14px;
-}
-.section-heading h2{letter-spacing:1px}
-.category-card,.category-card.diamond{
- background:linear-gradient(135deg,#29152f,#100d1b 78%);
- border:1px solid #713d79;border-radius:19px;
- box-shadow:0 12px 30px #0007;
-}
-.category-card:after{background:#ff4fa322}
-.category-card.active,.category-card.diamond.active{
- border-color:#ff59ad;box-shadow:0 0 20px #ff4fa344;
-}
-.category-art,.diamond .category-art{
- background:linear-gradient(145deg,#4a1e53,#171027);
- border:1px solid #a64c9c;
- text-shadow:0 0 22px #ff4fa3;
- border-radius:20px;
-}
-.diamond .choose{color:#c58aff}
-.catalog{
- background:linear-gradient(145deg,#1b1225,#0d0a15);
- border:1px solid #67376d;border-radius:19px;
- box-shadow:0 14px 35px #0008;
-}
-.catalog-head{border-bottom:1px solid #42264d;padding-bottom:12px}
-.catalog-head h2{color:#ffe3f3}
-.package{
- background:linear-gradient(145deg,#24152e,#100d19);
- border:1px solid #493052;border-radius:14px;
-}
-.package:hover,.package.selected,
-.package.diamond-package:hover,.package.diamond-package.selected{
- border-color:#ff61b0;background:#35172f;
- box-shadow:0 0 16px #ff4fa344;
-}
-.pack-icon,.diamond-package .pack-icon,
-.pack-price,.diamond-package .pack-price{color:#ff75b9}
-.order-panel{
- background:linear-gradient(145deg,#21142b,#0e0a17);
- border:1px solid #a04483;border-radius:18px;
- box-shadow:0 12px 30px #0008;
-}
-.player-box label,.summary span{color:#ff75b9}
-.player-box input{border-color:#743c70;background:#100b18}
-.summary{border-color:#663768;background:#120d1b}
-.benefit{background:linear-gradient(145deg,#20142b,#100c18);border-color:#56315f}
-.benefit-icon{color:#ff75b9}
-footer{border-top:1px solid #71305f;background:#090711}
-.footer-brand span{color:#ff72b7}
-.mobile-dock{display:none}
-.mascot-chip{
- display:inline-flex;align-items:center;gap:7px;
- padding:7px 12px;border:1px solid #a74491;
- border-radius:30px;background:#21112b;color:#ffd8ee;
- font-size:12px;font-weight:800;
- box-shadow:0 0 18px #ff4fa322;
-}
-@media(max-width:600px){
- header{height:auto}
- .nav{padding:9px 0;flex-wrap:wrap}
- .links{order:3;width:100%;justify-content:space-around}
- .hero,.hero-inner{min-height:350px}
- .hero{background-position:62% center}
- .hero-copy{max-width:88%}
- .hero h1{font-size:38px}
- .category-card{min-height:150px}
- .mobile-dock{
-  display:flex;position:fixed;z-index:99;bottom:10px;left:4%;
-  width:92%;justify-content:space-around;align-items:center;
-  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  background:#171020ed;border:1px solid #79406f;border-radius:22px;
-  box-shadow:0 8px 30px #000b;backdrop-filter:blur(14px);
- }
- .mobile-dock a{
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  color:#e6cde9;font-size:10px;font-weight:bold;
- }
- .mobile-dock a span{font-size:19px}
- body{padding-bottom:90px}
-}
-
-
-/* ===== SEAN FULL REDESIGN V2 ===== */
-:root{
- --bg:#090611;--panel:#171022;--panel2:#21132f;
- --green:#ff4fa8;--green2:#c52b83;--gold:#ffd36b;
- --blue:#bd75ff;--line:#54305f;
- --white:#fff5fc;--muted:#c5b2cc;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:radial-gradient(ellipse at 50% -10%,#54205c 0%,#160d21 42%,#080610 100%);
- color:var(--white);
-}
-header{
- height:76px;background:#0b0714ed;
- border-bottom:1px solid #793d79;
- box-shadow:0 5px 25px #0006;
-}
-.brand-logo{
- border:2px solid #ff65b6;color:#ff65b6;
- background:#28132d;box-shadow:0 0 20px #ff4fa855;
-}
-.brand strong{letter-spacing:1px}
-.brand small,.support span{color:#ff69b8}
-.support{
- border:1px solid #a74c91;
- background:#24132c;border-radius:30px;
-}
-.links a:hover{color:#ff70bb}
-.hero{
- min-height:440px;
- background:
- linear-gradient(90deg,#090611 0%,#10091bdc 38%,#10091b55 75%,#10091b22 100%),
- url('maskot-sean.png') center right/cover no-repeat;
- border-bottom:1px solid #8a4389;
-}
-.hero-inner{min-height:440px}
-.hero-copy{max-width:540px}
-.eyebrow{
- background:#351532;color:#ff8ac8;
- border-left:4px solid #ff4fa8;border-radius:5px;
-}
-.hero h1{
- font-size:clamp(48px,7vw,76px);
- text-shadow:0 5px 25px #000;
- letter-spacing:-2px;
-}
-.hero h1 span{
- color:#ff5eae;text-shadow:0 0 25px #ff36a766;
-}
-.hero p{color:#f0dced;font-size:16px}
-.trust{gap:13px}
-.btn{
- background:linear-gradient(120deg,#ff4fa8,#a33be0);
- border:1px solid #ff9bd0;color:white;
- border-radius:13px;box-shadow:0 7px 25px #ec35a744;
-}
-.section{padding-top:38px;padding-bottom:38px}
-.section-heading h2{font-size:32px;letter-spacing:1px}
-.kicker{color:#ff72bc}
-.search-wrap{
- display:flex;align-items:center;gap:12px;
- max-width:650px;margin:0 auto 24px;
- padding:13px 17px;border:1px solid #75417e;
- border-radius:15px;background:#171020;
- box-shadow:0 8px 25px #0005;
-}
-.search-wrap span{font-size:25px;color:#ff70bc}
-.search-wrap input{
- width:100%;border:0;outline:0;
- background:transparent;color:white;font-size:14px;
-}
-.search-wrap input::placeholder{color:#a994b1}
-.category-grid{gap:18px}
-.category-card,.category-card.diamond{
- min-height:175px;padding:22px;
- background:linear-gradient(135deg,#32183b,#140d20 75%);
- border:1px solid #75417e;border-radius:20px;
- box-shadow:0 12px 30px #0007;
-}
-.category-card:after{background:#ff4fa322}
-.category-card.active,.category-card.diamond.active{
- border-color:#ff61b2;
- box-shadow:0 0 22px #ff4fa344;
-}
-.category-art,.diamond .category-art{
- border-radius:20px;
- background:linear-gradient(145deg,#62275f,#21102e);
- border:1px solid #a64e9c;
- text-shadow:0 0 22px #ff4fa3;
-}
-.category-info h3{font-size:22px}
-.category-info p{color:#d5c2dc}
-.choose,.diamond .choose{color:#ff7bc0}
-.shop-layout{grid-template-columns:minmax(0,1fr) 310px;gap:20px}
-.catalog{
- padding:20px;border:1px solid #704078;
- border-radius:20px;
- background:linear-gradient(145deg,#21142c,#100b19);
- box-shadow:0 15px 35px #0008;
-}
-.catalog-head{
- padding-bottom:15px;border-bottom:1px solid #54305f;
-}
-.catalog-head h2{color:#ffe2f3}
-.catalog-head small{color:#c5b2cc}
-#diamondOptions .btn{flex:1}
-#diamondOptions .btn.active{
- background:linear-gradient(120deg,#9e48d1,#612c9e);
-}
-.package{
- padding:14px 11px;border-radius:14px;
- background:linear-gradient(145deg,#2b1935,#120d1c);
- border:1px solid #51335d;
-}
-.package:hover,.package.selected,
-.package.diamond-package:hover,.package.diamond-package.selected{
- border-color:#ff61b0;background:#3a1a38;
- box-shadow:0 0 17px #ff4fa344;
-}
-.pack-icon,.diamond-package .pack-icon,
-.pack-price,.diamond-package .pack-price{color:#ff76bd}
-.pack-price{font-size:15px}
-.order-panel{
- padding:20px;border:1px solid #a64c91;
- border-radius:20px;
- background:linear-gradient(145deg,#2b1834,#100b19);
- box-shadow:0 14px 32px #0008;
-}
-.order-panel h3{color:#ffe0f1;font-size:20px}
-.order-panel>p{color:#c5b2cc}
-.player-box label,.summary span{color:#ff79bd}
-.player-box input{
- border:1px solid #75417e;background:#100b19;
- border-radius:11px;padding:14px;
-}
-.summary{border:1px solid #704078;background:#160e20;border-radius:13px}
-.benefits{gap:15px}
-.benefit{
- padding:18px;border:1px solid #563360;
- border-radius:16px;background:linear-gradient(145deg,#24152f,#100b19);
-}
-.benefit-icon{color:#ff75bb}
-footer{background:#080610;border-top:1px solid #793d79}
-.footer-brand span{color:#ff72bc}
-.mobile-dock{display:none}
-@media(max-width:850px){
- .shop-layout{grid-template-columns:1fr}
- .order-panel{position:static}
-}
-@media(max-width:600px){
- header{height:auto}
- .nav{padding:10px 0;flex-wrap:wrap}
- .links{order:3;width:100%;justify-content:space-around}
- .hero,.hero-inner{min-height:365px}
- .hero{background-position:65% center}
- .hero-inner{padding:24px 10px}
- .hero-copy{max-width:88%}
- .hero h1{font-size:39px}
- .hero p{font-size:13px;max-width:270px}
- .trust{font-size:10px;gap:9px}
- .section{padding:25px 0}
- .section-heading h2{font-size:25px}
- .category-card,.category-card.diamond{
-  min-height:155px;padding:12px 8px;
-  display:block;text-align:center;
- }
- .category-art,.diamond .category-art{
-  width:65px;height:65px;margin:0 auto 8px;font-size:38px;
- }
- .category-info h3{font-size:13px}
- .category-info p{font-size:10px}
- .choose{font-size:10px}
- .shop-layout{grid-template-columns:1fr}
- .catalog{padding:12px}
- .package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .benefits{grid-template-columns:1fr}
- .mobile-dock{
-  display:flex;position:fixed;z-index:99;
-  bottom:9px;left:4%;width:92%;
-  justify-content:space-around;align-items:center;
-  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-  background:#1a1024ed;border:1px solid #81477d;
-  border-radius:20px;box-shadow:0 8px 30px #000b;
-  backdrop-filter:blur(14px);
- }
- .mobile-dock a{
-  display:flex;flex-direction:column;align-items:center;
-  gap:3px;color:#f3d9ef;font-size:10px;font-weight:bold;
- }
- .mobile-dock a span{font-size:19px}
- body{padding-bottom:85px}
-}
-
-
-/* ===== SEAN STORE: PINK NEON MARKETPLACE (reference-matched redesign) ===== */
-:root{--bg:#09020f;--panel:#160b20;--panel2:#21102d;--green:#ff35c9;--green2:#b20b91;--gold:#ff75e5;--blue:#4c9cff;--line:#713078;--white:#fff5ff;--muted:#c7a9cf}
-body{background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100718 48%,#07020b 100%);font-family:Arial,Helvetica,sans-serif}
-header{height:76px;background:rgba(9,2,15,.96);border-bottom:1px solid #8b278b;box-shadow:0 5px 25px #0008}
-.brand-logo{border:0;border-radius:12px;color:#ffd66b;background:linear-gradient(145deg,#ffcf54,#8b3b11);box-shadow:0 0 20px #ff35c955}
-.brand strong{font-size:22px;font-style:italic;font-weight:1000;background:linear-gradient(90deg,#fff,#ff35c9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand small,.support span{color:#ff43d2}
-.links{gap:30px}.links a{font-size:15px}.links a:hover,.links a:focus{color:#ff43d2}
-.support{border:1px solid #ff35c9;background:#210b2c;color:#ff8be4;border-radius:30px;box-shadow:0 0 15px #ff35c944}
-.hero{min-height:420px;border-bottom:1px solid #922c9b;background:linear-gradient(90deg,#08020fee 0%,#10051acc 38%,#16051d55 76%,#09020b22 100%),url('maskot-sean.png') 68% 35%/auto 125% no-repeat}
-.hero-inner{min-height:420px}.hero-copy{max-width:540px}.eyebrow{background:#f018b6;color:#21051f;border:0;transform:skew(-8deg);font-style:italic;font-weight:1000}
-.hero h1{font-size:clamp(48px,7vw,82px);font-weight:1000;font-style:italic;letter-spacing:-3px;text-shadow:0 5px 25px #000}
-.hero h1 span{color:#ff27c6}.hero p{color:#f0d9f3}.trust{color:#f9e8fb}.trust span:first-letter{color:#ff42d1}
-.btn{background:linear-gradient(110deg,#ff26c5,#b80b91);border:1px solid #ff8de7;color:white;border-radius:28px;box-shadow:0 5px 22px #f018b655}
-.section{padding:20px 0}.section-heading{display:none}
-.search-wrap{border:1px solid #8b3996;background:#1a0c24;border-radius:28px;padding:10px 18px;box-shadow:0 5px 20px #0005}
-.search-wrap input{background:transparent;color:#fff}
-.category-grid{gap:16px}.category-card,.category-card.diamond{min-height:116px;padding:14px 18px;border:1px solid #a33ba8;border-radius:17px;background:linear-gradient(120deg,#32103c,#15091f 75%);box-shadow:inset 0 0 25px #e52ac51c,0 8px 22px #0006;text-align:left;display:flex;align-items:center}
-.category-card:after{background:#ff35c922}.category-card.active,.category-card.diamond.active{border-color:#ff45d1;box-shadow:0 0 0 1px #ff35c955,0 0 25px #ff35c933}
-.category-art,.diamond .category-art{width:78px;height:78px;flex:0 0 78px;border:0;border-radius:15px;background:transparent;font-size:53px;text-shadow:0 0 20px #ff35c9}
-.category-info h3{font-size:21px;font-style:normal;margin:0 0 5px}.category-info p{font-size:14px;color:#d8b8df}.choose,.diamond .choose{color:#ff58d6}
-.quick-like{text-align:right;margin-top:9px}.quick-like button{background:transparent;border:1px solid #87338e;border-radius:20px;color:#f3a8e7;padding:7px 13px;font-weight:bold;font-size:11px}
-.shop-layout{grid-template-columns:minmax(0,1fr) 285px}.catalog{border:1px solid #a12c9c;border-radius:20px;padding:16px;background:linear-gradient(145deg,#210c2b,#100617);box-shadow:inset 0 0 25px #ec2bd31a,0 10px 28px #0006}
-.catalog-head{border:0;padding-bottom:8px}.catalog-head h2{font-style:normal;color:#fff;font-size:23px}.catalog-head small{color:#ff70df}
-.package-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.package{background:linear-gradient(145deg,#2b1038,#15091f);border:1px solid #a72ca9;border-radius:13px;padding:13px 9px;text-align:center;min-height:110px;box-shadow:inset 0 0 15px #ff35c911}
-.pack-row{display:flex;flex-direction:column;gap:7px;justify-content:center;font-size:13px}.pack-icon{font-size:25px;color:#ff65dc}.pack-duration{margin:5px 0;color:#cda8d7}.pack-price{margin:5px 0 0;color:#ff42ce;font-size:17px;font-weight:1000}
-.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff4bd3;background:#391044;box-shadow:0 0 17px #ff35c955}
-.order-panel{background:linear-gradient(145deg,#25102f,#100617);border:1px solid #a43ba5;border-radius:17px}.player-box label,.summary span{color:#ff65dc}.player-box input{border-color:#8e398f;background:#100617}.summary{border-color:#74317d;background:#16091e}
-.benefits{grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #8b3295;border-radius:16px;background:linear-gradient(100deg,#2b1038,#100617);overflow:hidden}.benefit{border:0;border-right:1px solid #6c3975;border-radius:0;background:transparent}.benefit-icon{color:#ff45d0}
-footer{border-color:#7b2c83;background:#08020d}.footer-brand span{color:#ff4bd2}.mobile-dock{background:#170922ed!important;border:1px solid #e52bc4!important;box-shadow:0 0 25px #ff35c955!important}.mobile-dock a{color:#e9c9ef!important}.mobile-dock a:hover{color:#ff4bd2!important}
-@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}}
-@media(max-width:600px){header{height:auto}.hero,.hero-inner{min-height:330px}.hero{background-position:70% center;background-size:auto 112%}.hero-copy{max-width:76%}.hero h1{font-size:43px}.category-card,.category-card.diamond{min-height:105px;padding:10px 8px;gap:7px}.category-art,.diamond .category-art{width:55px;height:55px;flex-basis:55px;font-size:38px;margin:0}.category-info h3{font-size:13px}.category-info p{font-size:10px;margin-bottom:5px}.choose{font-size:9px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.package{min-height:102px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{border-bottom:1px solid #6c3975;padding:10px}.links{border-color:#5b2864}.quick-like{text-align:center}}
+  .bottom-nav{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(560px,calc(100% - 20px));z-index:950;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:22px;background:rgba(16,7,22,.88);backdrop-filter:blur(16px);border:1.5px solid rgba(255,46,147,.45);box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 24px rgba(255,46,147,.22)}
+  .bnav-item{appearance:none;border:0;background:transparent;color:var(--mut);font-family:inherit;font-size:.7rem;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;border-radius:16px;cursor:pointer;text-decoration:none;transition:all .18s ease;position:relative}
+  .bnav-item svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .bnav-item:hover{color:#fff;background:rgba(255,46,147,.12)}
+  .bnav-item.active{color:#fff;background:linear-gradient(180deg,rgba(255,46,147,.28),rgba(184,13,98,.2));box-shadow:inset 0 0 0 1px rgba(255,121,198,.45),0 0 14px rgba(255,46,147,.28)}
+  .bnav-item.active svg{filter:drop-shadow(0 0 6px rgba(255,46,147,.8))}
+  .history-modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+  .history-modal.open{display:flex}
+  .history-box{width:100%;max-width:520px;max-height:80vh;overflow:auto;background:#160c14;border:1.5px solid #6b2b4d;border-radius:16px;padding:16px;color:#fff}
+  .history-item{border:1px solid #3c1b2e;border-radius:12px;padding:10px 12px;margin-top:10px;background:#1f111c;font-size:13px}
+  .badge-pending{color:#ffc857;font-weight:700}
+  .badge-done{color:#5ef2a6;font-weight:700}
 
 </style>
-<style>
-
-/* ===== SEAN STORE PINK NEON REFERENCE MATCH ===== */
-:root{--bg:#09030f;--panel:#170a20;--panel2:#210b2b;--green:#ff27c8;--green2:#b90091;--gold:#ffc64b;--blue:#48caff;--white:#fff5ff;--muted:#c5a9ce;--line:#81218d}
-body{background:radial-gradient(ellipse at 50% 0%,#351044 0%,#100719 48%,#07030c 100%);color:var(--white)}
-.wrap{width:min(1160px,94%)}
-header{height:82px;background:rgba(9,3,15,.96);border-bottom:1px solid #792080;box-shadow:0 5px 25px #0008}
-.brand-logo{border:0;border-radius:12px;color:var(--gold);font-size:32px;text-shadow:0 0 15px #ffb72b;box-shadow:none}
-.brand strong{font-size:23px;font-style:italic;letter-spacing:-1px;text-shadow:0 0 12px #ff20c8}
-.brand small{color:#ff35ce}
-.links{gap:30px}.links a{font-size:15px;color:#f3dff7;padding:28px 4px 22px;border-bottom:3px solid transparent}.links a:hover,.links a:focus{color:#ff42d1;border-color:#ff29c9}
-.support{border:1px solid #ff35ce;background:#210b2b;color:#ff83df;box-shadow:0 0 16px #ff21c755;border-radius:28px;padding:12px 18px}.support span{color:#ffd45d}
-.hero{min-height:420px;border-bottom:1px solid #8d1591;background:linear-gradient(90deg,#100417 0%,#16051bd9 34%,#16051b55 68%,#16051b22 100%),url('maskot-sean.png') 68% 35%/auto 125% no-repeat}
-.hero-inner{min-height:420px}.hero-copy{max-width:550px}.eyebrow{background:#ff25c8;color:#17051b;border:0;transform:skew(-8deg);font-size:13px;font-style:italic;padding:9px 16px;box-shadow:0 0 18px #ff27c866}
-.hero h1{font-size:clamp(48px,7vw,82px);font-style:italic;letter-spacing:-3px;text-shadow:0 5px 25px #000}.hero h1 span{color:#ff28c8}.hero p{color:#f2dff5;font-weight:600}.trust{color:#ffe9fb}.trust span:first-letter{color:#ff32cc}
-.btn{background:linear-gradient(110deg,#ff39d0,#b60091);border:1px solid #ff8ce7;border-radius:30px;box-shadow:0 5px 22px #ff19bf66;color:white;padding:14px 24px}
-.section{padding:23px 0}.section-heading{text-align:left;margin:0 0 14px}.kicker{color:#ff55d7}.section-heading h2{font-size:27px;font-style:normal}.section-heading p{color:#c9afd1}
-.search-wrap{display:flex;align-items:center;gap:10px;background:#1b0b25;border:1px solid #743080;border-radius:28px;padding:0 17px;margin:0 0 15px;color:#dcb8e7}.search-wrap input{background:transparent;border:0;color:white;outline:0;width:100%;padding:13px 0;font-size:15px}.search-wrap input::placeholder{color:#c6a8d0}
-.category-grid{gap:16px}.category-card{min-height:116px;padding:13px 18px;border-radius:16px;background:linear-gradient(120deg,#32103e,#16091f 75%);border:1px solid #a02a9f;box-shadow:inset 0 0 22px #ed20b51a,0 7px 18px #0005}.category-card:after{background:#ff32d522}.category-card.diamond{background:linear-gradient(120deg,#291039,#15091f);border-color:#a02a9f}.category-card.active,.category-card.diamond.active{border-color:#ff39d0;box-shadow:0 0 0 1px #ff39d055,0 0 22px #ff28c833}.category-art,.diamond .category-art{width:82px;height:82px;flex-basis:82px;border:0;background:transparent;font-size:58px;text-shadow:0 0 18px #ff31ce}.category-info h3{font-style:normal;font-size:22px}.category-info p{color:#d6bddd;font-size:14px}.choose,.diamond .choose{color:#ff54d5}.quick-like{text-align:center;margin-top:12px}.quick-like button{border:1px solid #9c289e;background:#1b0a25;color:#ff83df;border-radius:22px;padding:10px 18px;font-weight:800}
-.shop-layout{grid-template-columns:minmax(0,1fr) 285px;gap:15px}.catalog{border:1px solid #a52b9f;border-radius:19px;padding:15px;background:linear-gradient(145deg,#210b2b,#100617);box-shadow:inset 0 0 24px #ff25c817}.catalog-head h2{font-size:23px;font-style:normal}.catalog-head small{color:#ff6bd9}.package-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.package{background:linear-gradient(145deg,#2a1038,#14081d);border:1px solid #a92bb1;border-radius:13px;padding:13px 9px;text-align:center;min-height:104px;box-shadow:inset 0 0 15px #ff24c817}.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff42d4;background:linear-gradient(145deg,#45104a,#200925);box-shadow:0 0 15px #ff28cb55}.pack-row{justify-content:center;flex-wrap:wrap;font-size:13px}.pack-icon,.diamond-package .pack-icon{color:#ff4bd2;font-size:22px}.pack-duration{margin:5px 0;color:#d1b4d8}.pack-price,.diamond-package .pack-price{margin:6px 0 0;color:#ff42d1;font-size:17px;font-weight:1000}.order-panel{border:1px solid #a12b9b;border-radius:16px;background:linear-gradient(145deg,#25102f,#110719);top:95px}.player-box label{color:#ff70d9}.player-box input{background:#100617;border-color:#80308a}.summary{border-color:#71317b}.summary span{color:#ff52d5}.benefits{grid-template-columns:repeat(4,1fr);gap:8px}.benefit{border:1px solid #6e2678;border-radius:12px;background:linear-gradient(100deg,#291033,#12071a);padding:13px}.benefit-icon{color:#ff42d2}
-footer{background:#08030d;border-color:#69216e}.footer-brand span{color:#ff52d5}.mobile-dock{display:none}
-@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}.order-panel{position:static}.benefits{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){header{height:auto}.nav{padding:8px 0;flex-wrap:nowrap}.brand strong{font-size:18px}.brand-logo{font-size:27px}.links{display:none}.support{font-size:11px;padding:9px 12px}.hero,.hero-inner{min-height:330px}.hero{background-position:58% center}.hero-inner{padding:22px 8px}.hero-copy{max-width:72%}.hero h1{font-size:43px;letter-spacing:-2px}.hero p{font-size:12px}.trust{font-size:10px;gap:9px}.section{padding:16px 0}.section-heading{margin-bottom:10px}.section-heading h2{font-size:22px}.category-grid{gap:9px}.category-card{min-height:108px;display:flex;align-items:center;text-align:left;padding:10px 8px;gap:7px}.category-art,.diamond .category-art{width:48px;height:54px;flex:0 0 48px;font-size:36px;margin:0}.category-info h3{font-size:13px;margin:0 0 4px}.category-info p{font-size:9px;margin:0 0 5px}.choose{font-size:9px}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package{min-height:94px;padding:10px 6px}.pack-row{font-size:11px}.pack-price,.diamond-package .pack-price{font-size:15px}.catalog{padding:11px}.catalog-head h2{font-size:18px}.benefits{grid-template-columns:repeat(2,1fr);gap:7px}.benefit{padding:9px;gap:7px}.benefit-icon{font-size:21px}.benefit strong{font-size:11px}.benefit small{font-size:9px}.mobile-dock{display:flex;position:fixed;z-index:50;left:3%;right:3%;bottom:8px;min-height:66px;align-items:center;justify-content:space-around;background:rgba(15,5,22,.96);border:1px solid #ed2ac8;border-radius:25px;box-shadow:0 0 22px #ff20c866,0 8px 30px #000b;padding:6px 4px;backdrop-filter:blur(14px)}.mobile-dock a{display:flex;flex:1;flex-direction:column;align-items:center;gap:2px;color:#d7c2df;font-size:10px;font-weight:800}.mobile-dock a span{font-size:22px;color:#bba2d4}.mobile-dock a:first-child{color:#ff4bd2}.mobile-dock a:first-child span{color:#ff4bd2}.mobile-dock a:active{color:#ff4bd2}body{padding-bottom:85px}.footer-row{gap:8px}}
-
-</style>
-
-<style>
-/* FINAL SEAN MASCOT BANNER */
-.hero {
-  min-height: 440px !important;
-  background-color: #100417 !important;
-  background-image:
-    linear-gradient(90deg,
-      #100417 0%,
-      #16051b 30%,
-      rgba(22,5,27,.72) 48%,
-      rgba(22,5,27,.08) 100%),
-    url('maskot-sean.png') !important;
-  background-position: center, right 8% center !important;
-  background-size: cover, auto 118% !important;
-  background-repeat: no-repeat !important;
-  border-bottom: 1px solid #ff27c8 !important;
-}
-
-.hero-inner {
-  min-height: 440px !important;
-}
-
-@media(max-width:600px) {
-  .hero,
-  .hero-inner {
-    min-height: 340px !important;
-  }
-
-  .hero {
-    background-position: center, right center !important;
-    background-size: cover, auto 100% !important;
-  }
-
-  .hero-copy {
-    max-width: 65% !important;
-  }
-}
-</style>
-\n
-<style id="sean-reference-final">
-:root{--pink:#ff35c9;--violet:#9b45df;--gold:#ffd36b;--ink:#09030f;--panel:#1b0d26}
-html{scroll-padding-top:92px}
-body{background:radial-gradient(ellipse at 50% -12%,#4a1556 0%,#16091f 43%,#08030d 100%);color:#fff5ff}
-header{height:78px;background:rgba(8,3,14,.97);border-bottom:1px solid #8d2997;box-shadow:0 6px 26px #0009}
-.brand{gap:12px}.brand-logo{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#ffda75,#a45a18);color:#24102a;border:1px solid #ffe29a;font-size:27px;box-shadow:0 0 20px #ff35c955}
-.brand strong{font-size:23px;letter-spacing:.3px;font-style:italic;color:#fff;text-shadow:0 0 12px #ff35c9}
-.brand small{color:#ff65d7;letter-spacing:1.4px}
-.links{gap:28px}.links a{color:#f3dff7}.support{background:linear-gradient(120deg,#32103d,#17091f);border:1px solid #ff43d2;color:#ffd5f4;box-shadow:0 0 16px #ff35c933}
-.hero{min-height:430px;border-bottom:1px solid #a12ba5;background-color:#100719;background-image:linear-gradient(90deg,#0b0413 0%,#100719ed 32%,#16091b99 52%,#16091b15 100%),url('maskot-sean.png');background-position:center,right 7% center;background-size:cover,auto 118%;background-repeat:no-repeat}
-.hero-inner{min-height:430px}.hero-copy{max-width:510px}.eyebrow{background:#ff2bc6;color:#21051f;border:0;border-radius:4px;box-shadow:0 0 18px #ff27c866}.hero h1{font-size:clamp(52px,7vw,82px);letter-spacing:-3px}.hero h1 span{color:#ff35c9;text-shadow:0 0 22px #ff35c9}.hero p{color:#f4e3f6}.trust{gap:14px}.btn{background:linear-gradient(110deg,#ff35c9,#922ee0);border:1px solid #ff9ce9;border-radius:28px;box-shadow:0 6px 24px #ff20c955;color:white}
-.section{padding:22px 0}.section-heading{display:block;text-align:left;margin:0 0 14px}.kicker{color:#ff69d8}.section-heading h2{font-size:27px;margin:5px 0}.section-heading p{color:#c9afd1}
-.search-wrap{max-width:none;border:1px solid #81358f;background:#1b0d26;border-radius:13px;padding:11px 17px;margin:0 0 16px;box-shadow:0 7px 22px #0006}.search-wrap span{color:#ff65d7}.search-wrap input{color:white}
-.category-grid{gap:15px}.category-card,.category-card.diamond{min-height:132px;padding:15px 18px;border-radius:17px;border:1px solid #9d3ba6;background:linear-gradient(120deg,#35123f,#160a20 78%);box-shadow:inset 0 0 22px #f22ac51c,0 9px 23px #0007}.category-card:after{background:#ff35c922}.category-art,.diamond .category-art{width:86px;height:86px;flex-basis:86px;border:1px solid #a94ca7;border-radius:16px;background:linear-gradient(145deg,#56205d,#1c0c29);font-size:55px}.category-info h3{font-size:22px}.category-info p{color:#d9c2e1}.choose,.diamond .choose{color:#ff65d8}.category-card.active,.category-card.diamond.active{border-color:#ff5bd4;box-shadow:0 0 0 1px #ff35c955,0 0 24px #ff35c933}
-.quick-like{text-align:left;margin-top:12px}.quick-like button{background:#1d0c27;border:1px solid #85368e;color:#ff9be5;border-radius:22px;padding:9px 15px}
-.shop-layout{grid-template-columns:minmax(0,1fr) 285px;gap:16px}.catalog{border:1px solid #92349c;border-radius:18px;padding:17px;background:linear-gradient(145deg,#24102e,#100617);box-shadow:0 12px 30px #0008}.catalog-head{border-bottom:1px solid #5c2b68;padding-bottom:12px}.catalog-head h2{font-size:22px;color:#fff}.catalog-head small{color:#ff75dc}.package-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.package{min-height:106px;padding:13px 9px;border-radius:13px;text-align:center;background:linear-gradient(145deg,#30143a,#160b20);border:1px solid #66336f}.pack-row{flex-direction:column;gap:5px}.pack-icon{font-size:23px;color:#ff65d8}.pack-price{margin:7px 0 0;color:#ff58d2;font-size:16px}.pack-duration{margin:4px 0;color:#d0b4d9}.package:hover,.package.selected,.package.diamond-package:hover,.package.diamond-package.selected{border-color:#ff55d5;background:#42164a;box-shadow:0 0 17px #ff35c955}
-.order-panel{border:1px solid #a23e9c;border-radius:17px;background:linear-gradient(145deg,#281331,#110819);box-shadow:0 12px 28px #0008}.order-panel h3{color:#ffe4f7}.player-box label,.summary span{color:#ff70d8}.player-box input{border-color:#803b83;background:#100719}.summary{border-color:#71377b;background:#160b20}.benefits{grid-template-columns:repeat(3,1fr);border:1px solid #74327e;border-radius:15px;background:#1b0d25;overflow:hidden;gap:0}.benefit{background:transparent;border:0;border-right:1px solid #60306a;border-radius:0}.benefit-icon{color:#ff55d1}footer{background:#08030d;border-color:#7a2b83}.footer-brand span{color:#ff62d5}
-.mobile-dock{background:#170922ed!important;border:1px solid #e52bc4!important;box-shadow:0 0 25px #ff35c955!important}.mobile-dock a{color:#e9c9ef!important}.mobile-dock a:hover{color:#ff4bd2!important}
-@media(max-width:850px){.package-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.shop-layout{grid-template-columns:1fr}.order-panel{position:static}}
-@media(max-width:600px){header{height:auto}.nav{padding:9px 0;flex-wrap:nowrap}.links{display:none}.support{font-size:10px;padding:9px 11px}.hero,.hero-inner{min-height:350px}.hero{background-position:center,right -15px center;background-size:cover,auto 105%}.hero-inner{padding:22px 8px}.hero-copy{max-width:68%}.hero h1{font-size:40px;letter-spacing:-2px}.hero p{font-size:12px}.trust{font-size:10px;gap:8px}.section{padding:17px 0}.section-heading h2{font-size:23px}.category-grid{gap:9px}.category-card,.category-card.diamond{min-height:112px;padding:9px 7px;gap:6px}.category-art,.diamond .category-art{width:49px;height:55px;flex:0 0 49px;font-size:34px;margin:0}.category-info h3{font-size:12px;margin-bottom:4px}.category-info p{font-size:9px;margin-bottom:5px}.choose{font-size:9px}.quick-like{text-align:center}.package-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.package{min-height:98px;padding:10px 6px}.pack-row{font-size:11px}.pack-price{font-size:15px}.benefits{grid-template-columns:repeat(2,1fr)}.benefit{border-bottom:1px solid #60306a;padding:10px}.mobile-dock{display:flex!important}}
-</style>
-
-
-<style id="sean-premium-package">
-.catalog {
-  border: 1px solid #8e299d;
-  border-radius: 20px;
-  background: linear-gradient(145deg,#1c0928,#0b0612);
-  box-shadow: 0 10px 30px #0008, inset 0 0 25px #e52bc411;
-}
-
-.catalog-head {
-  border-bottom: 1px solid #692477;
-  padding-bottom: 13px;
-  margin-bottom: 16px;
-}
-
-.package-grid {
-  gap: 12px;
-}
-
-.package {
-  position: relative;
-  overflow: hidden;
-  min-height: 125px;
-  padding: 15px 10px;
-  border: 1px solid #78318a;
-  border-radius: 16px;
-  background: linear-gradient(145deg,#291039,#100817);
-  text-align: center;
-  box-shadow: inset 0 0 18px #ff24c80d;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
-}
-
-.package:before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 15%;
-  width: 70%;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,#ff55dc,transparent);
-}
-
-.package:hover,
-.package.selected,
-.package.diamond-package:hover,
-.package.diamond-package.selected {
-  transform: translateY(-3px);
-  border-color: #ff4bd5;
-  background: linear-gradient(145deg,#48124e,#1d0929);
-  box-shadow: 0 0 18px #ff28cb55, inset 0 0 20px #ff28cb18;
-}
-
-.pack-row {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-weight: 900;
-  font-size: 14px;
-}
-
-.pack-icon {
-  font-size: 30px;
-  color: #65caff;
-  filter: drop-shadow(0 0 8px #36aaff99);
-}
-
-.pack-duration {
-  color: #c9acd5;
-  font-size: 11px;
-}
-
-.pack-price {
-  margin: 9px 0 0;
-  color: #ff53d5;
-  font-size: 18px;
-  font-weight: 1000;
-  text-shadow: 0 0 10px #ff27c855;
-}
-
-@media(max-width:600px) {
-  .package-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 10px;
-  }
-  .package {
-    min-height: 112px;
-    padding: 13px 7px;
-  }
-  .pack-icon {
-    font-size: 28px;
-  }
-  .pack-row {
-    font-size: 12px;
-  }
-  .pack-price {
-    font-size: 17px;
-  }
-}
-</style>
-
-
-<style id="sean-strong-glow">
-.package {
-  border: 1px solid #c13acb !important;
-  box-shadow:
-    0 0 8px #d82bc944,
-    0 0 18px #d82bc922,
-    inset 0 0 15px #ed2bc91c !important;
-}
-
-.package:hover,
-.package.selected {
-  border: 1px solid #ff55df !important;
-  box-shadow:
-    0 0 10px #ff35d5,
-    0 0 25px #ff35d577,
-    0 0 42px #a52bff44,
-    inset 0 0 20px #ff35d533 !important;
-}
-
-.pack-icon {
-  filter: drop-shadow(0 0 7px #ff42d9)
-          drop-shadow(0 0 13px #bd35ff) !important;
-}
-
-.pack-price {
-  text-shadow:
-    0 0 7px #ff39d9,
-    0 0 15px #ff39d977 !important;
-}
-</style>
-
 </head>
 <body>
-<header>
-<div class="wrap nav">
-<a class="brand" href="#home">
-<div class="brand-logo crown-logo">♛</div>
-<div><strong>SEAN STORE</strong><small>OFFICIAL GAMING STORE</small></div>
-</a>
-<nav class="links">
-<a href="#home">⌂ Home</a><a href="#produk">▣ Produk</a><a href="#layanan">✦ Layanan</a>
-</nav>
-<a class="support" href="https://wa.me/6285262314105"><span>●</span> ADMIN SUPPORT</a>
-</div>
-</header>
-
-<main id="home">
-<section class="hero">
-<div class="wrap hero-inner">
-<div class="hero-copy">
-<div class="eyebrow">TOP UP GAME TERPERCAYA!</div>
-<h1>SEAN <span>STORE</span></h1>
-<p>CEPAT • AMAN • HARGA MURAH<br>⚡ Top Up Diamond & Membership FF</p>
-<div class="trust"><span>✦ 100% Aman</span><span>ϟ Proses Cepat</span><span>♛ Harga Terbaik</span></div>
-<a class="btn" href="#produk">🛒 Order Sekarang →</a>
-</div>
-</div>
-</section>
-
-<section class="wrap section" id="produk">
-<div class="section-heading">
-<div class="kicker">SEAN STORE MARKETPLACE</div>
-<h2>PILIH PRODUK</h2>
-<p>Pilih layanan yang kamu butuhkan</p>
-</div>
-<div class="search-wrap">
-      <span>⌕</span>
-      <input id="productSearch" placeholder="Cari Diamond, Membership, Like...">
+  <header>
+    <div class="wrap nav">
+      <div class="logo">👑 Sean<span style="color:var(--pk2)">Store</span></div>
+      <div class="auth-bar" id="authBar">
+        <span class="auth-user" id="authUserLabel">Belum login</span>
+        <button class="auth-btn ghost" id="openHistoryBtn" type="button">Riwayat</button>
+        <button class="auth-btn" id="googleLoginBtn" type="button">Login Google</button>
+        <button class="auth-btn ghost" id="googleLogoutBtn" type="button" style="display:none">Keluar</button>
+      </div>
     </div>
-    <div class="category-grid">
-<button class="category-card diamond active" id="diamondCategory" onclick="selectCategory('diamond');selectDiamondType('diamond')">
- <div class="category-art">💎</div><div class="category-info"><h3>DIAMOND FF</h3><p>Top Up Diamond Free Fire</p><span class="choose">PILIH PRODUK →</span></div>
-</button>
-<button class="category-card" id="membershipCategory" onclick="selectCategory('diamond');selectDiamondType('membership')">
- <div class="category-art">👑</div><div class="category-info"><h3>MEMBERSHIP</h3><p>Aktifkan Membership FF Sekarang!</p><span class="choose">PILIH MEMBERSHIP →</span></div>
-</button>
-</div>
-<div class="quick-like"><button type="button" onclick="selectCategory('like')">👍 Buka Paket Suntik Like FF</button></div>
-</section>
+  </header>
 
-<section class="wrap section" style="padding-top:0">
-<div class="shop-layout">
-<div class="catalog">
-<div class="catalog-head">
-<h2 id="catalogTitle">👍 PAKET SUNTIK LIKE</h2>
-<small id="catalogSubtitle">13 pilihan paket</small>
-</div>
-<div id="diamondOptions" style="display:none;gap:10px;margin:15px 0">
-<button type="button" class="btn" id="diamondTab" onclick="selectDiamondType('diamond')">💎 DIAMOND</button>
-<button type="button" class="btn" id="membershipTab" onclick="selectDiamondType('membership')">👑 MEMBERSHIP</button>
-</div>
-<div class="package-grid" id="packageGrid"></div>
-</div>
-<aside class="order-panel">
-<h3>▣ Ringkasan Pesanan</h3>
-<p>Paket pilihanmu akan muncul di sini.</p>
-<div class="player-box" id="playerBox">
-<label for="playerId">PLAYER ID FREE FIRE</label>
-<input id="playerId" type="text" inputmode="numeric" placeholder="Masukkan Player ID">
-</div>
-<div class="summary">
-<strong id="selectedName">Belum memilih paket</strong>
-<span id="selectedPrice">-</span>
-</div>
-<button class="btn" onclick="buyNow()">☏ PESAN VIA WHATSAPP →</button>
-<div class="hint">WhatsApp akan terbuka dengan detail pesanan siap dikirim.</div>
-</aside>
-</div>
-<div class="benefits" id="layanan">
-<div class="benefit"><div class="benefit-icon">ϟ</div><div><strong>Proses Praktis</strong><small>Pemesanan langsung melalui admin</small></div></div>
-<div class="benefit"><div class="benefit-icon">♢</div><div><strong>Harga Transparan</strong><small>Harga terlihat sebelum memesan</small></div></div>
-<div class="benefit"><div class="benefit-icon">☏</div><div><strong>Chat WhatsApp</strong><small>Detail pesanan disiapkan otomatis</small></div></div>
-</div>
-</section>
-</main>
+  <main class="wrap">
+    <div class="hero-banner">
+      <img src="banner-sean.png?v=20261221" alt="Banner SeanStore" />
+    </div>
 
-<footer>
-<div class="wrap footer-row">
-<div class="footer-brand">♛ SEAN STORE<span>OFFICIAL GAMING STORE</span></div>
-<div class="footer-center">☏ WhatsApp Admin: 085262314105</div>
-<div class="footer-center">More Likes, More Fame</div>
-</div>
-<div class="copyright">© 2026 SEAN STORE. All Rights Reserved.</div>
-</footer>
+    <section class="trust">
+      <div class="tcard"><div class="tico">⚡</div><div><strong>Proses Super Cepat</strong><span>Hitungan Detik</span></div></div>
+      <div class="tcard"><div class="tico">🛡️</div><div><strong>100% Aman</strong><span>ID FF Saja</span></div></div>
+      <div class="tcard"><div class="tico">🏷️</div><div><strong>Harga Terbaik</strong><span>Bikin Hemat</span></div></div>
+      <div class="tcard"><div class="tico">🎧</div><div><strong>CS Responsif</strong><span>Siap Bantu</span></div></div>
+    </section>
 
-<script>
-const likePackages=[
-["220 Like","1 Hari",5000],["1.000 Like","5 Hari",16000],
-["2.000 Like","10 Hari",32000],["3.300 Like","15 Hari",53000],
-["5.000 Like","23 Hari",80000],["6.600 Like","30 Hari",105000],
-["10.000 Like","46 Hari",150000],["13.200 Like","60 Hari",198000],
-["15.000 Like","69 Hari",225000],["18.000 Like","82 Hari",270000],
-["20.000 Like","91 Hari",300000],["27.000 Like","123 Hari",405000],
-["50.000 Like","228 Hari",750000]
-];
-const diamondPackages=[
-[5,904],[10,1809],[12,1953],[55,7915],[70,9375],[80,11184],
-[100,14021],[120,16385],[130,18194],[140,18747],[145,19652],
-[150,20556],[190,25758],[200,27566],[210,28122],[280,37495],
-[355,46866],[420,56242],[500,66517],[510,68326],[565,74988],
-[635,84360],[720,93721],[800,104904],[860,112468],[930,121843],
-[1000,131215],[1050,138226],[1075,140587],[1080,141491],
-[1450,193631],[2180,290433],[2200,288183],[3640,484033]
-].map(x=>[x[0].toLocaleString("id-ID")+" Diamonds",x[1]]);
+    <section class="main-grid" id="catalog">
+      <div class="sidebar">
+                <div class="cat-banner" id="catBannerBtn" type="button" aria-expanded="false" aria-disabled="true">
+          <img src="kategori-sean.png?v=20261221" alt="Kategori Free Fire" />
+          <div class="cat-banner-bar"><span>Pilih Kategori Layanan</span><span id="catStateLabel">Klik untuk buka ▸</span></div>
+        </div>
+        <div class="sb-head">👑 Kategori</div>
+        <div class="sb-group open" data-group="like">
+          <button class="sb-main active" data-main="like" type="button"><span>Suntik Like FF</span><span>▾</span></button>
+          <div class="sb-subs">
+            <button class="sb-sub active" data-main="like" data-sub="100like" type="button">100 Like / hari</button>
+            <button class="sb-sub" data-main="like" data-sub="200like" type="button">200 Like / hari</button>
+          </div>
+        </div>
+        <div class="sb-group" data-group="topup">
+          <button class="sb-main" data-main="topup" type="button"><span>💎 Top Up Diamond FF</span><span>▸</span></button>
+          <div class="sb-subs">
+            <button class="sb-sub" data-main="topup" data-sub="diamond" type="button">Diamond FF</button>
+            <button class="sb-sub" data-main="topup" data-sub="membership" type="button">Membership</button>
+          </div>
+        </div>
+      </div>
 
+      <div class="catalog-box">
+        <div class="cat-top">
+          <h2 id="catTitle">Suntik Like FF</h2>
+          <div class="sub-tabs" id="subTabs"></div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
 
-const membershipPackages=[
- ["Mingguan Membership",30303],
- ["BP Card",45455],
- ["Bulanan Membership",90909]
-];
+    <footer>© 2026 SeanStore. All Rights Reserved.</footer>
+  </main>
 
-let currentCategory="like";
-let diamondType="diamond";
-let selectedPackage=null;
-const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
-const grid=document.getElementById("packageGrid");
+  <script>
+    const ADMIN_WA = "6285262314105";
+    const wa = t => `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(t)}`;
+    waNav.href = wa("Halo Admin SeanStore, saya mau order.");
 
-function selectDiamondType(type){
- diamondType=type;
- selectedPackage=null;
- document.getElementById("diamondTab").classList.toggle("active",type==="diamond");
-  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",type==="membership");
-  const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",type==="diamond");
- document.getElementById("membershipTab").classList.toggle("active",type==="membership");
- document.getElementById("selectedName").textContent="Belum memilih paket";
- document.getElementById("selectedPrice").textContent="-";
- document.getElementById("catalogTitle").textContent=type==="diamond"?"💎 PAKET DIAMOND FF":"👑 MEMBERSHIP FREE FIRE";
- document.getElementById("catalogSubtitle").textContent=type==="diamond"?"34 pilihan paket":"3 pilihan membership";
- renderPackages();
-}
+    const DATA = {
+      like: {
+        "100like": [
+          { name: "100 Like (1 Hari)", price: "Rp2.500" },
+          { name: "200 Like (2 Hari)", price: "Rp5.000" },
+          { name: "1.000 Like (10 Hari)", price: "Rp16.000" },
+          { name: "1.500 Like (15 Hari)", price: "Rp24.000" },
+          { name: "3.000 Like (30 Hari)", price: "Rp48.000" },
+          { name: "4.000 Like (40 Hari)", price: "Rp64.000" },
+          { name: "5.000 Like (50 Hari)", price: "Rp80.000" },
+          { name: "6.000 Like (60 Hari)", price: "Rp95.000" },
+          { name: "10.000 Like (100 Hari)", price: "Rp150.000" }
+        ],
+        "200like": [
+          { name: "200 Like (1 Hari)", price: "Rp5.000" },
+          { name: "1.000 Like (5 Hari)", price: "Rp16.000" },
+          { name: "3.000 Like (15 Hari)", price: "Rp48.000" },
+          { name: "4.000 Like (20 Hari)", price: "Rp64.000" },
+          { name: "5.000 Like (25 Hari)", price: "Rp80.000" },
+          { name: "6.000 Like (30 Hari)", price: "Rp95.000" },
+          { name: "10.000 Like (50 Hari)", price: "Rp150.000" },
+          { name: "15.000 Like (75 Hari)", price: "Rp225.000" },
+          { name: "20.000 Like (100 Hari)", price: "Rp300.000" }
+        ]
+      },
+      topup: {
+        diamond: [
+          { name: "5 Diamonds", price: "Rp904" },
+          { name: "10 Diamonds", old: "Rp2.060", price: "Rp1.809", disc: "12%" },
+          { name: "12 Diamonds", old: "Rp2.210", price: "Rp1.953", disc: "12%" },
+          { name: "55 Diamonds", old: "Rp9.500", price: "Rp7.915", disc: "17%" },
+          { name: "70 Diamonds", old: "Rp10.600", price: "Rp9.375", disc: "12%" },
+          { name: "80 Diamonds", old: "Rp12.700", price: "Rp11.184", disc: "12%" },
+          { name: "100 Diamonds", old: "Rp17.000", price: "Rp14.021", disc: "18%" },
+          { name: "120 Diamonds", old: "Rp20.400", price: "Rp16.385", disc: "20%" },
+          { name: "130 Diamonds", old: "Rp22.100", price: "Rp18.194", disc: "18%" },
+          { name: "140 Diamonds", old: "Rp21.100", price: "Rp18.747", disc: "11%" },
+          { name: "145 Diamonds", old: "Rp21.854", price: "Rp19.652", disc: "10%" },
+          { name: "150 Diamonds", old: "Rp22.607", price: "Rp20.556", disc: "9%" },
+          { name: "190 Diamonds", old: "Rp28.636", price: "Rp25.758", disc: "10%" },
+          { name: "200 Diamonds", old: "Rp30.143", price: "Rp27.566", disc: "9%" },
+          { name: "210 Diamonds", old: "Rp31.650", price: "Rp28.122", disc: "11%" },
+          { name: "280 Diamonds", old: "Rp42.200", price: "Rp37.495", disc: "11%" },
+          { name: "355 Diamonds", old: "Rp50.000", price: "Rp46.866", disc: "6%", badge: "BEST SELLER" },
+          { name: "420 Diamonds", old: "Rp65.000", price: "Rp56.242", disc: "13%" },
+          { name: "500 Diamonds", old: "Rp77.381", price: "Rp66.517", disc: "14%" },
+          { name: "510 Diamonds", old: "Rp78.929", price: "Rp68.326", disc: "13%" },
+          { name: "565 Diamonds", old: "Rp87.440", price: "Rp74.988", disc: "14%" },
+          { name: "635 Diamonds", old: "Rp98.274", price: "Rp84.360", disc: "14%" },
+          { name: "720 Diamonds", old: "Rp100.000", price: "Rp93.721", disc: "6%" },
+          { name: "800 Diamonds", old: "Rp111.111", price: "Rp104.904", disc: "6%" },
+          { name: "860 Diamonds", old: "Rp119.444", price: "Rp112.468", disc: "6%" },
+          { name: "930 Diamonds", old: "Rp129.167", price: "Rp121.843", disc: "6%" },
+          { name: "1000 Diamonds", old: "Rp138.889", price: "Rp131.215", disc: "6%" },
+          { name: "1050 Diamonds", old: "Rp145.833", price: "Rp138.226", disc: "5%" },
+          { name: "1075 Diamonds", old: "Rp149.306", price: "Rp140.587", disc: "6%" },
+          { name: "1080 Diamonds", old: "Rp150.000", price: "Rp141.491", disc: "6%" },
+          { name: "1450 Diamonds", old: "Rp200.000", price: "Rp193.631", disc: "3%" },
+          { name: "2180 Diamonds", old: "Rp300.000", price: "Rp290.433", disc: "3%" },
+          { name: "2200 Diamonds", old: "Rp302.752", price: "Rp288.183", disc: "5%" }
+        ],
+        membership: [
+          { name: "Mingguan Membership", price: "Rp30.303" },
+          { name: "BP Card", price: "Rp45.455", badge: "BEST SELLER" },
+          { name: "Bulanan Membership", price: "Rp90.909" }
+        ]
+      }
+    };
 
-function selectCategory(category){
- currentCategory=category;
- selectedPackage=null;
- if(category==="diamond") diamondType="diamond";
- const lc=document.getElementById("likeCategory"); if(lc) lc.classList.toggle("active",category==="like");
- const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",category==="diamond" && diamondType==="diamond");
-  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",category==="diamond" && diamondType==="membership");
- document.getElementById("diamondOptions").style.display=category==="diamond"?"flex":"none";
- document.getElementById("playerBox").classList.toggle("show",category==="diamond");
- document.getElementById("selectedName").textContent="Belum memilih paket";
- document.getElementById("selectedPrice").textContent="-";
- document.getElementById("catalogTitle").textContent=category==="like"?"👍 PAKET SUNTIK LIKE":"💎 PAKET DIAMOND FF";
- document.getElementById("catalogSubtitle").textContent=category==="like"?"13 pilihan paket":"34 pilihan paket";
- if(category==="diamond") selectDiamondType("diamond");
- else renderPackages();
-}
+    let main = "like", sub = "100like";
+    const subTabs = document.getElementById("subTabs");
+    const cardsEl = document.getElementById("cards");
+    const catTitle = document.getElementById("catTitle");
 
-function renderPackages(){
-  const search=document.getElementById("productSearch");
-  const keyword=search ? search.value.toLowerCase().trim() : "";
+    function render() {
+      try {
+      const tabs = main === "like"
+        ? [["100like", "100 Like / hari"], ["200like", "200 Like / hari"]]
+        : [["diamond", "Diamond FF"], ["membership", "Membership"]];
+      if (!tabs.some(t => t[0] === sub)) sub = tabs[0][0];
 
- const items=currentCategory==="like"?likePackages:
-  (diamondType==="membership"?membershipPackages:diamondPackages);
- grid.innerHTML="";
- items.forEach((p,i)=>{
-   if(keyword && !p[0].toLowerCase().includes(keyword)) return;
-  const el=document.createElement("button");
-  el.type="button";
-  el.className="package"+(currentCategory==="diamond"?" diamond-package":"");
-  const icon=currentCategory==="like"?"👍":
-   (diamondType==="membership"?"👑":"💎");
-  const price=currentCategory==="like"?p[2]:p[1];
-  const duration=currentCategory==="like"?`<div class="pack-duration">Durasi ${p[1]}</div>`:"";
-  const isBestSeller=(currentCategory==="like" && p[0]==="1.000 Like") || (currentCategory==="diamond" && diamondType==="membership" && p[0]==="Bulanan Membership");
-  el.innerHTML=`${isBestSeller?'<span class="best-seller">BEST SELLER</span>':""}<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
-  el.addEventListener("click",()=>selectPackage(items.indexOf(p)));
-  grid.appendChild(el);
- });
-}
+      catTitle.textContent = main === "like" ? "Suntik Like FF" : "💎 Top Up Diamond FF";
+      subTabs.innerHTML = tabs.map(([k, l]) => `<button class="stab ${k === sub ? "active" : ""}" data-sub="${k}" type="button">${l}</button>`).join("");
 
-function selectPackage(i){
- const items=currentCategory==="like"?likePackages:
-  (diamondType==="membership"?membershipPackages:diamondPackages);
- selectedPackage=items[i];
- document.querySelectorAll(".package").forEach((el,n)=>el.classList.toggle("selected",n===i));
- const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
- const duration=currentCategory==="like"?" • "+selectedPackage[1]:"";
- document.getElementById("selectedName").textContent=selectedPackage[0]+duration;
- document.getElementById("selectedPrice").textContent=rupiah(price);
-}
+      cardsEl.innerHTML = (DATA[main][sub] || []).map(item => `
+        <article class="card">
+          ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
+          <div>
+            <div class="art">${main === "like" ? `<img src="like-sean.png?v=20261221" alt="Suntik Like FF" />` : (sub === "membership" ? `<img src="membership-sean.png?v=20261221" alt="Top Up Membership FF" />` : `<img src="diamond-sean.png?v=20261221" alt="Top Up Diamond FF" />`)}</div>
+            <div class="cname">${item.name}</div>
+            <div class="cprice">
+              ${item.old ? `<span class="cold">${item.old}</span>` : ""}
+              ${item.price}
+              ${item.disc ? `<span class="cdisc">${item.disc}</span>` : ""}
+            </div>
+          </div>
+          <button class="buy" type="button" data-item="${item.name} (${item.price})">Beli Sekarang</button>
+        </article>
+      `).join("");
 
-function buyNow(){
- if(!selectedPackage){
-  alert("Silakan pilih paket terlebih dahulu.");
-  return;
- }
- const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
- const categoryName=currentCategory==="like"?"Suntik Like FF":
-  (diamondType==="membership"?"Membership Free Fire":"Diamond FF");
- const lines=[
- "Halo Admin SEAN STORE, saya ingin memesan:",
- "",
- "Kategori: "+categoryName,
- "Paket: "+selectedPackage[0]
- ];
- if(currentCategory==="like") lines.push("Durasi: "+selectedPackage[1]);
- if(currentCategory==="diamond"){
-  const id=document.getElementById("playerId").value.trim();
-  if(!id){
-   alert("Silakan masukkan Player ID Free Fire.");
-   document.getElementById("playerId").focus();
-   return;
-  }
-  lines.push("Player ID: "+id);
- }
- lines.push("Harga: "+rupiah(price),"","Mohon info proses selanjutnya. Terima kasih.");
- window.open("https://wa.me/6285262314105?text="+encodeURIComponent(lines.join("\n")),"_blank");
-}
+      document.querySelectorAll(".sb-group").forEach(g => {
+        const isMain = g.dataset.group === main;
+        g.classList.toggle("open", isMain);
+        const btn = g.querySelector(".sb-main");
+        if (btn) {
+          btn.classList.toggle("active", isMain);
+          if (btn.lastElementChild) btn.lastElementChild.textContent = isMain ? "▾" : "▸";
+        }
+      });
+      document.querySelectorAll(".sb-sub").forEach(b => {
+        b.classList.toggle("active", b.dataset.main === main && b.dataset.sub === sub);
+      });
+      document.querySelectorAll("[data-jump]").forEach(b => {
+        b.classList.toggle("active", b.dataset.jump === main);
+      });
+      if (typeof setBottomNavActive === "function") setBottomNavActive(main);
+      } catch (err) {
+        console.error("render error:", err);
+        if (cardsEl) cardsEl.innerHTML = `<div style="padding:12px;color:#ffb4c4">Gagal render katalog: ${err.message}</div>`;
+      }
+    }
 
-const productSearch=document.getElementById("productSearch");
-if(productSearch) productSearch.addEventListener("input",renderPackages);
+    subTabs.addEventListener("click", e => {
+      const b = e.target.closest(".stab");
+      if (!b) return;
+      sub = b.dataset.sub;
+      render();
+    });
+    
 
-renderPackages();
+    
+    const catBannerBtn = document.getElementById("catBannerBtn");
+    const catStateLabel = document.getElementById("catStateLabel");
+    if (catBannerBtn) {
+      let isOpen = true; // tampilkan katalog sejak awal
+      const box = catBannerBtn.parentElement;
 
+      const applyCatVisibility = () => {
+        catBannerBtn.setAttribute("aria-expanded", String(isOpen));
+        if (catStateLabel) {
+          catStateLabel.textContent = isOpen ? "Tutup menu ▾" : "Klik untuk buka ▸";
+        }
+        if (!box) return;
+        Array.from(box.children).forEach((el) => {
+          if (el === catBannerBtn) return;
+          el.style.setProperty("display", isOpen ? "" : "none", "important");
+        });
+      };
+
+      applyCatVisibility();
+
+      catBannerBtn.addEventListener("click", () => {
+        isOpen = !isOpen;
+        applyCatVisibility();
+        if (isOpen && box) {
+          box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    }
+
+    render();
+    document.querySelectorAll(".sb-main").forEach(b => b.onclick = () => { main = b.dataset.main; sub = main === "like" ? "100like" : "diamond"; render(); });
+    document.querySelectorAll(".sb-sub").forEach(b => b.onclick = () => { main = b.dataset.main; sub = b.dataset.sub; render(); });
+    const bnavItems = document.querySelectorAll("[data-bnav]");
+    function setBottomNavActive(key) {
+      bnavItems.forEach(el => el.classList.toggle("active", el.dataset.bnav === key));
+    }
+    document.querySelectorAll("[data-jump]").forEach(b => {
+      b.onclick = () => {
+        main = b.dataset.jump; sub = main === "like" ? "100like" : "diamond"; render();
+        setBottomNavActive(main);
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+    bnavItems.forEach(b => {
+      b.onclick = () => {
+        const key = b.dataset.bnav;
+        setBottomNavActive(key);
+        if (key === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        main = key;
+        sub = key === "like" ? "100like" : "diamond";
+        render();
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      };
+    });
+cardsEl.addEventListener("click", async e => {
+      const b = e.target.closest(".buy"); if (!b) return;
+      const baseMsg = `Halo Admin SeanStore, order ${main === "like" ? "Suntik Like FF" : "Top Up FF"} (${sub}): ${b.dataset.item}\nID FF: `;
+      if (typeof window.__seanSaveOrder === "function") {
+        try {
+          const orderId = await Promise.race([
+            window.__seanSaveOrder(b.dataset.item || "Paket FF"),
+            new Promise(resolve => setTimeout(() => resolve(""), 1800))
+          ]);
+          const msg = orderId ? `${baseMsg}\nOrder ID: ${orderId}` : baseMsg;
+          window.open(wa(msg), "_blank");
+          return;
+        } catch (_) {}
+      }
+      window.open(wa(baseMsg), "_blank");
+    });
+
+    render();
 </script>
 
-<nav class="mobile-dock" aria-label="Navigasi cepat">
- <a href="#home"><span>⌂</span>Beranda</a>
- <a href="#produk"><span>▣</span>Produk</a>
- <a href="#layanan"><span>✦</span>Layanan</a>
- <a href="https://wa.me/6285262314105"><span>☏</span>Admin</a>
-</nav>
+<script>
+(function () {
+  function ensureCatalogRender() {
+    if (typeof render === "function") {
+      try { render(); } catch (e) { console.error("render err:", e); }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureCatalogRender);
+  } else {
+    ensureCatalogRender();
+  }
+})();
+</script>
 
 
-    </body>
+  <div class="history-modal" id="historyModal" aria-hidden="true">
+    <div class="history-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <strong>Riwayat Transaksi Sean Store</strong>
+        <button class="auth-btn ghost" id="closeHistoryBtn" type="button">Tutup</button>
+      </div>
+      <div id="historyList" style="margin-top:10px;color:#d8bfd0;font-size:13px">Login Google dulu untuk melihat riwayat.</div>
+    </div>
+  </div>
+
+
+<script type="module" id="seanFirebaseAuth">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  import {
+    getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, query, where, orderBy, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+  apiKey: "AIzaSyCvv44eP-m1fnw-JD2qdIu7Py1y58AgYVs",
+  authDomain: "sean-store.firebaseapp.com",
+  projectId: "sean-store",
+  storageBucket: "sean-store.firebasestorage.app",
+  messagingSenderId: "45947913597",
+  appId: "1:45947913597:web:35529546fa9eee4948f814",
+  measurementId: "G-25PFM33DH7"
+};
+
+  const configured = !firebaseConfig.apiKey.startsWith("ISI_");
+  const authUserLabel = document.getElementById("authUserLabel");
+  const loginBtn = document.getElementById("googleLoginBtn");
+  const logoutBtn = document.getElementById("googleLogoutBtn");
+  const openHistoryBtn = document.getElementById("openHistoryBtn");
+  const closeHistoryBtn = document.getElementById("closeHistoryBtn");
+  const historyModal = document.getElementById("historyModal");
+  const historyList = document.getElementById("historyList");
+
+  let auth = null, db = null, currentUser = null;
+
+  function openModal() {
+    if (!historyModal) return;
+    historyModal.classList.add("open");
+    historyModal.setAttribute("aria-hidden", "false");
+    loadHistory();
+  }
+  function closeModal() {
+    if (!historyModal) return;
+    historyModal.classList.remove("open");
+    historyModal.setAttribute("aria-hidden", "true");
+  }
+
+  openHistoryBtn?.addEventListener("click", openModal);
+  closeHistoryBtn?.addEventListener("click", closeModal);
+  historyModal?.addEventListener("click", (e) => { if (e.target === historyModal) closeModal(); });
+
+  async function loadHistory() {
+    if (!historyList) return;
+    if (!configured) {
+      historyList.innerHTML = "Firebase belum dikonfigurasi. Isi <code>firebaseConfig</code> di <code>index.html</code> dulu.";
+      return;
+    }
+    if (!currentUser) {
+      historyList.innerHTML = "Login Google dulu untuk melihat riwayat transaksi.";
+      return;
+    }
+    historyList.innerHTML = "Memuat riwayat...";
+    try {
+      let docs = [];
+      try {
+        const q = query(
+          collection(db, "orders"),
+          where("uid", "==", currentUser.uid),
+          orderBy("createdAt", "desc")
+        );
+        const snap = await getDocs(q);
+        docs = snap.docs;
+      } catch (idxErr) {
+        console.warn("Fallback query tanpa orderBy:", idxErr);
+        const qFallback = query(
+          collection(db, "orders"),
+          where("uid", "==", currentUser.uid)
+        );
+        const snap = await getDocs(qFallback);
+        docs = snap.docs.slice().sort((a, b) => {
+          const ta = a.data()?.createdAt?.toMillis?.() ?? 0;
+          const tb = b.data()?.createdAt?.toMillis?.() ?? 0;
+          return tb - ta;
+        });
+      }
+      if (!docs.length) {
+        historyList.innerHTML = "Belum ada transaksi tersimpan.";
+        return;
+      }
+      historyList.innerHTML = docs.map(d => {
+        const o = d.data();
+        const badge = o.status === "done"
+          ? '<span class="badge-done">Selesai</span>'
+          : '<span class="badge-pending">Pending</span>';
+        return `<div class="history-item">
+          <div><strong>${o.item || "-"}</strong> — ${badge}</div>
+          <div style="color:#c9a8bc;font-size:12px;margin-top:4px">Order ID: ${d.id}</div>
+        </div>`;
+      }).join("");
+    } catch (err) {
+      const code = err?.code || err?.message || String(err);
+      historyList.innerHTML = `Gagal memuat riwayat. <div style="color:#c9a8bc;font-size:12px;margin-top:4px">Kode: ${code}</div>`;
+      console.error(err);
+    }
+  }
+
+  if (configured) {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    setPersistence(auth, browserLocalPersistence).catch((e) => console.error(e));
+
+    getRedirectResult(auth)
+      .then((res) => {
+        if (res?.user) {
+          currentUser = res.user;
+          if (authUserLabel) authUserLabel.textContent = res.user.displayName || res.user.email || "Buyer";
+          if (loginBtn) loginBtn.style.display = "none";
+          if (logoutBtn) logoutBtn.style.display = "";
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+        alert("Login redirect gagal: " + (e?.code || e?.message || e));
+      });
+
+        loginBtn?.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        console.error(e);
+        if (e?.code === "auth/popup-blocked" || e?.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (e2) {
+            alert("Gagal redirect login: " + (e2?.code || e2?.message || e2));
+            return;
+          }
+        }
+        if (e?.code === "auth/cancelled-popup-request" || e?.code === "auth/popup-closed-by-user") return;
+        alert("Gagal login: " + (e?.code || e?.message || e));
+      }
+    });
+    logoutBtn?.addEventListener("click", async () => {
+      try { await signOut(auth); } catch (e) { console.error(e); }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        if (authUserLabel) authUserLabel.textContent = user.displayName || user.email || "Buyer";
+        if (loginBtn) loginBtn.style.display = "none";
+        if (logoutBtn) logoutBtn.style.display = "";
+      } else {
+        if (authUserLabel) authUserLabel.textContent = "Belum login";
+        if (loginBtn) loginBtn.style.display = "";
+        if (logoutBtn) logoutBtn.style.display = "none";
+      }
+    });
+
+    window.__seanSaveOrder = async (itemName) => {
+      if (!currentUser) return "";
+      const item = itemName || "Paket FF";
+      const docRef = await addDoc(collection(db, "orders"), {
+        uid: currentUser.uid,
+        email: currentUser.email || "",
+        item,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+      return docRef.id;
+    };
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".buy");
+      if (!btn) return;
+      if (!currentUser && authUserLabel) {
+        authUserLabel.textContent = "Login dulu agar riwayat tersimpan";
+      }
+    }, true);
+  } else {
+    loginBtn?.addEventListener("click", () => {
+      alert("Isi firebaseConfig di index.html dulu untuk mengaktifkan Login Google.");
+    });
+  }
+</script>
+
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi Utama">
+    <button class="bnav-item active" data-bnav="home" type="button">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-item" data-bnav="like" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      <span>Suntik Like FF</span>
+    </button>
+    <button class="bnav-item" data-bnav="topup" type="button">
+      <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20"/><path d="M12 21 8.5 9 12 3l3.5 6L12 21Z"/></svg>
+      <span>Diamond FF</span>
+    </button>
+    <a class="bnav-item" id="waNav" href="#">
+      <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.8-5.3A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8.8 9.2c.2-.5.4-.5.8-.5h.6c.2 0 .5.1.6.4l.9 2.1c.1.2.1.5-.1.7l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.2.5-.2.7-.1l2.1.9c.3.1.4.4.4.6v.6c0 .4 0 .6-.5.8-.5.2-1.8.5-3.8-.4-2-.9-3.6-2.7-4.4-4.5-.8-1.8-.4-3.2-.2-3.7Z"/></svg>
+      <span>Admin WA</span>
+    </a>
+  </nav>
+</body>
 </html>
-
-<style id="sean-best-seller">
-.package{position:relative;overflow:hidden}
-.best-seller{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:20px;background:linear-gradient(90deg,#ff279d,#9c35ff);color:white;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 0 12px #ff27c977}
-</style>
