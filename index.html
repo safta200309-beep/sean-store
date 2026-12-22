@@ -571,6 +571,138 @@ cardsEl.addEventListener("click", async e => {
       alert("Isi firebaseConfig di index.html dulu untuk mengaktifkan Login Google.");
     });
   }
+
+/* === PORTED_CATALOG_START === */
+const likePackages=[
+["220 Like","1 Hari",5000],["1.000 Like","5 Hari",16000],
+["2.000 Like","10 Hari",32000],["3.300 Like","15 Hari",53000],
+["5.000 Like","23 Hari",80000],["6.600 Like","30 Hari",105000],
+["10.000 Like","46 Hari",150000],["13.200 Like","60 Hari",198000],
+["15.000 Like","69 Hari",225000],["18.000 Like","82 Hari",270000],
+["20.000 Like","91 Hari",300000],["27.000 Like","123 Hari",405000],
+["50.000 Like","228 Hari",750000]
+];
+const diamondPackages=[
+[5,904],[10,1809],[12,1953],[55,7915],[70,9375],[80,11184],
+[100,14021],[120,16385],[130,18194],[140,18747],[145,19652],
+[150,20556],[190,25758],[200,27566],[210,28122],[280,37495],
+[355,46866],[420,56242],[500,66517],[510,68326],[565,74988],
+[635,84360],[720,93721],[800,104904],[860,112468],[930,121843],
+[1000,131215],[1050,138226],[1075,140587],[1080,141491],
+[1450,193631],[2180,290433],[2200,288183],[3640,484033]
+].map(x=>[x[0].toLocaleString("id-ID")+" Diamonds",x[1]]);
+
+
+const membershipPackages=[
+ ["Mingguan Membership",30303],
+ ["BP Card",45455],
+ ["Bulanan Membership",90909]
+];
+
+let currentCategory="like";
+let diamondType="diamond";
+let selectedPackage=null;
+const rupiah=n=>"Rp"+n.toLocaleString("id-ID");
+const grid=document.getElementById("packageGrid");
+
+function selectDiamondType(type){
+ diamondType=type;
+ selectedPackage=null;
+ document.getElementById("diamondTab").classList.toggle("active",type==="diamond");
+  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",type==="membership");
+  const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",type==="diamond");
+ document.getElementById("membershipTab").classList.toggle("active",type==="membership");
+ document.getElementById("selectedName").textContent="Belum memilih paket";
+ document.getElementById("selectedPrice").textContent="-";
+ document.getElementById("catalogTitle").textContent=type==="diamond"?"💎 PAKET DIAMOND FF":"👑 MEMBERSHIP FREE FIRE";
+ document.getElementById("catalogSubtitle").textContent=type==="diamond"?"34 pilihan paket":"3 pilihan membership";
+ renderPackages();
+}
+
+function selectCategory(category){
+ currentCategory=category;
+ selectedPackage=null;
+ if(category==="diamond") diamondType="diamond";
+ const lc=document.getElementById("likeCategory"); if(lc) lc.classList.toggle("active",category==="like");
+ const dc=document.getElementById("diamondCategory"); if(dc) dc.classList.toggle("active",category==="diamond" && diamondType==="diamond");
+  const mc=document.getElementById("membershipCategory"); if(mc) mc.classList.toggle("active",category==="diamond" && diamondType==="membership");
+ document.getElementById("diamondOptions").style.display=category==="diamond"?"flex":"none";
+ document.getElementById("playerBox").classList.toggle("show",category==="diamond");
+ document.getElementById("selectedName").textContent="Belum memilih paket";
+ document.getElementById("selectedPrice").textContent="-";
+ document.getElementById("catalogTitle").textContent=category==="like"?"👍 PAKET SUNTIK LIKE":"💎 PAKET DIAMOND FF";
+ document.getElementById("catalogSubtitle").textContent=category==="like"?"13 pilihan paket":"34 pilihan paket";
+ if(category==="diamond") selectDiamondType("diamond");
+ else renderPackages();
+}
+
+function renderPackages(){
+  const search=document.getElementById("productSearch");
+  const keyword=search ? search.value.toLowerCase().trim() : "";
+
+ const items=currentCategory==="like"?likePackages:
+  (diamondType==="membership"?membershipPackages:diamondPackages);
+ grid.innerHTML="";
+ items.forEach((p,i)=>{
+   if(keyword && !p[0].toLowerCase().includes(keyword)) return;
+
+  const el=document.createElement("button");
+  el.type="button";
+  el.className="package"+(currentCategory==="diamond"?" diamond-package":"");
+  const icon=currentCategory==="like"?"👍":
+   (diamondType==="membership"?"👑":"💎");
+  const price=currentCategory==="like"?p[2]:p[1];
+  const duration=currentCategory==="like"?`<div class="pack-duration">Durasi ${p[1]}</div>`:"";
+  el.innerHTML=`<div class="pack-row"><span class="pack-icon">${icon}</span><span>${p[0]}</span></div>${duration}<div class="pack-price">${rupiah(price)}</div>`;
+  el.addEventListener("click",()=>selectPackage(items.indexOf(p)));
+  grid.appendChild(el);
+ });
+}
+
+function selectPackage(i){
+ const items=currentCategory==="like"?likePackages:
+  (diamondType==="membership"?membershipPackages:diamondPackages);
+ selectedPackage=items[i];
+ document.querySelectorAll(".package").forEach((el,n)=>el.classList.toggle("selected",n===i));
+ const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
+ const duration=currentCategory==="like"?" • "+selectedPackage[1]:"";
+ document.getElementById("selectedName").textContent=selectedPackage[0]+duration;
+ document.getElementById("selectedPrice").textContent=rupiah(price);
+}
+
+function buyNow(){
+ if(!selectedPackage){
+  alert("Silakan pilih paket terlebih dahulu.");
+  return;
+ }
+ const price=currentCategory==="like"?selectedPackage[2]:selectedPackage[1];
+ const categoryName=currentCategory==="like"?"Suntik Like FF":
+  (diamondType==="membership"?"Membership Free Fire":"Diamond FF");
+ const lines=[
+ "Halo Admin SEAN STORE, saya ingin memesan:",
+ "",
+ "Kategori: "+categoryName,
+ "Paket: "+selectedPackage[0]
+ ];
+ if(currentCategory==="like") lines.push("Durasi: "+selectedPackage[1]);
+ if(currentCategory==="diamond"){
+  const id=document.getElementById("playerId").value.trim();
+  if(!id){
+   alert("Silakan masukkan Player ID Free Fire.");
+   document.getElementById("playerId").focus();
+   return;
+  }
+  lines.push("Player ID: "+id);
+ }
+ lines.push("Harga: "+rupiah(price),"","Mohon info proses selanjutnya. Terima kasih.");
+ window.open("https://wa.me/6285262314105?text="+encodeURIComponent(lines.join("\n")),"_blank");
+}
+
+const productSearch=document.getElementById("productSearch");
+if(productSearch) productSearch.addEventListener("input",renderPackages);
+
+renderPackages();
+/* === PORTED_CATALOG_END === */
 </script>
 
 
@@ -592,5 +724,7 @@ cardsEl.addEventListener("click", async e => {
       <span>Admin WA</span>
     </a>
   </nav>
+
+<div class="package-grid" id="packageGrid"></div>
 </body>
 </html>
