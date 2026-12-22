@@ -98,6 +98,23 @@
   .badge-pending{color:#ffc857;font-weight:700}
   .badge-done{color:#5ef2a6;font-weight:700}
 
+
+/* Efek terangkat tipis saat disentuh/diklik */
+.card,.package-card,.auth-btn,.auth-menu-btn,.buyer-item,button[type="button"],button[type="submit"]{
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.card:active,.package-card:active,.auth-btn:active,.auth-menu-btn:active,.buyer-item:active,button[type="button"]:active,button[type="submit"]:active{
+  transform:translateY(-3px) scale(.99);
+  box-shadow:0 8px 20px rgba(255,46,147,.25);
+}
+@media (hover:hover){
+  .card:hover,.package-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 10px 24px rgba(255,46,147,.22);
+  }
+}
+
 </style>
 </head>
 <body>
