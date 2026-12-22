@@ -67,6 +67,18 @@
   .auth-btn{background:linear-gradient(135deg,var(--pk),#b80d62);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap}
   .auth-btn.ghost{background:rgba(35,20,32,.9);border:1px solid rgba(255,46,147,.38);color:#ffd8ea}
   .auth-user{font-size:12px;color:#ffd8ea;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .auth-menu-btn{background:linear-gradient(135deg,var(--pk),#b80d62);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:800;cursor:pointer;font-size:15px;line-height:1;display:none;align-items:center;justify-content:center}
+  .buyer-backdrop{position:fixed;inset:0;background:rgba(10,2,12,.68);backdrop-filter:blur(2px);z-index:998;display:none}
+  .buyer-backdrop.open{display:block}
+  .buyer-drawer{position:fixed;top:0;right:0;width:min(320px,88vw);height:100vh;background:#160618;border-left:1px solid rgba(255,46,147,.42);padding:18px;z-index:999;display:none;flex-direction:column;gap:14px;box-shadow:-10px 0 30px rgba(0,0,0,.5)}
+  .buyer-drawer.open{display:flex}
+  .buyer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(255,46,147,.25)}
+  .buyer-name{font-weight:700;color:#fff;font-size:15px}
+  .buyer-meta{font-size:12px;color:#d8bfd0;word-break:break-all;margin-top:2px}
+  .buyer-actions{display:flex;flex-direction:column;gap:8px}
+  .buyer-item{width:100%;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid rgba(255,46,147,.32);background:rgba(35,20,32,.92);color:#ffd8ea;font-weight:700;cursor:pointer}
+  .buyer-item.danger{border-color:rgba(255,90,130,.45);color:#ff9eb8}
+
   @media(max-width:460px){
     .logo{font-size:1.05rem}
     .auth-user{max-width:86px;font-size:11px}
@@ -93,9 +105,10 @@
     <div class="wrap nav">
       <div class="logo">👑 Sean<span style="color:var(--pk2)">Store</span></div>
       <div class="auth-bar" id="authBar">
-        <span class="auth-user" id="authUserLabel">Belum login</span>
-        <button class="auth-btn ghost" id="openHistoryBtn" type="button">Riwayat</button>
+        <span class="auth-user" id="authUserLabel" style="display:none">Belum login</span>
         <button class="auth-btn" id="googleLoginBtn" type="button">Login Google</button>
+        <button class="auth-menu-btn" id="buyerMenuBtn" type="button" aria-label="Menu akun" aria-expanded="false">☰</button>
+        <button class="auth-btn ghost" id="openHistoryBtn" type="button" style="display:none">Riwayat</button>
         <button class="auth-btn ghost" id="googleLogoutBtn" type="button" style="display:none">Keluar</button>
       </div>
     </div>
@@ -632,6 +645,23 @@ cardsEl.addEventListener("click", async e => {
   }
 })();
 </script>
+
+
+<div class="buyer-backdrop" id="buyerBackdrop"></div>
+<aside class="buyer-drawer" id="buyerDrawer" aria-label="Profil buyer">
+  <div class="buyer-head">
+    <div>
+      <div class="buyer-name" id="buyerDrawerName">Buyer</div>
+      <div class="buyer-meta" id="buyerDrawerEmail">-</div>
+      <div class="buyer-meta" id="buyerDrawerUid"></div>
+    </div>
+    <button class="auth-btn ghost" id="closeBuyerDrawerBtn" type="button">✕</button>
+  </div>
+  <div class="buyer-actions">
+    <button class="buyer-item" id="drawerHistoryBtn" type="button">Riwayat Transaksi</button>
+    <button class="buyer-item danger" id="drawerLogoutBtn" type="button">Keluar</button>
+  </div>
+</aside>
 
 </body>
 </html>
