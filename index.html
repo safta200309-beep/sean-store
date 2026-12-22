@@ -548,11 +548,30 @@ cardsEl.addEventListener("click", async e => {
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       if (user) {
-        if (authUserLabel) authUserLabel.textContent = user.displayName || user.email || "Buyer";
+        const menuBtn = document.getElementById("buyerMenuBtn");
+        const dName = document.getElementById("buyerDrawerName");
+        const dEmail = document.getElementById("buyerDrawerEmail");
+        const dUid = document.getElementById("buyerDrawerUid");
+        if (authUserLabel) {
+          authUserLabel.textContent = user.displayName || user.email || "Buyer";
+          authUserLabel.style.display = "none";
+        }
         if (loginBtn) loginBtn.style.display = "none";
-        if (logoutBtn) logoutBtn.style.display = "";
+        if (logoutBtn) logoutBtn.style.display = "none";
+        if (menuBtn) menuBtn.style.display = "inline-flex";
+        if (dName) dName.textContent = user.displayName || "Buyer Sean Store";
+        if (dEmail) dEmail.textContent = user.email || "-";
+        if (dUid) dUid.textContent = "UID: " + (user.uid || "-");
       } else {
-        if (authUserLabel) authUserLabel.textContent = "Belum login";
+        if (authUserLabel) { authUserLabel.textContent = "Belum login"; authUserLabel.style.display = "none"; }
+        if (loginBtn) loginBtn.style.display = "";
+        if (logoutBtn) logoutBtn.style.display = "none";
+        const menuBtn = document.getElementById("buyerMenuBtn");
+        if (menuBtn) { menuBtn.style.display = "none"; menuBtn.setAttribute("aria-expanded", "false"); }
+        const drawer = document.getElementById("buyerDrawer");
+        const backdrop = document.getElementById("buyerBackdrop");
+        if (drawer) drawer.style.display = "none";
+        if (backdrop) backdrop.style.display = "none";
         if (loginBtn) loginBtn.style.display = "";
         if (logoutBtn) logoutBtn.style.display = "none";
       }
@@ -662,6 +681,35 @@ cardsEl.addEventListener("click", async e => {
     <button class="buyer-item danger" id="drawerLogoutBtn" type="button">Keluar</button>
   </div>
 </aside>
+
+
+<script id="buyerDrawerInit">
+(function(){
+  const menuBtn = document.getElementById("buyerMenuBtn");
+  const drawer = document.getElementById("buyerDrawer");
+  const backdrop = document.getElementById("buyerBackdrop");
+  const closeBtn = document.getElementById("closeBuyerDrawerBtn");
+  const histBtn = document.getElementById("drawerHistoryBtn");
+  const logoutBtn = document.getElementById("drawerLogoutBtn");
+  function setOpen(open){
+    if (!drawer || !backdrop) return;
+    drawer.style.display = open ? "flex" : "none";
+    backdrop.style.display = open ? "block" : "none";
+    menuBtn?.setAttribute("aria-expanded", String(open));
+  }
+  menuBtn?.addEventListener("click", () => setOpen(drawer?.style.display !== "flex"));
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  backdrop?.addEventListener("click", () => setOpen(false));
+  histBtn?.addEventListener("click", () => {
+    setOpen(false);
+    document.getElementById("openHistoryBtn")?.click();
+  });
+  logoutBtn?.addEventListener("click", () => {
+    setOpen(false);
+    document.getElementById("googleLogoutBtn")?.click();
+  });
+})();
+</script>
 
 </body>
 </html>
