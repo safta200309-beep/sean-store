@@ -146,6 +146,88 @@
   .home-step span{font-size:.78rem;color:var(--mut)}
   #catalog.home-hidden,.home-hub.home-hidden{display:none !important}
 
+
+/* SEANSTORE ANIMATION PACK */
+
+/* Tombol: efek sentuhan */
+.buy,.pill-btn,.stab,.sb-main,.sb-sub,.auth-btn {
+  transition: transform .18s ease, box-shadow .2s ease,
+              filter .2s ease, background .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.buy:active,.pill-btn:active,.stab:active,
+.sb-main:active,.sb-sub:active,.auth-btn:active {
+  transform: scale(.95);
+  filter: brightness(1.15);
+}
+
+/* Kartu produk: masuk perlahan */
+@keyframes seanCardIn {
+  from { opacity: 0; transform: translateY(13px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+#cards .card {
+  animation: seanCardIn .42s ease both;
+  transition: transform .22s ease, border-color .22s ease,
+              box-shadow .22s ease;
+}
+#cards .card:nth-child(2) { animation-delay: .035s; }
+#cards .card:nth-child(3) { animation-delay: .07s; }
+#cards .card:nth-child(4) { animation-delay: .105s; }
+#cards .card:nth-child(5) { animation-delay: .14s; }
+#cards .card:nth-child(6) { animation-delay: .175s; }
+
+/* Gambar produk */
+.art img {
+  transition: transform .3s ease, filter .3s ease;
+}
+
+/* Navigasi bawah */
+.bnav-item {
+  transition: transform .2s ease, color .2s ease,
+              background .2s ease, box-shadow .2s ease;
+}
+.bnav-item:active { transform: scale(.91); }
+.bnav-item.active {
+  animation: seanNavGlow 1.8s ease-in-out infinite alternate;
+}
+@keyframes seanNavGlow {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.18); }
+}
+.bnav-item.active svg {
+  transform: scale(1.1);
+  transition: transform .2s ease;
+}
+
+/* Efek hover hanya untuk perangkat yang mendukung hover */
+@media (hover: hover) {
+  #cards .card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pk);
+    box-shadow: 0 8px 25px rgba(255,46,147,.2);
+  }
+  #cards .card:hover .art img {
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 7px rgba(255,46,147,.4));
+  }
+  .buy:hover,.pill-btn:hover,.stab:hover {
+    box-shadow: 0 0 16px rgba(255,46,147,.35);
+    filter: brightness(1.1);
+  }
+}
+
+/* Aksesibilitas: matikan gerakan jika diminta perangkat */
+@media (prefers-reduced-motion: reduce) {
+  #cards .card,.bnav-item.active {
+    animation: none !important;
+  }
+  *,*::before,*::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
 </style>
 </head>
 <body>
