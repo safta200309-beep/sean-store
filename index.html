@@ -162,7 +162,7 @@
 
   <main class="wrap">
     <div class="hero-banner">
-      <img src="banner-sean.png?v=20261223" alt="Banner SeanStore" />
+      <img decoding="async" fetchpriority="high" src="banner-sean.webp?v=20261223" alt="Banner SeanStore" />
     </div>
 
     <section class="trust">
@@ -181,7 +181,7 @@
               <strong>Suntik Like FF</strong>
               <span>Mulai Rp2.500 · Instan via ID FF</span>
             </div>
-            <img class="home-cat-thumb" src="logo%20suntik.png?v=20261223" alt="Suntik Like FF" />
+            <img decoding="async" loading="lazy" class="home-cat-thumb" src="logo%20suntik.webp?v=20261223" alt="Suntik Like FF" />
           </div>
           <div class="home-cat-cta">Lihat Paket →</div>
         </button>
@@ -191,7 +191,7 @@
               <strong>Diamond FF</strong>
               <span>Top up murah &amp; membership</span>
             </div>
-            <img class="home-cat-thumb" src="logo%20diamond%20ff.png?v=20261223" alt="Diamond FF" />
+            <img decoding="async" loading="lazy" class="home-cat-thumb" src="logo%20diamond%20ff.webp?v=20261223" alt="Diamond FF" />
           </div>
           <div class="home-cat-cta ghost">Beli Sekarang →</div>
         </button>
@@ -233,7 +233,7 @@
 <section class="main-grid" id="catalog">
       <div class="sidebar">
                 <div class="cat-banner" id="catBannerBtn" type="button" aria-expanded="false" aria-disabled="true">
-          <img src="kategori%20banner.png" alt="Kategori Free Fire" />
+          <img decoding="async" loading="lazy" src="kategori%20banner.webp" alt="Kategori Free Fire" />
           <div class="cat-banner-bar"><span>Pilih Kategori Layanan</span><span id="catStateLabel">Klik untuk buka ▸</span></div>
         </div>
         <div class="sb-head">👑 Kategori</div>
@@ -357,7 +357,7 @@
         <article class="card">
           ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
           <div>
-            <div class="art">${main === "like" ? `<img src="logo%20suntik.png" alt="Suntik Like FF" />` : (sub === "membership" ? `<img src="logo%20memberahip.png" alt="Top Up Membership FF" />` : `<img src="logo%20diamond%20ff.png" alt="Top Up Diamond FF" />`)}</div>
+            <div class="art">${main === "like" ? `<img decoding="async" loading="lazy" src="logo%20suntik.webp" alt="Suntik Like FF" />` : (sub === "membership" ? `<img decoding="async" loading="lazy" src="logo%20memberahip.webp" alt="Top Up Membership FF" />` : `<img decoding="async" loading="lazy" src="logo%20diamond%20ff.webp" alt="Top Up Diamond FF" />`)}</div>
             <div class="cname">${item.name}</div>
             <div class="cprice">
               ${item.old ? `<span class="cold">${item.old}</span>` : ""}
