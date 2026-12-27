@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SeanStore — Like FF & Top Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#07040a;--panel:#120817;--panel2:#1b0b22;--bd:#ff2e93;--bd2:rgba(255,46,147,.38);--pk:#ff2e93;--pk2:#ff79c6;--tx:#fff;--mut:#c7b8d4;--ok:#38f29d}
@@ -474,22 +476,6 @@ cardsEl.addEventListener("click", async e => {
       window.open(wa(baseMsg), "_blank");
     });
 
-    render();
-</script>
-
-<script>
-(function () {
-  function ensureCatalogRender() {
-    if (typeof render === "function") {
-      try { render(); } catch (e) { console.error("render err:", e); }
-    }
-  }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", ensureCatalogRender);
-  } else {
-    ensureCatalogRender();
-  }
-})();
 </script>
 
 
@@ -729,45 +715,7 @@ cardsEl.addEventListener("click", async e => {
   </nav>
 <script>document.addEventListener("DOMContentLoaded",()=>{const el=document.getElementById("waNav");if(el)el.href="https://wa.me/6285262314105?text=Halo%20Admin%20SeanStore";});</script>
 
-<script>
-(function () {
-  function sambungkanNavigasi() {
-    const nav = document.getElementById("bottomNav");
-    if (!nav || nav.dataset.fixedClick === "yes") return;
-    nav.dataset.fixedClick = "yes";
 
-    nav.addEventListener("click", function (e) {
-      const btn = e.target.closest("[data-bnav]");
-      if (!btn) return;
-
-      const key = btn.dataset.bnav;
-      nav.querySelectorAll("[data-bnav]").forEach(el => {
-        el.classList.toggle("active", el.dataset.bnav === key);
-      });
-
-      if (key === "home") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-
-      main = key;
-      sub = key === "like" ? "100like" : "diamond";
-      render();
-
-      document.getElementById("catalog").scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", sambungkanNavigasi);
-  } else {
-    sambungkanNavigasi();
-  }
-})();
-</script>
 
 
 <div class="buyer-backdrop" id="buyerBackdrop"></div>
