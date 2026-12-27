@@ -115,6 +115,35 @@
   }
 }
 
+
+  .home-hub{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .home-sec-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1rem;color:#fff}
+  .home-sec-title::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--pk);box-shadow:0 0 10px var(--pk)}
+  .home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:520px){.home-shortcuts{grid-template-columns:1fr}}
+  .home-cat-card{display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:14px;border-radius:16px;border:1.5px solid var(--bd2);background:linear-gradient(180deg,rgba(36,11,42,.92),rgba(17,6,23,.96));text-align:left;cursor:pointer}
+  .home-cat-card:hover{border-color:var(--pk);box-shadow:0 0 18px rgba(255,46,147,.22)}
+  .home-cat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .home-cat-card strong{font-size:1rem;color:#fff;display:block}
+  .home-cat-card span{font-size:.82rem;color:var(--mut)}
+  .home-cat-thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1px solid var(--bd2);flex-shrink:0}
+  .home-cat-cta{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:9px 12px;border-radius:11px;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(135deg,var(--pk),#b80d62)}
+  .home-cat-cta.ghost{background:rgba(255,46,147,.14);border:1px solid var(--bd2);color:#ffd8ea}
+  .home-panel{padding:15px;border-radius:16px;border:1.5px solid var(--bd2);background:linear-gradient(180deg,rgba(31,10,37,.92),rgba(15,6,21,.96))}
+  .home-panel h3{margin:0 0 4px;font-size:.98rem;color:#fff}
+  .home-panel p{margin:0;font-size:.83rem;color:var(--mut)}
+  .home-track-row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+  .home-track-input{flex:1 1 200px;min-width:0;padding:10px 12px;border-radius:11px;border:1px solid var(--bd2);background:#100516;color:#fff;font-family:inherit;font-size:.88rem}
+  .home-track-btn{padding:10px 16px;border-radius:11px;border:0;background:linear-gradient(135deg,var(--pk),#b80d62);color:#fff;font-weight:700;font-size:.88rem;cursor:pointer}
+  .home-track-result{margin-top:10px;font-size:.83rem;color:#ffd8ea}
+  .home-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:11px}
+  @media (max-width:640px){.home-steps{grid-template-columns:1fr}}
+  .home-step{padding:11px;border-radius:12px;border:1px solid rgba(255,46,147,.25);background:rgba(255,46,147,.06)}
+  .home-step-num{display:inline-flex;width:22px;height:22px;border-radius:999px;align-items:center;justify-content:center;background:var(--pk);color:#fff;font-size:.78rem;font-weight:800;margin-bottom:6px}
+  .home-step strong{display:block;font-size:.86rem;color:#fff}
+  .home-step span{font-size:.78rem;color:var(--mut)}
+  #catalog.home-hidden,.home-hub.home-hidden{display:none !important}
+
 </style>
 </head>
 <body>
@@ -143,7 +172,65 @@
       <div class="tcard"><div class="tico">🎧</div><div><strong>CS Responsif</strong><span>Siap Bantu</span></div></div>
     </section>
 
-    <section class="main-grid" id="catalog">
+        <section class="home-hub" id="homeHub" aria-label="Beranda Sean Store">
+      <div class="home-sec-title">Pilih Layanan</div>
+      <div class="home-shortcuts">
+        <button class="home-cat-card" type="button" data-home-jump="like">
+          <div class="home-cat-top">
+            <div>
+              <strong>Suntik Like FF</strong>
+              <span>Mulai Rp2.500 · Instan via ID FF</span>
+            </div>
+            <img class="home-cat-thumb" src="like-sean.png?v=20261221" alt="Suntik Like FF" />
+          </div>
+          <div class="home-cat-cta">Lihat Paket →</div>
+        </button>
+        <button class="home-cat-card" type="button" data-home-jump="topup">
+          <div class="home-cat-top">
+            <div>
+              <strong>Diamond FF</strong>
+              <span>Top up murah &amp; membership</span>
+            </div>
+            <img class="home-cat-thumb" src="diamond-sean.png?v=20261221" alt="Diamond FF" />
+          </div>
+          <div class="home-cat-cta ghost">Beli Sekarang →</div>
+        </button>
+      </div>
+
+      <div class="home-panel">
+        <h3>Cek Status Transaksi</h3>
+        <p>Masukkan Order ID / Invoice untuk cek status pembayaran &amp; pengiriman.</p>
+        <div class="home-track-row">
+          <input class="home-track-input" id="homeOrderInput" type="text" placeholder="Contoh: rKZEyY7IBhtGaREUWYo3" />
+          <button class="home-track-btn" id="homeTrackBtn" type="button">Cek Status</button>
+        </div>
+        <div class="home-track-result" id="homeTrackResult"></div>
+      </div>
+
+      <div class="home-panel">
+        <h3>Cara Order di Sean Store</h3>
+        <p>3 langkah mudah sebelum paket diproses.</p>
+        <div class="home-steps">
+          <div class="home-step">
+            <div class="home-step-num">1</div>
+            <strong>Pilih Layanan</strong>
+            <span>Masuk ke tab Like atau Diamond FF</span>
+          </div>
+          <div class="home-step">
+            <div class="home-step-num">2</div>
+            <strong>Isi ID FF &amp; Bayar</strong>
+            <span>Cek kembali ID sebelum checkout</span>
+          </div>
+          <div class="home-step">
+            <div class="home-step-num">3</div>
+            <strong>Pantau Riwayat</strong>
+            <span>Buka menu ☰ → Riwayat Transaksi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="main-grid" id="catalog">
       <div class="sidebar">
                 <div class="cat-banner" id="catBannerBtn" type="button" aria-expanded="false" aria-disabled="true">
           <img src="kategori%20banner.png" alt="Kategori Free Fire" />
@@ -724,6 +811,59 @@ cardsEl.addEventListener("click", async e => {
   logoutBtn?.addEventListener("click", () => {
     setOpen(false);
     document.getElementById("googleLogoutBtn")?.click();
+  });
+})();
+</script>
+
+
+<script id="seanHomeNavInit">
+(function(){
+  const homeHub = document.getElementById("homeHub");
+  const catalog = document.getElementById("catalog");
+  const nav = document.getElementById("bottomNav");
+  if (!homeHub || !catalog || !nav) return;
+
+  function applyBottomTab(mode){
+    const isHome = mode === "home";
+    homeHub.classList.toggle("home-hidden", !isHome);
+    catalog.classList.toggle("home-hidden", isHome);
+    nav.querySelectorAll("[data-bnav]").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.bnav === mode);
+    });
+    if (!isHome){
+      const sbBtn = document.querySelector(`.sb-main[data-main="${mode}"]`);
+      if (sbBtn) sbBtn.click();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  applyBottomTab("home");
+
+  nav.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-bnav]");
+    if (!btn) return;
+    applyBottomTab(btn.dataset.bnav);
+  });
+
+  document.querySelectorAll("[data-home-jump]").forEach((card) => {
+    card.addEventListener("click", () => applyBottomTab(card.dataset.homeJump));
+  });
+
+  const trackBtn = document.getElementById("homeTrackBtn");
+  const trackInput = document.getElementById("homeOrderInput");
+  const trackResult = document.getElementById("homeTrackResult");
+  trackBtn?.addEventListener("click", () => {
+    const code = (trackInput?.value || "").trim();
+    if (!code){
+      if (trackResult) trackResult.textContent = "Masukkan Order ID terlebih dahulu atau buka Riwayat Transaksi di menu ☰.";
+      return;
+    }
+    const histBox = document.getElementById("historyList");
+    const matched = histBox ? Array.from(histBox.querySelectorAll("*")).find((el) => el.textContent && el.textContent.includes(code)) : null;
+    trackResult && (trackResult.textContent = matched
+      ? "Ditemukan: " + matched.textContent.trim()
+      : "Order ID " + code + " belum tampil di cache riwayat saat ini. Membuka Riwayat Transaksi...");
+    document.getElementById("openHistoryBtn")?.click();
   });
 })();
 </script>
